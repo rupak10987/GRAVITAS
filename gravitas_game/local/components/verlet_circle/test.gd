@@ -1,14 +1,17 @@
-extends Node2D
+extends Control
 
-var printed:bool = false
-# Called when the node enters the scene tree for the first time.
+var time_passed:float = 0
+var rng = RandomNumberGenerator.new()
 func _ready() -> void:
-	pass # Replace with function body.
+	rng.randomize()
+	return
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if !printed && PointsManager.all_points.size()>=2:
-		PointsManager.print_all()
-		printed = true
+	time_passed += delta
+	if time_passed>1.5:
+		time_passed = 0
+		for circ in PointsManager.all_points:
+			var x = rng.randi_range(-100, 100)
+			var y = rng.randi_range(-100, 100)
+			circ.add_force(Vector2(float(x),float(y)))
 	pass
