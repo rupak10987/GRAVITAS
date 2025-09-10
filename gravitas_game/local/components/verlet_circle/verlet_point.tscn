@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bp10hwdk2wugw"]
+
+[ext_resource type="Script" path="res://local/components/verlet_circle/point.gd" id="1_75h73"]
+[ext_resource type="Script" path="res://local/components/verlet_circle/test.gd" id="1_ei66l"]
+
+[node name="VerletPoint" type="Node2D"]
+script = ExtResource("1_ei66l")
+
+[node name="1" type="Node2D" parent="."]
+position = Vector2(85, 59)
+script = ExtResource("1_75h73")
+
+[node name="2" type="Node2D" parent="."]
+position = Vector2(365, 97)
+script = ExtResource("1_75h73")
