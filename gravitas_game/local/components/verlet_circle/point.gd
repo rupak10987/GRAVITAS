@@ -1,19 +1,18 @@
 extends Node2D
 
 var v_point:Verlet_point
-@export var mass:float = 1
-@export var rad:float = 50
-# Called when the node enters the scene tree for the first time.
+@export var mass:float
+@onready var initial_dir = $initial_dir_vector
+@export var initial_vel:float = 1.0
+@export var stationary:bool = false
+var scale_adjust
 func _ready() -> void:
 	v_point = Verlet_point.new()
-	v_point.setup(self.global_position,rad,mass)
-	
-	return # Replace with function body.
+	var rad = self.scale*50
+	var prev_pos =self.global_position- (initial_dir.global_position- self.global_position).normalized()*initial_vel
+	v_point.setup(prev_pos,rad.x,mass,self,stationary)
+	return
 
-func _draw() -> void:
-	draw_circle(v_point.cur_pos,v_point.radius,Color(255,255,255))
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	v_point.update(delta)
-	queue_redraw()
 	pass
