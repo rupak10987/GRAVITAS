@@ -14,9 +14,10 @@ func _ready() -> void:
 	var prev_pos =self.global_position- (initial_dir.global_position- self.global_position).normalized()*initial_vel
 	v_point.setup(prev_pos,rad.x,mass,self,stationary)
 	return
+
 func get_verlet_point():
 	return v_point
-
+#
 func _process(delta: float) -> void:
 	v_point.update(delta)
 	pass

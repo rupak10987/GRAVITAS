@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3 uid="uid://ovecq1ohf3nc"]
+
+[ext_resource type="Script" path="res://local/components/verlet_circle/point.gd" id="1_1ndie"]
+[ext_resource type="Texture2D" uid="uid://4wyscbqqsig4" path="res://assets/circ.png" id="2_jvadm"]
+[ext_resource type="Script" path="res://global/scripts/trail.gd" id="3_akrfc"]
+
+[sub_resource type="Curve" id="Curve_cxya8"]
+max_value = 2.0
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.310714, 2), -0.222454, -0.222454, 0, 0, Vector2(0.896429, 1.51698), -1.46299, -1.46299, 0, 0, Vector2(1, 0.188679), -6.09579, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_550wj"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.160714, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[node name="TestShip" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="sun" type="Node2D" parent="."]
+position = Vector2(965, 515)
+scale = Vector2(0.35, 0.35)
+script = ExtResource("1_1ndie")
+mass = 8.0
+stationary = true
+
+[node name="Sprite2D" type="Sprite2D" parent="sun"]
+texture = ExtResource("2_jvadm")
+
+[node name="initial_dir_vector" type="Node2D" parent="sun"]
+
+[node name="planet" type="Node2D" parent="."]
+position = Vector2(542, 556)
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_1ndie")
+mass = 1.0
+initial_vel = 6.985
+
+[node name="trail" type="Line2D" parent="planet"]
+top_level = true
+width = 2.0
+width_curve = SubResource("Curve_cxya8")
+gradient = SubResource("Gradient_550wj")
+script = ExtResource("3_akrfc")
+max_length = 100
+trail_color = Color(0.982722, 0.850381, 0.937702, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="planet"]
+texture = ExtResource("2_jvadm")
+
+[node name="initial_dir_vector" type="Node2D" parent="planet"]
+position = Vector2(160, 660)
+
+[node name="moon" type="Node2D" parent="."]
+position = Vector2(596, 505)
+scale = Vector2(0.035, 0.035)
+script = ExtResource("1_1ndie")
+mass = 0.33
+initial_vel = 11.0
+
+[node name="trail" type="Line2D" parent="moon"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_cxya8")
+gradient = SubResource("Gradient_550wj")
+script = ExtResource("3_akrfc")
+max_length = 100
+trail_color = Color(1, 1, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="moon"]
+texture = ExtResource("2_jvadm")
+
+[node name="initial_dir_vector" type="Node2D" parent="moon"]
+position = Vector2(771.428, 1685.71)
