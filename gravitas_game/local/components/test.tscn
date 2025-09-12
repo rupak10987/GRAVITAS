@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://local/components/verlet_circle/test.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_circle/point.gd" id="2_gnfeo"]
 [ext_resource type="Texture2D" uid="uid://di2hx4df0jax6" path="res://assets/exhaust.png" id="3_71fyn"]
-[ext_resource type="Texture2D" uid="uid://dm2wktpp01a3" path="res://assets/ship.png" id="3_yqag8"]
 [ext_resource type="Texture2D" uid="uid://4wyscbqqsig4" path="res://assets/circ.png" id="3_yrnpk"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="4_6xu5y"]
 [ext_resource type="Script" path="res://local/components/verlet_circle/ship.gd" id="5_0atka"]
+[ext_resource type="Texture2D" uid="uid://boosb7r08ckx0" path="res://assets/ship2.png" id="5_t6d5x"]
 
 [sub_resource type="Curve" id="Curve_w0nla"]
 max_value = 2.0
@@ -35,6 +35,15 @@ scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_71fyn")
 offset = Vector2(-33, 50)
 
+[node name="trail" type="Line2D" parent="ship/A"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_w0nla")
+gradient = SubResource("Gradient_gb2ci")
+script = ExtResource("4_6xu5y")
+max_length = 500
+trail_color = Color(1, 1, 1, 1)
+
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(320, 800)
 
@@ -43,18 +52,30 @@ scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_71fyn")
 offset = Vector2(33, 50)
 
+[node name="trail" type="Line2D" parent="ship/B"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_w0nla")
+gradient = SubResource("Gradient_gb2ci")
+script = ExtResource("4_6xu5y")
+max_length = 500
+trail_color = Color(1, 1, 1, 1)
+
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(300, 765.36)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 scale = Vector2(0.14, 0.14)
-texture = ExtResource("3_yqag8")
+texture = ExtResource("5_t6d5x")
 offset = Vector2(-2, 0)
 
 [node name="exhaust" type="Sprite2D" parent="ship/forward/ship_sprite"]
-scale = Vector2(3.21429, 3.21429)
+position = Vector2(0, 68.8572)
+scale = Vector2(1.354, 2.599)
 texture = ExtResource("3_71fyn")
 offset = Vector2(0, 116.865)
+
+[node name="Camera2D" type="Camera2D" parent="ship/forward"]
 
 [node name="planet" type="Node2D" parent="."]
 position = Vector2(542, 556)
@@ -104,7 +125,7 @@ position = Vector2(771.428, 1685.71)
 position = Vector2(965, 515)
 scale = Vector2(0.35, 0.35)
 script = ExtResource("2_gnfeo")
-mass = 4.0
+mass = 5.0
 stationary = true
 
 [node name="Sprite2D" type="Sprite2D" parent="sun"]

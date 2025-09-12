@@ -25,11 +25,11 @@ func _ready() -> void:
 	ship = Verlet_Ship.new()
 	##skeleton construction
 	pointA = Verlet_point.new()
-	pointA.setup(a.global_position,15,0.01,a,false)
+	pointA.setup(a.global_position,15,0.5,a,false,20.0) #mass 0.01 standard
 	pointB = Verlet_point.new()
-	pointB.setup(b.global_position,15,0.01,b,false)
+	pointB.setup(b.global_position,15,0.5,b,false,20.0)
 	pointC = Verlet_point.new()
-	pointC.setup(forward.global_position,15,0.01,forward,false)
+	pointC.setup(forward.global_position,15,0.5,forward,false,20.0)
 	
 	line1 = Verlet_Line.new()
 	line1.setup(pointA,pointB,40)
@@ -46,7 +46,15 @@ func _ready() -> void:
 func get_ship_forward() ->Vector2:
 	var base_mid = (a.global_position + b.global_position) / 2.0
 	return (forward.global_position - base_mid).normalized()
-	
+func get_ship_right_angle_vector(dir:String) ->Vector2:
+	var base_mid = (a.global_position + b.global_position) / 2.0
+	var f:Vector2 = forward.global_position - base_mid
+	match dir:
+		"CLOCK":
+			return Vector2(f.y,-f.x).normalized()
+		"ANTICLOCK":
+			return Vector2(-f.y,f.x).normalized()
+	return Vector2(0,0)
 func get_ship_rot():
 	return get_ship_forward().angle()
 func get_rotational_thrus_dir(dir:Vector2):
@@ -67,14 +75,15 @@ func process_input():
 	right_thrust.visible = false
 	full_thrust.visible = false
 	if Input.is_action_pressed("full_thrust"):
-		pointA.add_force(get_ship_forward()*3)
-		pointB.add_force(get_ship_forward()*3)
+		pointC.add_force(get_ship_forward()*150) #15
 		full_thrust.visible = true
-	if Input.is_action_pressed("left_thrust"):
-		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*2)
+	if Input.is_action_pressed("right_thrust"):#if thrust on right ship rotates in anticlockwise
+		pointC.add_force(get_ship_right_angle_vector("ANTICLOCK")*100) #1.5
+		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*30) #0.1
 		left_thrust.visible = true
-	if Input.is_action_pressed("right_thrust"):
-		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*2)
+	if Input.is_action_pressed("left_thrust"):#if thrust on left ship rotates in clockwise
+		pointC.add_force(get_ship_right_angle_vector("CLOCK")*100)
+		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*30)
 		right_thrust.visible = true
 
 	return	

@@ -8,6 +8,7 @@ var m_id:int
 var collided:bool = false
 var _owner:Node2D
 var stationary:bool = false
+var pull_constant:float = 100.0
 static var id:int = 0
 func _init() -> void:
 	id+=1
@@ -15,12 +16,13 @@ func _init() -> void:
 	PointsManager.all_points.append(self)
 	return
 
-func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool):
+func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_const:float = 100.0):
 	prev_pos = p
 	radius = rad
 	mass = m
 	_owner = owner_
 	stationary = _stationary
+	pull_constant = pull_const
 	return
 func add_force(f:Vector2):
 	acc += f/mass
