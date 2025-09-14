@@ -19,5 +19,5 @@ func get_verlet_point():
 	return v_point
 #
 func _process(delta: float) -> void:
-	v_point.update(delta)
+	v_point.update(delta) #updates the planets positions
 	pass

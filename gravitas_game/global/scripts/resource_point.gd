@@ -1,0 +1,53 @@
+extends Verlet_point
+class_name Resource_point
+var owner_planet:Verlet_point = null
+var extraction_timer:float = 1.0
+func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_const:float = 100.0, collison_damper:float = 0.15,_is_resource:bool = false,_is_ship:bool = false, _state:String = "caged",_owner_planet:Verlet_point = null):
+	prev_pos = p
+	radius = rad
+	mass = m
+	_owner = owner_
+	stationary = _stationary
+	pull_constant = pull_const
+	collision_dampening_constant = collison_damper
+	is_resource = _is_resource
+	state = _state
+	is_ship = _is_ship
+	owner_planet = _owner_planet
+	return
+	
+func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is self
+	match state:
+		"caged":
+			if pointB.is_resource:
+				var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
+				var length_sqrd:float =max(dir.length_squared(), 1.0)
+				var F:Vector2 = (-dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
+				add_force(F)
+		"extracted":
+			if pointB.is_ship:
+				var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
+				var length_sqrd:float =max(dir.length_squared(), 1.0)
+				var F:Vector2 = (dir * G * pointB.mass  ) / length_sqrd #Gm1m2* pointA.mass
+				add_force(F)
+	return	
+func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#pointA is self
+	match state:
+		"caged":
+			var distance_from_owner_planet = (pointA._owner.global_position - owner_planet._owner.global_position).length()
+			var should_be_dist = owner_planet.radius - pointA.radius
+			if distance_from_owner_planet>should_be_dist:
+				var overlap:float = distance_from_owner_planet-should_be_dist
+				var dir:Vector2 = (pointA._owner.global_position - owner_planet._owner.global_position).normalized()
+				pointA._owner.global_position -= (overlap)*dir*pointA.collision_dampening_constant * 5#0.15 is experimental value looks good
+		"extracted":
+			var dist:float = (pointB._owner.global_position - pointA._owner.global_position).length()
+			var should_be_dist = pointB.radius + pointA.radius
+			if dist < should_be_dist:
+				if pointB.is_ship:
+					state = "sucked"
+					pointA._owner.queue_free()
+					PointsManager.all_points.erase(pointA)
+					#pointA.queue_free()
+				# implement what happens when colidded with other planets and moons
+	return
