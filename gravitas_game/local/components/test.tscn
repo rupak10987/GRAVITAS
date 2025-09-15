@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
 [ext_resource type="Script" path="res://local/components/ship/ship.gd" id="2_yk4bh"]
 [ext_resource type="SpriteFrames" uid="uid://5d57khbspaoj" path="res://assets/effects/flame/flames_effect.tres" id="3_bsaip"]
-[ext_resource type="Texture2D" uid="uid://4wyscbqqsig4" path="res://assets/circ.png" id="3_yrnpk"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="4_6xu5y"]
-[ext_resource type="Texture2D" uid="uid://bbc0ficbto3gr" path="res://assets/ship5.png" id="5_kd02e"]
+[ext_resource type="Texture2D" uid="uid://b70uaba73q7h6" path="res://assets/ship6.png" id="5_c10im"]
+[ext_resource type="Texture2D" uid="uid://bjsictmp2tmur" path="res://assets/planet.png" id="7_ljosu"]
 [ext_resource type="Script" path="res://local/components/collectables/resources.gd" id="8_rhb7c"]
 
 [sub_resource type="Curve" id="Curve_w0nla"]
@@ -29,16 +29,16 @@ top_level = true
 script = ExtResource("2_yk4bh")
 attraction_constant = 10.0
 main_thrust_power = 200.0
-rotational_thrust_power = 110.0
+rotational_thrust_power = 150.0
 collision_damper = 1.0
 
 [node name="A" type="Node2D" parent="ship"]
-position = Vector2(280, 800)
+position = Vector2(1847, 141.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/A"]
-scale = Vector2(0.155, 0.155)
+scale = Vector2(0.27, 0.27)
 sprite_frames = ExtResource("3_bsaip")
-offset = Vector2(-60, 150)
+offset = Vector2(-30, 90)
 
 [node name="trail" type="Line2D" parent="ship/A"]
 top_level = true
@@ -50,13 +50,15 @@ max_length = 500
 trail_color = Color(1, 1, 1, 1)
 
 [node name="B" type="Node2D" parent="ship"]
-position = Vector2(320, 800)
+position = Vector2(1887, 141.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/B"]
-scale = Vector2(0.155, 0.155)
+scale = Vector2(0.275, 0.275)
 sprite_frames = ExtResource("3_bsaip")
 autoplay = "default"
-offset = Vector2(37.77, 150)
+frame = 29
+frame_progress = 0.28394
+offset = Vector2(20.26, 90)
 
 [node name="trail" type="Line2D" parent="ship/B"]
 top_level = true
@@ -68,64 +70,64 @@ max_length = 500
 trail_color = Color(1, 1, 1, 1)
 
 [node name="forward" type="Node2D" parent="ship"]
-position = Vector2(300, 765.36)
+position = Vector2(1867, 107)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
-texture = ExtResource("5_kd02e")
+texture = ExtResource("5_c10im")
 offset = Vector2(-1.73, 13.995)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
 position = Vector2(0, 1.00002)
 scale = Vector2(0.434, 0.833)
 sprite_frames = ExtResource("3_bsaip")
-offset = Vector2(0, 106.37)
+offset = Vector2(-2.625, 109.055)
 
 [node name="Camera2D" type="Camera2D" parent="ship/forward"]
 
-[node name="planet" type="Node2D" parent="."]
+[node name="planet1" type="Node2D" parent="."]
 position = Vector2(245, 363)
 scale = Vector2(0.165, 0.165)
 script = ExtResource("2_gnfeo")
 mass = 2.0
-initial_vel = 22.0
+initial_vel = 20.0
 
-[node name="trail" type="Line2D" parent="planet"]
+[node name="trail" type="Line2D" parent="planet1"]
 top_level = true
 width = 2.0
 width_curve = SubResource("Curve_w0nla")
 gradient = SubResource("Gradient_gb2ci")
 script = ExtResource("4_6xu5y")
-max_length = 100
+max_length = 200
 trail_color = Color(0.982722, 0.850381, 0.937702, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="planet"]
-texture = ExtResource("3_yrnpk")
+[node name="Sprite2D" type="Sprite2D" parent="planet1"]
+texture = ExtResource("7_ljosu")
 
-[node name="initial_dir_vector" type="Node2D" parent="planet"]
+[node name="initial_dir_vector" type="Node2D" parent="planet1"]
 position = Vector2(-1210, 290)
 
-[node name="moon" type="Node2D" parent="."]
-position = Vector2(227, 282)
-scale = Vector2(0.035, 0.035)
+[node name="planet2" type="Node2D" parent="."]
+position = Vector2(65, 357)
+scale = Vector2(0.07, 0.07)
 script = ExtResource("2_gnfeo")
 mass = 0.33
 initial_vel = 20.0
 
-[node name="trail" type="Line2D" parent="moon"]
+[node name="trail" type="Line2D" parent="planet2"]
 top_level = true
 width = 1.0
 width_curve = SubResource("Curve_w0nla")
 gradient = SubResource("Gradient_gb2ci")
 script = ExtResource("4_6xu5y")
-max_length = 100
+max_length = 200
 trail_color = Color(1, 1, 1, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="moon"]
-texture = ExtResource("3_yrnpk")
+[node name="Sprite2D" type="Sprite2D" parent="planet2"]
+texture = ExtResource("7_ljosu")
 
-[node name="initial_dir_vector" type="Node2D" parent="moon"]
-position = Vector2(-1885.71, -142.857)
+[node name="initial_dir_vector" type="Node2D" parent="planet2"]
+position = Vector2(2357.14, -1985.71)
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
@@ -136,7 +138,7 @@ initial_vel = 0.0
 stationary = true
 
 [node name="Sprite2D" type="Sprite2D" parent="sun"]
-texture = ExtResource("3_yrnpk")
+texture = ExtResource("7_ljosu")
 
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 

@@ -70,6 +70,7 @@ func update(dt:float):
 	if _owner == null:
 		acc = Vector2.ZERO
 		return
+	_owner.rotate(mass*dt)
 	var vt:Vector2 = _owner.global_position - prev_pos
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt

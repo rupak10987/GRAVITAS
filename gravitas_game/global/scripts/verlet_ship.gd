@@ -1,19 +1,29 @@
 extends Node2D
 class_name Verlet_Ship
 var v_lines:Array = []
+var v_balls:Array = []
 var collect_radius:float = 40
 
 
 func add_line(l:Verlet_Line):
 	v_lines.append(l)
+	if !v_balls.has(l.pointA):
+		v_balls.append(l.pointA)
+	if !v_balls.has(l.pointB):
+		v_balls.append(l.pointB)
 	return
 func look_for_resouce():
-	var closest:Resource_point = null
-	var dist:float = 10000.0
 	for p in PointsManager.all_points:
-		dist = (v_lines[0].pointA._owner.global_position - p._owner.global_position).length()
-		if dist<collect_radius:
+		var dist:float = INF
+		if !p.is_resource:
+			continue
+		for ball in v_balls:
+			var cur_dist = (ball._owner.global_position - p._owner.global_position).length()
+			if cur_dist<dist:
+				dist = cur_dist
+		if dist<=collect_radius:
 			p.state = "extracted"
+			#break
 	return
 func update(delta:float):
 	for line in v_lines:
