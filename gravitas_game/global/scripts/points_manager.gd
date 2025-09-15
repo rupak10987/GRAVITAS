@@ -8,5 +8,6 @@ func calculate_gravity_and_collision():
 			if p1.m_id== p2.m_id:
 				continue
 			p1.collision_detection_response(p1,p2)
-			p1.apply_gravity(p1,p2, 100.0)
+			var min_pull_const = min(p1.pull_constant,p2.pull_constant) #reduced pull constant for ship points
+			p1.apply_gravity(p1,p2, min_pull_const)
 			

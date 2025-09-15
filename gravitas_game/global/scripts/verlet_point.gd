@@ -8,6 +8,11 @@ var m_id:int
 var collided:bool = false
 var _owner:Node2D
 var stationary:bool = false
+var pull_constant:float = 100.0
+var collision_dampening_constant:float = 1.0
+var is_resource:bool = false
+var is_ship:bool = false
+var state:String = ""
 static var id:int = 0
 func _init() -> void:
 	id+=1
@@ -15,23 +20,32 @@ func _init() -> void:
 	PointsManager.all_points.append(self)
 	return
 
-func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool):
+func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_const:float = 100.0, collison_damper:float = 0.15,_is_resource:bool = false,_is_ship:bool = false):
 	prev_pos = p
 	radius = rad
 	mass = m
 	_owner = owner_
 	stationary = _stationary
+	pull_constant = pull_const
+	collision_dampening_constant = collison_damper
+	is_resource = _is_resource
+	is_ship = _is_ship
 	return
+
 func add_force(f:Vector2):
 	acc += f/mass
 	return
-func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):
+func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float): #pointA is self
+	if pointB.is_resource || pointA.is_resource:
+		return
 	var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 	var length_sqrd:float =max(dir.length_squared(), 1.0)
 	var F:Vector2 = (dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
 	add_force(F)
 	return
-func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):
+func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #pointA is self
+	if pointB.is_resource || pointA.is_resource:
+		return
 	var dist:float = (pointB._owner.global_position - pointA._owner.global_position).length()
 	var should_be_dist = pointB.radius + pointA.radius
 	
@@ -43,16 +57,20 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):
 		var overlap:float = should_be_dist - dist
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 		if pointA.stationary:
-			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*0.15
+			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
 		elif pointB.stationary:
-			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*0.15
+			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant
 		else:
-			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*0.15 #0.15 is experimental value looks good
-			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*0.15
+			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant #0.15 is experimental value looks good
+			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
 
 func update(dt:float):
 	if stationary:
 		return
+	if _owner == null:
+		acc = Vector2.ZERO
+		return
+	_owner.rotate(mass*dt)
 	var vt:Vector2 = _owner.global_position - prev_pos
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt

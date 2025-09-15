@@ -1,0 +1,150 @@
+[gd_scene load_steps=13 format=3 uid="uid://ovecq1ohf3nc"]
+
+[ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="1_1ndie"]
+[ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_sxm7e"]
+[ext_resource type="Texture2D" uid="uid://4wyscbqqsig4" path="res://assets/circ.png" id="2_jvadm"]
+[ext_resource type="Script" path="res://global/scripts/trail.gd" id="3_akrfc"]
+[ext_resource type="Script" path="res://local/components/ship/ship.gd" id="4_wui1p"]
+[ext_resource type="Texture2D" uid="uid://di2hx4df0jax6" path="res://assets/exhaust.png" id="5_kenbm"]
+[ext_resource type="Texture2D" uid="uid://boosb7r08ckx0" path="res://assets/ship2.png" id="6_bfk7f"]
+[ext_resource type="Texture2D" path="res://assets/0002.png" id="8_op2mh"]
+
+[sub_resource type="Curve" id="Curve_cxya8"]
+max_value = 2.0
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.310714, 2), -0.222454, -0.222454, 0, 0, Vector2(0.896429, 1.51698), -1.46299, -1.46299, 0, 0, Vector2(1, 0.188679), -6.09579, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_550wj"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.160714, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Curve_5hivn"]
+max_value = 2.0
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.310714, 2), -0.222454, -0.222454, 0, 0, Vector2(0.896429, 1.51698), -1.46299, -1.46299, 0, 0, Vector2(1, 0.188679), -6.09579, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_lry0j"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.160714, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[node name="TestShip" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_sxm7e")
+
+[node name="sun" type="Node2D" parent="."]
+position = Vector2(965, 515)
+scale = Vector2(0.35, 0.35)
+script = ExtResource("1_1ndie")
+mass = 8.0
+stationary = true
+
+[node name="Sprite2D" type="Sprite2D" parent="sun"]
+texture = ExtResource("2_jvadm")
+
+[node name="initial_dir_vector" type="Node2D" parent="sun"]
+
+[node name="planet" type="Node2D" parent="."]
+position = Vector2(542, 556)
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_1ndie")
+mass = 1.0
+initial_vel = 6.985
+
+[node name="trail" type="Line2D" parent="planet"]
+top_level = true
+width = 2.0
+width_curve = SubResource("Curve_cxya8")
+gradient = SubResource("Gradient_550wj")
+script = ExtResource("3_akrfc")
+max_length = 100
+trail_color = Color(0.982722, 0.850381, 0.937702, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="planet"]
+texture = ExtResource("2_jvadm")
+
+[node name="initial_dir_vector" type="Node2D" parent="planet"]
+position = Vector2(160, 660)
+
+[node name="moon" type="Node2D" parent="."]
+position = Vector2(596, 505)
+scale = Vector2(0.035, 0.035)
+script = ExtResource("1_1ndie")
+mass = 0.33
+initial_vel = 11.0
+
+[node name="trail" type="Line2D" parent="moon"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_cxya8")
+gradient = SubResource("Gradient_550wj")
+script = ExtResource("3_akrfc")
+max_length = 100
+trail_color = Color(1, 1, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="moon"]
+texture = ExtResource("2_jvadm")
+
+[node name="initial_dir_vector" type="Node2D" parent="moon"]
+position = Vector2(771.428, 1685.71)
+
+[node name="ship" type="Node2D" parent="."]
+top_level = true
+script = ExtResource("4_wui1p")
+
+[node name="A" type="Node2D" parent="ship"]
+position = Vector2(280, 800)
+
+[node name="exhaust" type="Sprite2D" parent="ship/A"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_kenbm")
+offset = Vector2(-33, 50)
+
+[node name="trail" type="Line2D" parent="ship/A"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_5hivn")
+gradient = SubResource("Gradient_lry0j")
+script = ExtResource("3_akrfc")
+max_length = 500
+trail_color = Color(1, 1, 1, 1)
+
+[node name="B" type="Node2D" parent="ship"]
+position = Vector2(320, 800)
+
+[node name="exhaust" type="Sprite2D" parent="ship/B"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_kenbm")
+offset = Vector2(33, 50)
+
+[node name="trail" type="Line2D" parent="ship/B"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_5hivn")
+gradient = SubResource("Gradient_lry0j")
+script = ExtResource("3_akrfc")
+max_length = 500
+trail_color = Color(1, 1, 1, 1)
+
+[node name="forward" type="Node2D" parent="ship"]
+position = Vector2(300, 765.36)
+
+[node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("6_bfk7f")
+offset = Vector2(-2, 0)
+
+[node name="exhaust" type="Sprite2D" parent="ship/forward/ship_sprite"]
+position = Vector2(0, 68.8572)
+scale = Vector2(1.354, 2.599)
+texture = ExtResource("5_kenbm")
+offset = Vector2(0, 116.865)
+
+[node name="drift_effect" type="Sprite2D" parent="ship/forward/ship_sprite"]
+position = Vector2(0, 150)
+scale = Vector2(1.235, 1.235)
+texture = ExtResource("8_op2mh")
+
+[node name="Camera2D" type="Camera2D" parent="ship/forward"]
