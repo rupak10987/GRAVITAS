@@ -66,11 +66,13 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 
 func update(dt:float):
 	if stationary:
+		_owner.rotate((1/mass)*dt)
 		return
 	if _owner == null:
 		acc = Vector2.ZERO
 		return
-	_owner.rotate(mass*dt)
+	if !is_resource && !is_ship:
+		_owner.rotate((1/mass)*dt)
 	var vt:Vector2 = _owner.global_position - prev_pos
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt

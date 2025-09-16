@@ -29,7 +29,7 @@ rotational_thrust_power = 150.0
 collision_damper = 1.0
 
 [node name="A" type="Node2D" parent="ship"]
-position = Vector2(1847, 141.64)
+position = Vector2(1726, 957.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/A"]
 scale = Vector2(0.27, 0.27)
@@ -47,7 +47,7 @@ max_length = 500
 trail_color = Color(1, 1, 1, 1)
 
 [node name="B" type="Node2D" parent="ship"]
-position = Vector2(1887, 141.64)
+position = Vector2(1766, 957.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/B"]
 scale = Vector2(0.275, 0.275)
@@ -65,7 +65,7 @@ max_length = 500
 trail_color = Color(1, 1, 1, 1)
 
 [node name="forward" type="Node2D" parent="ship"]
-position = Vector2(1867, 107)
+position = Vector2(1746, 923)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
@@ -82,7 +82,7 @@ offset = Vector2(-2.625, 109.055)
 [node name="Camera2D" type="Camera2D" parent="ship/forward"]
 
 [node name="planet1" type="Node2D" parent="."]
-position = Vector2(69, 54)
+position = Vector2(504, 349)
 scale = Vector2(0.165, 0.165)
 script = ExtResource("2_gnfeo")
 mass = 2.0
@@ -104,7 +104,7 @@ texture = ExtResource("7_ljosu")
 position = Vector2(-1210, 290)
 
 [node name="planet2" type="Node2D" parent="."]
-position = Vector2(89, -38)
+position = Vector2(524, 257)
 scale = Vector2(0.07, 0.07)
 script = ExtResource("2_gnfeo")
 mass = 0.33
@@ -142,8 +142,4 @@ texture = ExtResource("7_ljosu")
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../sun")
 resource_count = 20
-
-[node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
-script = ExtResource("8_rhb7c")
-source_planet = NodePath("../planet1")
-resource_count = 3
+resource_rad = 15.0

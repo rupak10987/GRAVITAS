@@ -19,10 +19,10 @@ func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is self
 	match state:
 		"caged":
-			if pointB.is_resource:
+			if pointB.is_resource && (pointB.owner_planet.m_id == pointA.owner_planet.m_id):
 				var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 				var length_sqrd:float =max(dir.length_squared(), 1.0)
-				var F:Vector2 = (-dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
+				var F:Vector2 = (-dir * (G*1 )* pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
 				add_force(F)
 		"extracted":
 			if pointB.is_ship:
