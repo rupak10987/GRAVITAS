@@ -3,8 +3,12 @@ class_name Verlet_Ship
 var v_lines:Array = []
 var v_balls:Array = []
 var collect_radius:float = 40
+var resource:int = 0
 
-
+func _init() -> void:
+	ShipManager.active_ship = self
+	return
+	
 func add_line(l:Verlet_Line):
 	v_lines.append(l)
 	if !v_balls.has(l.pointA):
@@ -28,7 +32,7 @@ func look_for_resouce():
 func update(delta:float):
 	for line in v_lines:
 		line.update(delta)
-		line.pointA.update(delta) #update ship pointA
-		line.pointB.update(delta) #update ship pointB
+		#line.pointA.update(delta) #update ship pointA
+		#line.pointB.update(delta) #update ship pointB
 	look_for_resouce()
 	return

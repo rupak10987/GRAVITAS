@@ -13,6 +13,6 @@ func update(delta:float):
 	var dist:float =  (pointA._owner.global_position - pointB._owner.global_position).length()
 	var dir:Vector2 = (pointA._owner.global_position - pointB._owner.global_position).normalized()
 	var overlap:float = fit_length - dist
-	pointA._owner.global_position += dir*overlap*0.44
-	pointB._owner.global_position -= dir*overlap*0.44
+	pointA._owner.global_position += dir*overlap*0.5
+	pointB._owner.global_position -= dir*overlap*0.5
 	return

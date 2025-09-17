@@ -3,7 +3,7 @@ var ship:Verlet_Ship
 @onready var a = $A
 @onready var b = $B
 @onready var forward = $forward
-
+@onready var resource_amount = $forward/ship_sprite/Label
 @onready var left_thrust = $A/exhaust
 @onready var right_thrust = $B/exhaust
 @onready var full_thrust = $forward/ship_sprite/exhaust
@@ -79,12 +79,12 @@ func get_ship_drift_direction():
 	var drift_dir = (cur_pos - prev_pos).normalized()
 	return drift_dir
 	
-func _draw():
+#func _draw():
 	#for l in ship.v_lines:
 		#draw_circle(l.pointA._owner.global_position,l.pointA.radius,Color.RED,false,2)
 		#draw_circle(l.pointB._owner.global_position,l.pointB.radius,Color.RED,false,2)
 		#draw_line(l.pointA._owner.global_position,l.pointB._owner.global_position,Color.RED,2)
-	return
+	#return
 	
 func process_input():
 	left_thrust.visible = false
@@ -92,15 +92,16 @@ func process_input():
 	full_thrust.visible = false
 	if Input.is_action_pressed("full_thrust"):
 		pointC.add_force(get_ship_forward()*main_thrust_power) #15
+		
 		full_thrust.visible = true
 	if Input.is_action_pressed("right_thrust"):#if thrust on right ship rotates in anticlockwise
 		pointC.add_force(get_ship_right_angle_vector("ANTICLOCK")*rotational_thrust_power) #1.5
-		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*(rotational_thrust_power/10.0)) #0.1
+		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*(rotational_thrust_power/30)) #0.1
 		left_thrust.visible = true
 		
 	if Input.is_action_pressed("left_thrust"):#if thrust on left ship rotates in clockwise
 		pointC.add_force(get_ship_right_angle_vector("CLOCK")*rotational_thrust_power)
-		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*(rotational_thrust_power/10.0))
+		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*(rotational_thrust_power/30))
 		right_thrust.visible = true
 		
 
@@ -111,5 +112,6 @@ func _process(delta: float) -> void:
 	ship_bod.global_rotation = get_ship_rot() + PI/2
 	left_thrust.global_rotation = get_ship_rot() + PI/2
 	right_thrust.global_rotation = get_ship_rot() + PI/2
-	queue_redraw()
+	resource_amount.text = str(ship.resource)
+	#queue_redraw()
 	return

@@ -18,6 +18,6 @@ func _ready() -> void:
 func get_verlet_point():
 	return v_point
 #
-func _process(delta: float) -> void:
-	v_point.update(delta) #updates the planets positions
-	pass
+#func _process(delta: float) -> void:
+	#v_point.update(delta) #updates the planets positions
+	#pass
