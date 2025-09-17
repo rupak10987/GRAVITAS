@@ -24,30 +24,32 @@ func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is
 				var length_sqrd:float =max(dir.length_squared(), 1.0)
 				var F:Vector2 = (-dir * (G*1 )* pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
 				add_force(F)
-		"extracted":
-			if pointB.is_ship:
-				var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
-				var length_sqrd:float =max(dir.length_squared(), 1.0)
-				var F:Vector2 = (dir * G * pointB.mass  ) / length_sqrd #Gm1m2* pointA.mass
-				add_force(F)
+		#"extracted":
+	#attracted to ship regardless of the state
+	if pointB.is_ship:
+		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
+		var length_sqrd:float =max(dir.length_squared(), 1.0)
+		var F:Vector2 = (dir * G * pointB.mass  ) / length_sqrd #Gm1m2* pointA.mass
+		add_force(F)
 	return	
 func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#pointA is self
 	match state:
 		"caged":
 			var distance_from_owner_planet = (pointA._owner.global_position - owner_planet._owner.global_position).length()
 			var should_be_dist = owner_planet.radius - pointA.radius
-			if distance_from_owner_planet>should_be_dist:
+			if distance_from_owner_planet >= should_be_dist:
 				var overlap:float = distance_from_owner_planet-should_be_dist
 				var dir:Vector2 = (pointA._owner.global_position - owner_planet._owner.global_position).normalized()
-				pointA._owner.global_position -= (overlap)*dir*pointA.collision_dampening_constant * 5#0.15 is experimental value looks good
+				pointA._owner.global_position -= (overlap)* dir * 0.5
 		"extracted":
 			var dist:float = (pointB._owner.global_position - pointA._owner.global_position).length()
 			var should_be_dist = pointB.radius + pointA.radius
 			if dist < should_be_dist:
 				if pointB.is_ship:
+					ShipManager.add_resource(1)
 					state = "sucked"
 					pointA._owner.queue_free()
 					PointsManager.all_points.erase(pointA)
-					#pointA.queue_free()
+					pointA.queue_free()
 				# implement what happens when colidded with other planets and moons
 	return

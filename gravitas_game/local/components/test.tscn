@@ -1,32 +1,166 @@
-[gd_scene load_steps=11 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=42 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
+[ext_resource type="Texture2D" uid="uid://l4ayugs0ahp3" path="res://assets/star_dust2.png" id="2_ukg8b"]
 [ext_resource type="Script" path="res://local/components/ship/ship.gd" id="2_yk4bh"]
+[ext_resource type="Script" path="res://global/scripts/background_effects.gd" id="3_5t8pe"]
 [ext_resource type="SpriteFrames" uid="uid://dfenr615p4lnh" path="res://assets/effects/thrust_2/white_line_thrust.tres" id="3_sxatx"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="4_6xu5y"]
+[ext_resource type="Texture2D" uid="uid://bvcpxi4yli3vw" path="res://assets/effects/comet/0001.png" id="4_h2ir0"]
 [ext_resource type="Gradient" uid="uid://di1c172qecbyf" path="res://assets/trail_gradiant.tres" id="4_wp3pl"]
+[ext_resource type="Texture2D" uid="uid://dlwnx2bqcen1p" path="res://assets/effects/comet/0002.png" id="5_1na84"]
 [ext_resource type="Texture2D" uid="uid://b70uaba73q7h6" path="res://assets/ship6.png" id="5_c10im"]
+[ext_resource type="Texture2D" uid="uid://df8jlbpxr07a4" path="res://assets/effects/comet/0003.png" id="6_6wb28"]
+[ext_resource type="Texture2D" uid="uid://d3ftcnwhalltv" path="res://assets/effects/comet/0004.png" id="7_2k2tc"]
 [ext_resource type="Texture2D" uid="uid://bjsictmp2tmur" path="res://assets/planet.png" id="7_ljosu"]
 [ext_resource type="Script" path="res://local/components/collectables/resources.gd" id="8_rhb7c"]
+[ext_resource type="Texture2D" uid="uid://rinstrfrkueo" path="res://assets/effects/comet/0005.png" id="8_x67rh"]
+[ext_resource type="Texture2D" uid="uid://8m43ixa2y0pe" path="res://assets/effects/comet/0006.png" id="9_qg6gb"]
+[ext_resource type="Texture2D" uid="uid://dshicw0dp8fid" path="res://assets/effects/comet/0007.png" id="10_s2elk"]
+[ext_resource type="Texture2D" uid="uid://d371magshk03g" path="res://assets/effects/comet/0008.png" id="11_4p8y3"]
+[ext_resource type="Texture2D" uid="uid://d37u6cbwtcmy3" path="res://assets/effects/comet/0009.png" id="12_a1kpi"]
+[ext_resource type="Texture2D" uid="uid://bgestu5yuy28c" path="res://assets/effects/comet/0010.png" id="13_nuq6e"]
+[ext_resource type="Texture2D" uid="uid://bwed078emojca" path="res://assets/effects/comet/0011.png" id="14_e3qrd"]
+[ext_resource type="Texture2D" uid="uid://c4jkkp8e0h24v" path="res://assets/effects/comet/0012.png" id="15_5wnkv"]
+[ext_resource type="Texture2D" uid="uid://dvlqxty4adwq3" path="res://assets/effects/comet/0013.png" id="16_0fnh8"]
+[ext_resource type="Texture2D" uid="uid://ddohfv7a40cwo" path="res://assets/effects/comet/0014.png" id="17_p1xj6"]
+[ext_resource type="Texture2D" uid="uid://cqc4fnqv5dmbq" path="res://assets/effects/comet/0015.png" id="18_2gof6"]
+[ext_resource type="Texture2D" uid="uid://bwe4t34cfg4h8" path="res://assets/effects/comet/0016.png" id="19_igo6q"]
+[ext_resource type="Texture2D" uid="uid://cm4oq5501bwpg" path="res://assets/effects/comet/0017.png" id="20_xbwv1"]
+[ext_resource type="Texture2D" uid="uid://b2u1uxxmrmbh0" path="res://assets/effects/comet/0018.png" id="21_blhgk"]
+[ext_resource type="Texture2D" uid="uid://drjscrt0veksl" path="res://assets/effects/comet/0019.png" id="22_nu2di"]
+[ext_resource type="Texture2D" uid="uid://cho2dm7kir52e" path="res://assets/effects/comet/0020.png" id="23_yy714"]
+[ext_resource type="Texture2D" uid="uid://tcln26aa3gts" path="res://assets/effects/comet/0021.png" id="24_ojy52"]
+[ext_resource type="Texture2D" uid="uid://chrflqsfgi1ml" path="res://assets/effects/comet/0022.png" id="25_lxfdq"]
+[ext_resource type="Texture2D" uid="uid://dmbd7kvccr7rp" path="res://assets/effects/comet/0023.png" id="26_xwb37"]
+[ext_resource type="Texture2D" uid="uid://cuq48m0kn2ugg" path="res://assets/effects/comet/0024.png" id="27_rlya3"]
+[ext_resource type="Texture2D" uid="uid://cnvaiodx3qebs" path="res://assets/effects/comet/0025.png" id="28_kh8s7"]
+[ext_resource type="Texture2D" uid="uid://bolbqrw8t2i8l" path="res://assets/effects/comet/0026.png" id="29_kf0oq"]
+[ext_resource type="Texture2D" uid="uid://dw02l527g56dt" path="res://assets/effects/comet/0027.png" id="30_a38on"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_h2ir0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1na84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6wb28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2k2tc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_x67rh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qg6gb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s2elk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4p8y3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_a1kpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_nuq6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_e3qrd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5wnkv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_0fnh8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_p1xj6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_2gof6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_igo6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_xbwv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_blhgk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_nu2di")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_yy714")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ojy52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_lxfdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_xwb37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_rlya3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_kh8s7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_kf0oq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_a38on")
+}],
+"loop": false,
+"name": &"default",
+"speed": 60.0
+}]
 
 [sub_resource type="Curve" id="Curve_w0nla"]
 max_value = 2.0
 _data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.310714, 2), -0.222454, -0.222454, 0, 0, Vector2(0.896429, 1.51698), -1.46299, -1.46299, 0, 0, Vector2(1, 0.188679), -6.09579, 0.0, 0, 0]
 point_count = 4
 
+[sub_resource type="LabelSettings" id="LabelSettings_flxir"]
+font_color = Color(0, 0, 0, 1)
+outline_size = 5
+
 [node name="test" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_yp8k5")
 
+[node name="bkg" type="Sprite2D" parent="."]
+position = Vector2(971, 540)
+texture = ExtResource("2_ukg8b")
+script = ExtResource("3_5t8pe")
+
+[node name="comets" type="AnimatedSprite2D" parent="bkg"]
+position = Vector2(373, 84)
+scale = Vector2(0.55, 0.55)
+sprite_frames = SubResource("SpriteFrames_ot011")
+frame = 26
+frame_progress = 1.0
+
 [node name="ship" type="Node2D" parent="."]
 top_level = true
 script = ExtResource("2_yk4bh")
 attraction_constant = 10.0
-main_thrust_power = 200.0
-rotational_thrust_power = 150.0
-collision_damper = 1.0
+main_thrust_power = 300.0
+rotational_thrust_power = 200.0
+collision_damper = 0.15
 
 [node name="A" type="Node2D" parent="ship"]
 position = Vector2(1726, 957.64)
@@ -44,7 +178,6 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
 max_length = 500
-trail_color = Color(1, 1, 1, 1)
 
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(1766, 957.64)
@@ -62,7 +195,6 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
 max_length = 500
-trail_color = Color(1, 1, 1, 1)
 
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(1746, 923)
@@ -79,51 +211,17 @@ sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
 offset = Vector2(-2.625, 109.055)
 
+[node name="Label" type="Label" parent="ship/forward/ship_sprite"]
+offset_left = -22.0
+offset_top = 2.35999
+offset_right = 18.0
+offset_bottom = 25.36
+text = "0"
+label_settings = SubResource("LabelSettings_flxir")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Camera2D" type="Camera2D" parent="ship/forward"]
-
-[node name="planet1" type="Node2D" parent="."]
-position = Vector2(504, 349)
-scale = Vector2(0.165, 0.165)
-script = ExtResource("2_gnfeo")
-mass = 2.0
-initial_vel = 20.0
-
-[node name="trail" type="Line2D" parent="planet1"]
-top_level = true
-width = 2.0
-width_curve = SubResource("Curve_w0nla")
-gradient = ExtResource("4_wp3pl")
-script = ExtResource("4_6xu5y")
-max_length = 1000
-trail_color = Color(0.982722, 0.850381, 0.937702, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="planet1"]
-texture = ExtResource("7_ljosu")
-
-[node name="initial_dir_vector" type="Node2D" parent="planet1"]
-position = Vector2(-1210, 290)
-
-[node name="planet2" type="Node2D" parent="."]
-position = Vector2(524, 257)
-scale = Vector2(0.07, 0.07)
-script = ExtResource("2_gnfeo")
-mass = 0.33
-initial_vel = 20.0
-
-[node name="trail" type="Line2D" parent="planet2"]
-top_level = true
-width = 1.0
-width_curve = SubResource("Curve_w0nla")
-gradient = ExtResource("4_wp3pl")
-script = ExtResource("4_6xu5y")
-max_length = 1000
-trail_color = Color(1, 1, 1, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="planet2"]
-texture = ExtResource("7_ljosu")
-
-[node name="initial_dir_vector" type="Node2D" parent="planet2"]
-position = Vector2(-1928.57, 385.714)
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
@@ -143,3 +241,49 @@ script = ExtResource("8_rhb7c")
 source_planet = NodePath("../sun")
 resource_count = 20
 resource_rad = 15.0
+
+[node name="planets" type="Node2D" parent="."]
+
+[node name="planet2" type="Node2D" parent="planets"]
+position = Vector2(413, 405)
+scale = Vector2(0.07, 0.07)
+script = ExtResource("2_gnfeo")
+mass = 0.33
+initial_vel = 20.0
+
+[node name="trail" type="Line2D" parent="planets/planet2"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_w0nla")
+gradient = ExtResource("4_wp3pl")
+script = ExtResource("4_6xu5y")
+max_length = 1000
+
+[node name="Sprite2D" type="Sprite2D" parent="planets/planet2"]
+texture = ExtResource("7_ljosu")
+
+[node name="initial_dir_vector" type="Node2D" parent="planets/planet2"]
+position = Vector2(-1928.57, 385.714)
+
+[node name="planet1" type="Node2D" parent="planets"]
+position = Vector2(504, 349)
+scale = Vector2(0.165, 0.165)
+script = ExtResource("2_gnfeo")
+mass = 2.0
+initial_vel = 20.0
+
+[node name="trail" type="Line2D" parent="planets/planet1"]
+top_level = true
+width = 2.0
+width_curve = SubResource("Curve_w0nla")
+gradient = ExtResource("4_wp3pl")
+script = ExtResource("4_6xu5y")
+max_length = 1000
+
+[node name="Sprite2D" type="Sprite2D" parent="planets/planet1"]
+texture = ExtResource("7_ljosu")
+
+[node name="initial_dir_vector" type="Node2D" parent="planets/planet1"]
+position = Vector2(-1210, 290)
+
+[connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]

@@ -1,8 +1,7 @@
 extends Node2D
 class_name POINTS
 var all_points:Array = []
-
-func calculate_gravity_and_collision():
+func calculate_gravity_and_collision(delta:float):
 	for p1 in all_points:
 		for p2 in all_points:
 			if p1.m_id== p2.m_id:
@@ -10,4 +9,5 @@ func calculate_gravity_and_collision():
 			p1.collision_detection_response(p1,p2)
 			var min_pull_const = min(p1.pull_constant,p2.pull_constant) #reduced pull constant for ship points
 			p1.apply_gravity(p1,p2, min_pull_const)
+		p1.update(delta)
 			

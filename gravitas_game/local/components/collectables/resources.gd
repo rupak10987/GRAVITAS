@@ -25,7 +25,7 @@ func _ready() -> void:
 	return
 
 
-func _process(delta: float) -> void:
-	for i in points:
-		i.update(delta)
-	pass
+#func _process(delta: float) -> void:
+	#for i in points:
+		#i.update(delta)
+	#pass

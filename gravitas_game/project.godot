@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 PointsManager="*res://global/scripts/points_manager.gd"
+ShipManager="*res://global/scripts/ship_manager.gd"
 
 [display]
 

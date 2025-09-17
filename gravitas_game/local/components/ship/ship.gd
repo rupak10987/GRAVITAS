@@ -3,7 +3,7 @@ var ship:Verlet_Ship
 @onready var a = $A
 @onready var b = $B
 @onready var forward = $forward
-
+@onready var resource_amount = $forward/ship_sprite/Label
 @onready var left_thrust = $A/exhaust
 @onready var right_thrust = $B/exhaust
 @onready var full_thrust = $forward/ship_sprite/exhaust
@@ -79,12 +79,12 @@ func get_ship_drift_direction():
 	var drift_dir = (cur_pos - prev_pos).normalized()
 	return drift_dir
 	
-func _draw():
-	for l in ship.v_lines:
-		draw_circle(l.pointA._owner.global_position,l.pointA.radius,Color.RED,false,2)
-		draw_circle(l.pointB._owner.global_position,l.pointB.radius,Color.RED,false,2)
-		draw_line(l.pointA._owner.global_position,l.pointB._owner.global_position,Color.RED,2)
-	return
+#func _draw():
+	#for l in ship.v_lines:
+		#draw_circle(l.pointA._owner.global_position,l.pointA.radius,Color.RED,false,2)
+		#draw_circle(l.pointB._owner.global_position,l.pointB.radius,Color.RED,false,2)
+		#draw_line(l.pointA._owner.global_position,l.pointB._owner.global_position,Color.RED,2)
+	#return
 	
 func process_input():
 	left_thrust.visible = false
@@ -112,5 +112,6 @@ func _process(delta: float) -> void:
 	ship_bod.global_rotation = get_ship_rot() + PI/2
 	left_thrust.global_rotation = get_ship_rot() + PI/2
 	right_thrust.global_rotation = get_ship_rot() + PI/2
-	queue_redraw()
+	resource_amount.text = str(ship.resource)
+	#queue_redraw()
 	return
