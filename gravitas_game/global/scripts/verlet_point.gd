@@ -74,6 +74,11 @@ func update(dt:float):
 	if !is_resource && !is_ship:
 		_owner.rotate((1/mass)*dt)
 	var vt:Vector2 = _owner.global_position - prev_pos
+	
+	##a maximum velocity for the ship
+	#if is_ship && vt.length()>10:
+		#vt = vt.normalized()*10
+		
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt
 	acc = Vector2.ZERO

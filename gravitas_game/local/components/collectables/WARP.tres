@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cwog8t8ubx7cu"]
+
+[ext_resource type="Shader" path="res://local/components/collectables/WARP.gdshader" id="1_xpcym"]
+
+[resource]
+shader = ExtResource("1_xpcym")
+shader_parameter/sources = null
+shader_parameter/masses = null
+shader_parameter/source_count = null
+shader_parameter/warp_strength = 0.08
+shader_parameter/influence_threshold = 0.02
+shader_parameter/line_thickness = 0.012
+shader_parameter/grid_density = 24.0
+shader_parameter/grid_color = Vector3(1, 1, 0)
