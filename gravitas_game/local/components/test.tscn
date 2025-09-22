@@ -1,4 +1,4 @@
-[gd_scene load_steps=81 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=78 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -71,12 +71,9 @@
 [ext_resource type="Texture2D" uid="uid://ccj2eowui1prw" path="res://assets/effects/comet_whoosh/0058.png" id="61_luw03"]
 [ext_resource type="Texture2D" uid="uid://dosp2ff643y6j" path="res://assets/effects/comet_whoosh/0059.png" id="62_w3fem"]
 [ext_resource type="Texture2D" uid="uid://cd2n6dmco6iqt" path="res://assets/effects/comet_whoosh/0060.png" id="63_ey2ti"]
-[ext_resource type="Texture2D" uid="uid://cxgspmv8vj51i" path="res://assets/buttons/left.png" id="72_6tl2h"]
-[ext_resource type="Texture2D" uid="uid://duahr0qisn7j6" path="res://assets/buttons/left_pressed.png" id="73_pqlam"]
-[ext_resource type="Texture2D" uid="uid://c1hra2yhcse4k" path="res://assets/buttons/right.png" id="74_isnn1"]
-[ext_resource type="Texture2D" uid="uid://bxryreg33h1wq" path="res://assets/buttons/right_pressed.png" id="75_wr1pd"]
-[ext_resource type="Texture2D" uid="uid://d4k7bkrrlfnst" path="res://assets/buttons/thrust.png" id="76_ut2uj"]
-[ext_resource type="Texture2D" uid="uid://di4xv52sslgtu" path="res://assets/buttons/thrust_pressed.png" id="77_8o7rj"]
+[ext_resource type="Texture2D" uid="uid://bs14rpwlj3o8k" path="res://assets/buttons/thrust2.png" id="72_oecux"]
+[ext_resource type="Texture2D" uid="uid://cwgmwq24w232s" path="res://assets/buttons/thrust2_pressed.png" id="73_0ggoq"]
+[ext_resource type="PackedScene" uid="uid://owxkmcv5kei1" path="res://global/scenes/joystick.tscn" id="78_kw5xn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
@@ -429,23 +426,28 @@ resource_rad = 15.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="thrust" type="TouchScreenButton" parent="CanvasLayer"]
-position = Vector2(1595, 650)
+[node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+knob_radius = 180.0
+
+[node name="thrust_controll" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="thrust" type="TouchScreenButton" parent="CanvasLayer/thrust_controll"]
+position = Vector2(-400, -400)
 scale = Vector2(1.5, 1.5)
-texture_normal = ExtResource("76_ut2uj")
-texture_pressed = ExtResource("77_8o7rj")
+texture_normal = ExtResource("72_oecux")
+texture_pressed = ExtResource("73_0ggoq")
 action = "full_thrust"
-
-[node name="left" type="TouchScreenButton" parent="CanvasLayer"]
-position = Vector2(100, 800)
-texture_normal = ExtResource("72_6tl2h")
-texture_pressed = ExtResource("73_pqlam")
-action = "left_thrust"
-
-[node name="right" type="TouchScreenButton" parent="CanvasLayer"]
-position = Vector2(350, 800)
-texture_normal = ExtResource("74_isnn1")
-texture_pressed = ExtResource("75_wr1pd")
-action = "right_thrust"
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]
