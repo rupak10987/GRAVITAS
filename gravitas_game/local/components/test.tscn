@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=81 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -6,122 +6,260 @@
 [ext_resource type="Script" path="res://local/components/ship/ship.gd" id="2_yk4bh"]
 [ext_resource type="Script" path="res://global/scripts/background_effects.gd" id="3_5t8pe"]
 [ext_resource type="SpriteFrames" uid="uid://dfenr615p4lnh" path="res://assets/effects/thrust_2/white_line_thrust.tres" id="3_sxatx"]
+[ext_resource type="Texture2D" uid="uid://coj8kteid0fe8" path="res://assets/effects/comet_whoosh/0001.png" id="4_0wq1x"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="4_6xu5y"]
-[ext_resource type="Texture2D" uid="uid://bvcpxi4yli3vw" path="res://assets/effects/comet/0001.png" id="4_h2ir0"]
 [ext_resource type="Gradient" uid="uid://di1c172qecbyf" path="res://assets/trail_gradiant.tres" id="4_wp3pl"]
-[ext_resource type="Texture2D" uid="uid://dlwnx2bqcen1p" path="res://assets/effects/comet/0002.png" id="5_1na84"]
 [ext_resource type="Texture2D" uid="uid://b70uaba73q7h6" path="res://assets/ship6.png" id="5_c10im"]
-[ext_resource type="Texture2D" uid="uid://df8jlbpxr07a4" path="res://assets/effects/comet/0003.png" id="6_6wb28"]
-[ext_resource type="Texture2D" uid="uid://d3ftcnwhalltv" path="res://assets/effects/comet/0004.png" id="7_2k2tc"]
+[ext_resource type="Texture2D" uid="uid://c5aegpbrm8436" path="res://assets/effects/comet_whoosh/0002.png" id="5_n6vtr"]
+[ext_resource type="Texture2D" uid="uid://dgsrj1xn3ptdx" path="res://assets/effects/comet_whoosh/0003.png" id="6_bb63x"]
+[ext_resource type="Texture2D" uid="uid://gml3q56p6hhn" path="res://assets/effects/comet_whoosh/0004.png" id="7_j8bsm"]
 [ext_resource type="Texture2D" uid="uid://bjsictmp2tmur" path="res://assets/planet.png" id="7_ljosu"]
+[ext_resource type="Texture2D" uid="uid://5bi6o5aj3jaq" path="res://assets/effects/comet_whoosh/0005.png" id="8_2nvbn"]
 [ext_resource type="Script" path="res://local/components/collectables/resources.gd" id="8_rhb7c"]
-[ext_resource type="Texture2D" uid="uid://rinstrfrkueo" path="res://assets/effects/comet/0005.png" id="8_x67rh"]
-[ext_resource type="Texture2D" uid="uid://8m43ixa2y0pe" path="res://assets/effects/comet/0006.png" id="9_qg6gb"]
-[ext_resource type="Texture2D" uid="uid://dshicw0dp8fid" path="res://assets/effects/comet/0007.png" id="10_s2elk"]
-[ext_resource type="Texture2D" uid="uid://d371magshk03g" path="res://assets/effects/comet/0008.png" id="11_4p8y3"]
-[ext_resource type="Texture2D" uid="uid://d37u6cbwtcmy3" path="res://assets/effects/comet/0009.png" id="12_a1kpi"]
-[ext_resource type="Texture2D" uid="uid://bgestu5yuy28c" path="res://assets/effects/comet/0010.png" id="13_nuq6e"]
-[ext_resource type="Texture2D" uid="uid://bwed078emojca" path="res://assets/effects/comet/0011.png" id="14_e3qrd"]
-[ext_resource type="Texture2D" uid="uid://c4jkkp8e0h24v" path="res://assets/effects/comet/0012.png" id="15_5wnkv"]
-[ext_resource type="Texture2D" uid="uid://dvlqxty4adwq3" path="res://assets/effects/comet/0013.png" id="16_0fnh8"]
-[ext_resource type="Texture2D" uid="uid://ddohfv7a40cwo" path="res://assets/effects/comet/0014.png" id="17_p1xj6"]
-[ext_resource type="Texture2D" uid="uid://cqc4fnqv5dmbq" path="res://assets/effects/comet/0015.png" id="18_2gof6"]
-[ext_resource type="Texture2D" uid="uid://bwe4t34cfg4h8" path="res://assets/effects/comet/0016.png" id="19_igo6q"]
-[ext_resource type="Texture2D" uid="uid://cm4oq5501bwpg" path="res://assets/effects/comet/0017.png" id="20_xbwv1"]
-[ext_resource type="Texture2D" uid="uid://b2u1uxxmrmbh0" path="res://assets/effects/comet/0018.png" id="21_blhgk"]
-[ext_resource type="Texture2D" uid="uid://drjscrt0veksl" path="res://assets/effects/comet/0019.png" id="22_nu2di"]
-[ext_resource type="Texture2D" uid="uid://cho2dm7kir52e" path="res://assets/effects/comet/0020.png" id="23_yy714"]
-[ext_resource type="Texture2D" uid="uid://tcln26aa3gts" path="res://assets/effects/comet/0021.png" id="24_ojy52"]
-[ext_resource type="Texture2D" uid="uid://chrflqsfgi1ml" path="res://assets/effects/comet/0022.png" id="25_lxfdq"]
-[ext_resource type="Texture2D" uid="uid://dmbd7kvccr7rp" path="res://assets/effects/comet/0023.png" id="26_xwb37"]
-[ext_resource type="Texture2D" uid="uid://cuq48m0kn2ugg" path="res://assets/effects/comet/0024.png" id="27_rlya3"]
-[ext_resource type="Texture2D" uid="uid://cnvaiodx3qebs" path="res://assets/effects/comet/0025.png" id="28_kh8s7"]
-[ext_resource type="Texture2D" uid="uid://bolbqrw8t2i8l" path="res://assets/effects/comet/0026.png" id="29_kf0oq"]
-[ext_resource type="Texture2D" uid="uid://dw02l527g56dt" path="res://assets/effects/comet/0027.png" id="30_a38on"]
+[ext_resource type="Texture2D" uid="uid://bip5tnxoqeccb" path="res://assets/effects/comet_whoosh/0006.png" id="9_08srr"]
+[ext_resource type="Texture2D" uid="uid://cwsyr43mm8r4i" path="res://assets/effects/comet_whoosh/0007.png" id="10_ijgt7"]
+[ext_resource type="Texture2D" uid="uid://drrt7gprjodgo" path="res://assets/effects/comet_whoosh/0008.png" id="11_4cav6"]
+[ext_resource type="Texture2D" uid="uid://c851y2n6pm5pq" path="res://assets/effects/comet_whoosh/0009.png" id="12_fnyuv"]
+[ext_resource type="Texture2D" uid="uid://bx0sf01cy2q8h" path="res://assets/effects/comet_whoosh/0010.png" id="13_3ktg3"]
+[ext_resource type="Texture2D" uid="uid://35ixpjg3xdsd" path="res://assets/effects/comet_whoosh/0011.png" id="14_cy65u"]
+[ext_resource type="Texture2D" uid="uid://byeuqdg6moc5v" path="res://assets/effects/comet_whoosh/0012.png" id="15_efw15"]
+[ext_resource type="Texture2D" uid="uid://br7k8ajqake82" path="res://assets/effects/comet_whoosh/0013.png" id="16_i8wsx"]
+[ext_resource type="Texture2D" uid="uid://bl1vy2edjtx6f" path="res://assets/effects/comet_whoosh/0014.png" id="17_1wt5t"]
+[ext_resource type="Texture2D" uid="uid://ct78frwdgtv35" path="res://assets/effects/comet_whoosh/0015.png" id="18_dl037"]
+[ext_resource type="Texture2D" uid="uid://ds86fipapxl24" path="res://assets/effects/comet_whoosh/0016.png" id="19_r23rr"]
+[ext_resource type="Texture2D" uid="uid://bsvbhpbfe2m5o" path="res://assets/effects/comet_whoosh/0017.png" id="20_ah1kl"]
+[ext_resource type="Texture2D" uid="uid://bxbtjxvq4cmt" path="res://assets/effects/comet_whoosh/0018.png" id="21_o2yap"]
+[ext_resource type="Texture2D" uid="uid://bywg4vhhnm2y7" path="res://assets/effects/comet_whoosh/0019.png" id="22_o3yly"]
+[ext_resource type="Texture2D" uid="uid://dt0hmnhhphrq7" path="res://assets/effects/comet_whoosh/0020.png" id="23_50gcy"]
+[ext_resource type="Texture2D" uid="uid://olxfic38m5v" path="res://assets/effects/comet_whoosh/0021.png" id="24_mka5d"]
+[ext_resource type="Texture2D" uid="uid://cc44xu2yvfrl" path="res://assets/effects/comet_whoosh/0022.png" id="25_5i2w8"]
+[ext_resource type="Texture2D" uid="uid://bb52cl20nfqr8" path="res://assets/effects/comet_whoosh/0023.png" id="26_d8f2s"]
+[ext_resource type="Texture2D" uid="uid://dj8u77ogi1fgm" path="res://assets/effects/comet_whoosh/0024.png" id="27_y260s"]
+[ext_resource type="Texture2D" uid="uid://dyplqas7pa4i7" path="res://assets/effects/comet_whoosh/0025.png" id="28_qek0q"]
+[ext_resource type="Texture2D" uid="uid://cntl61oghex8" path="res://assets/effects/comet_whoosh/0026.png" id="29_s5p4t"]
+[ext_resource type="Texture2D" uid="uid://ckh7xjuj2yby7" path="res://assets/effects/comet_whoosh/0027.png" id="30_75rbg"]
+[ext_resource type="Texture2D" uid="uid://dbc12aq71gy8h" path="res://assets/effects/comet_whoosh/0028.png" id="31_bedsc"]
+[ext_resource type="Texture2D" uid="uid://626kx65ts6lk" path="res://assets/effects/comet_whoosh/0029.png" id="32_2aq55"]
+[ext_resource type="Texture2D" uid="uid://bbmsfop8asp4s" path="res://assets/effects/comet_whoosh/0030.png" id="33_fsoy6"]
+[ext_resource type="Texture2D" uid="uid://bi24x8tahsw1h" path="res://assets/effects/comet_whoosh/0031.png" id="34_svtbf"]
+[ext_resource type="Texture2D" uid="uid://bdeg8pmh1s5dm" path="res://assets/effects/comet_whoosh/0032.png" id="35_ti0jl"]
+[ext_resource type="Texture2D" uid="uid://wygr4dkkhp1" path="res://assets/effects/comet_whoosh/0033.png" id="36_844dt"]
+[ext_resource type="Texture2D" uid="uid://bphjtk5kxbiqp" path="res://assets/effects/comet_whoosh/0034.png" id="37_pgvt4"]
+[ext_resource type="Texture2D" uid="uid://dyigpnxdui4bu" path="res://assets/effects/comet_whoosh/0035.png" id="38_u0la5"]
+[ext_resource type="Texture2D" uid="uid://dridpnsbdy1e4" path="res://assets/effects/comet_whoosh/0036.png" id="39_ce0qr"]
+[ext_resource type="Texture2D" uid="uid://pc2rx60uehf3" path="res://assets/effects/comet_whoosh/0037.png" id="40_62s2p"]
+[ext_resource type="Texture2D" uid="uid://d0iu86t1aljbi" path="res://assets/effects/comet_whoosh/0038.png" id="41_2l8nh"]
+[ext_resource type="Texture2D" uid="uid://vxnlyydpd7is" path="res://assets/effects/comet_whoosh/0039.png" id="42_x2qgj"]
+[ext_resource type="Texture2D" uid="uid://vo3db54cnxo" path="res://assets/effects/comet_whoosh/0040.png" id="43_rkit6"]
+[ext_resource type="Texture2D" uid="uid://70v3pwgrn6oj" path="res://assets/effects/comet_whoosh/0041.png" id="44_21xr0"]
+[ext_resource type="Texture2D" uid="uid://c2t3ueaisple5" path="res://assets/effects/comet_whoosh/0042.png" id="45_4q3px"]
+[ext_resource type="Texture2D" uid="uid://b41lua8prh0sy" path="res://assets/effects/comet_whoosh/0043.png" id="46_kybll"]
+[ext_resource type="Texture2D" uid="uid://sn5kodjdxi8i" path="res://assets/effects/comet_whoosh/0044.png" id="47_6j5j8"]
+[ext_resource type="Texture2D" uid="uid://cf7euwpys1im7" path="res://assets/effects/comet_whoosh/0045.png" id="48_nb1lc"]
+[ext_resource type="Texture2D" uid="uid://senyo4ayji7f" path="res://assets/effects/comet_whoosh/0046.png" id="49_ottwj"]
+[ext_resource type="Texture2D" uid="uid://dmjqdf3fi4a1s" path="res://assets/effects/comet_whoosh/0047.png" id="50_su57v"]
+[ext_resource type="Texture2D" uid="uid://d3kcbc3rhwfy" path="res://assets/effects/comet_whoosh/0048.png" id="51_4fgiv"]
+[ext_resource type="Texture2D" uid="uid://bcrefw5uc4p6u" path="res://assets/effects/comet_whoosh/0049.png" id="52_wcjma"]
+[ext_resource type="Texture2D" uid="uid://dk7i1o3kq144v" path="res://assets/effects/comet_whoosh/0050.png" id="53_us0ht"]
+[ext_resource type="Texture2D" uid="uid://bn535qckmet5o" path="res://assets/effects/comet_whoosh/0051.png" id="54_loy7b"]
+[ext_resource type="Texture2D" uid="uid://devj151bxi2uu" path="res://assets/effects/comet_whoosh/0052.png" id="55_3be3g"]
+[ext_resource type="Texture2D" uid="uid://cca7ek682s8po" path="res://assets/effects/comet_whoosh/0053.png" id="56_1g53f"]
+[ext_resource type="Texture2D" uid="uid://dhkg7tgqewu5c" path="res://assets/effects/comet_whoosh/0054.png" id="57_3ygej"]
+[ext_resource type="Texture2D" uid="uid://rm3jaefql5tu" path="res://assets/effects/comet_whoosh/0055.png" id="58_00by7"]
+[ext_resource type="Texture2D" uid="uid://dgcrnaqgk3wr3" path="res://assets/effects/comet_whoosh/0056.png" id="59_qilc2"]
+[ext_resource type="Texture2D" uid="uid://cfnf3j3gtblgj" path="res://assets/effects/comet_whoosh/0057.png" id="60_gw7kv"]
+[ext_resource type="Texture2D" uid="uid://ccj2eowui1prw" path="res://assets/effects/comet_whoosh/0058.png" id="61_luw03"]
+[ext_resource type="Texture2D" uid="uid://dosp2ff643y6j" path="res://assets/effects/comet_whoosh/0059.png" id="62_w3fem"]
+[ext_resource type="Texture2D" uid="uid://cd2n6dmco6iqt" path="res://assets/effects/comet_whoosh/0060.png" id="63_ey2ti"]
+[ext_resource type="Texture2D" uid="uid://cxgspmv8vj51i" path="res://assets/buttons/left.png" id="72_6tl2h"]
+[ext_resource type="Texture2D" uid="uid://duahr0qisn7j6" path="res://assets/buttons/left_pressed.png" id="73_pqlam"]
+[ext_resource type="Texture2D" uid="uid://c1hra2yhcse4k" path="res://assets/buttons/right.png" id="74_isnn1"]
+[ext_resource type="Texture2D" uid="uid://bxryreg33h1wq" path="res://assets/buttons/right_pressed.png" id="75_wr1pd"]
+[ext_resource type="Texture2D" uid="uid://d4k7bkrrlfnst" path="res://assets/buttons/thrust.png" id="76_ut2uj"]
+[ext_resource type="Texture2D" uid="uid://di4xv52sslgtu" path="res://assets/buttons/thrust_pressed.png" id="77_8o7rj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_h2ir0")
+"texture": ExtResource("4_0wq1x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_1na84")
+"texture": ExtResource("5_n6vtr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_6wb28")
+"texture": ExtResource("6_bb63x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_2k2tc")
+"texture": ExtResource("7_j8bsm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_x67rh")
+"texture": ExtResource("8_2nvbn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_qg6gb")
+"texture": ExtResource("9_08srr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_s2elk")
+"texture": ExtResource("10_ijgt7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_4p8y3")
+"texture": ExtResource("11_4cav6")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_a1kpi")
+"texture": ExtResource("12_fnyuv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_nuq6e")
+"texture": ExtResource("13_3ktg3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_e3qrd")
+"texture": ExtResource("14_cy65u")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_5wnkv")
+"texture": ExtResource("15_efw15")
 }, {
 "duration": 1.0,
-"texture": ExtResource("16_0fnh8")
+"texture": ExtResource("16_i8wsx")
 }, {
 "duration": 1.0,
-"texture": ExtResource("17_p1xj6")
+"texture": ExtResource("17_1wt5t")
 }, {
 "duration": 1.0,
-"texture": ExtResource("18_2gof6")
+"texture": ExtResource("18_dl037")
 }, {
 "duration": 1.0,
-"texture": ExtResource("19_igo6q")
+"texture": ExtResource("19_r23rr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_xbwv1")
+"texture": ExtResource("20_ah1kl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_blhgk")
+"texture": ExtResource("21_o2yap")
 }, {
 "duration": 1.0,
-"texture": ExtResource("22_nu2di")
+"texture": ExtResource("22_o3yly")
 }, {
 "duration": 1.0,
-"texture": ExtResource("23_yy714")
+"texture": ExtResource("23_50gcy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("24_ojy52")
+"texture": ExtResource("24_mka5d")
 }, {
 "duration": 1.0,
-"texture": ExtResource("25_lxfdq")
+"texture": ExtResource("25_5i2w8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("26_xwb37")
+"texture": ExtResource("26_d8f2s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("27_rlya3")
+"texture": ExtResource("27_y260s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("28_kh8s7")
+"texture": ExtResource("28_qek0q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("29_kf0oq")
+"texture": ExtResource("29_s5p4t")
 }, {
 "duration": 1.0,
-"texture": ExtResource("30_a38on")
+"texture": ExtResource("30_75rbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_bedsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_2aq55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_fsoy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_svtbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_ti0jl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_844dt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_pgvt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_u0la5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_ce0qr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_62s2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_2l8nh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_x2qgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_rkit6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_21xr0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_4q3px")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_kybll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_6j5j8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_nb1lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_ottwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_su57v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_4fgiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_wcjma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_us0ht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_loy7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_3be3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_1g53f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_3ygej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_00by7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_qilc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_gw7kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_luw03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_w3fem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_ey2ti")
 }],
 "loop": false,
 "name": &"default",
@@ -148,28 +286,25 @@ texture = ExtResource("2_ukg8b")
 script = ExtResource("3_5t8pe")
 
 [node name="comets" type="AnimatedSprite2D" parent="bkg"]
-position = Vector2(373, 84)
+position = Vector2(-7, -20)
 scale = Vector2(0.55, 0.55)
 sprite_frames = SubResource("SpriteFrames_ot011")
-frame = 26
-frame_progress = 1.0
 
 [node name="ship" type="Node2D" parent="."]
 top_level = true
 script = ExtResource("2_yk4bh")
-attraction_constant = 10.0
-main_thrust_power = 300.0
-rotational_thrust_power = 200.0
+attraction_constant = 30.0
+main_thrust_power = 200.0
 collision_damper = 0.15
 
 [node name="A" type="Node2D" parent="ship"]
-position = Vector2(1726, 957.64)
+position = Vector2(1709, 363.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/A"]
 scale = Vector2(0.27, 0.27)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(-30, 90)
+offset = Vector2(13, 32)
 
 [node name="trail" type="Line2D" parent="ship/A"]
 top_level = true
@@ -180,13 +315,13 @@ script = ExtResource("4_6xu5y")
 max_length = 500
 
 [node name="B" type="Node2D" parent="ship"]
-position = Vector2(1766, 957.64)
+position = Vector2(1769, 363.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/B"]
 scale = Vector2(0.275, 0.275)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(20.26, 90)
+offset = Vector2(-13, 32)
 
 [node name="trail" type="Line2D" parent="ship/B"]
 top_level = true
@@ -197,19 +332,19 @@ script = ExtResource("4_6xu5y")
 max_length = 500
 
 [node name="forward" type="Node2D" parent="ship"]
-position = Vector2(1746, 923)
+position = Vector2(1739, 313)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
 texture = ExtResource("5_c10im")
-offset = Vector2(-1.73, 13.995)
+offset = Vector2(0, 14)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
 position = Vector2(0, 1.00002)
 scale = Vector2(0.434, 0.833)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(-2.625, 109.055)
+offset = Vector2(0, 109.055)
 
 [node name="Label" type="Label" parent="ship/forward/ship_sprite"]
 offset_left = -22.0
@@ -222,12 +357,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="ship/forward"]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_speed = 20.0
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
 scale = Vector2(0.59, 0.59)
 script = ExtResource("2_gnfeo")
-mass = 9.0
+mass = 8.0
 initial_vel = 0.0
 stationary = true
 
@@ -236,22 +373,14 @@ texture = ExtResource("7_ljosu")
 
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
-[node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
-script = ExtResource("8_rhb7c")
-source_planet = NodePath("../sun")
-resource_count = 20
-resource_rad = 15.0
-
-[node name="planets" type="Node2D" parent="."]
-
-[node name="planet2" type="Node2D" parent="planets"]
-position = Vector2(413, 405)
+[node name="planet2" type="Node2D" parent="."]
+position = Vector2(248, 68)
 scale = Vector2(0.07, 0.07)
 script = ExtResource("2_gnfeo")
 mass = 0.33
-initial_vel = 20.0
+initial_vel = 10.0
 
-[node name="trail" type="Line2D" parent="planets/planet2"]
+[node name="trail" type="Line2D" parent="planet2"]
 top_level = true
 width = 1.0
 width_curve = SubResource("Curve_w0nla")
@@ -259,20 +388,20 @@ gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
 max_length = 1000
 
-[node name="Sprite2D" type="Sprite2D" parent="planets/planet2"]
+[node name="Sprite2D" type="Sprite2D" parent="planet2"]
 texture = ExtResource("7_ljosu")
 
-[node name="initial_dir_vector" type="Node2D" parent="planets/planet2"]
-position = Vector2(-1928.57, 385.714)
+[node name="initial_dir_vector" type="Node2D" parent="planet2"]
+position = Vector2(-1100, 2000)
 
-[node name="planet1" type="Node2D" parent="planets"]
-position = Vector2(504, 349)
+[node name="planet1" type="Node2D" parent="."]
+position = Vector2(278, 170)
 scale = Vector2(0.165, 0.165)
 script = ExtResource("2_gnfeo")
-mass = 2.0
-initial_vel = 20.0
+mass = 1.0
+initial_vel = 10.0
 
-[node name="trail" type="Line2D" parent="planets/planet1"]
+[node name="trail" type="Line2D" parent="planet1"]
 top_level = true
 width = 2.0
 width_curve = SubResource("Curve_w0nla")
@@ -280,10 +409,43 @@ gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
 max_length = 1000
 
-[node name="Sprite2D" type="Sprite2D" parent="planets/planet1"]
+[node name="Sprite2D" type="Sprite2D" parent="planet1"]
 texture = ExtResource("7_ljosu")
 
-[node name="initial_dir_vector" type="Node2D" parent="planets/planet1"]
-position = Vector2(-1210, 290)
+[node name="initial_dir_vector" type="Node2D" parent="planet1"]
+position = Vector2(-575.758, 642.424)
+
+[node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
+script = ExtResource("8_rhb7c")
+source_planet = NodePath("../sun")
+resource_count = 20
+resource_rad = 15.0
+
+[node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
+script = ExtResource("8_rhb7c")
+source_planet = NodePath("../planet1")
+resource_count = 3
+resource_rad = 15.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="thrust" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(1595, 650)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("76_ut2uj")
+texture_pressed = ExtResource("77_8o7rj")
+action = "full_thrust"
+
+[node name="left" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(100, 800)
+texture_normal = ExtResource("72_6tl2h")
+texture_pressed = ExtResource("73_pqlam")
+action = "left_thrust"
+
+[node name="right" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(350, 800)
+texture_normal = ExtResource("74_isnn1")
+texture_pressed = ExtResource("75_wr1pd")
+action = "right_thrust"
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]

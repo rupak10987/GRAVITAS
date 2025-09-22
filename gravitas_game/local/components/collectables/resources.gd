@@ -21,7 +21,8 @@ func _ready() -> void:
 		get_parent().add_child.call_deferred(points_owner[i])
 		
 		points.append(Resource_point.new())
-		points[i].setup(points_owner[i].global_position,resource_rad,0.1,points_owner[i],false,10000,0.15,true,false,"caged",source_planet.get_verlet_point())
+		points[i].setup(points_owner[i].global_position,resource_rad,0.1,points_owner[i],false,10000,0.15,true,false,"caged")
+		points[i].set_owener_planet(source_planet.get_verlet_point())
 	return
 
 

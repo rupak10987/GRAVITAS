@@ -30,18 +30,18 @@ func _ready() -> void:
 	ship = Verlet_Ship.new()
 	##skeleton construction
 	pointA = Verlet_point.new()
-	pointA.setup(a.global_position,15,ship_mass/3,a,false,attraction_constant,collision_damper,false,true) 
+	pointA.setup(a.global_position,15,ship_mass/3.5,a,false,attraction_constant,collision_damper,false,true) 
 	pointB = Verlet_point.new()
-	pointB.setup(b.global_position,15,ship_mass/3,b,false,attraction_constant,collision_damper,false,true)
+	pointB.setup(b.global_position,15,ship_mass/3.5,b,false,attraction_constant,collision_damper,false,true)
 	pointC = Verlet_point.new()
 	pointC.setup(forward.global_position,15,ship_mass/3,forward,false,attraction_constant,collision_damper,false,true)
 	
 	line1 = Verlet_Line.new()
-	line1.setup(pointA,pointB,40)
+	line1.setup(pointA,pointB,60)
 	line2 = Verlet_Line.new()
-	line2.setup(pointB,pointC,40)
+	line2.setup(pointB,pointC,60)
 	line3 = Verlet_Line.new()
-	line3.setup(pointC,pointA,40)
+	line3.setup(pointC,pointA,60)
 	
 	ship.add_line(line1)
 	ship.add_line(line2)
@@ -79,12 +79,12 @@ func get_ship_drift_direction():
 	var drift_dir = (cur_pos - prev_pos).normalized()
 	return drift_dir
 	
-#func _draw():
-	#for l in ship.v_lines:
-		#draw_circle(l.pointA._owner.global_position,l.pointA.radius,Color.RED,false,2)
-		#draw_circle(l.pointB._owner.global_position,l.pointB.radius,Color.RED,false,2)
-		#draw_line(l.pointA._owner.global_position,l.pointB._owner.global_position,Color.RED,2)
-	#return
+func _draw():
+	for l in ship.v_lines:
+		draw_circle(l.pointA._owner.global_position,l.pointA.radius,Color.RED,false,2)
+		draw_circle(l.pointB._owner.global_position,l.pointB.radius,Color.RED,false,2)
+		draw_line(l.pointA._owner.global_position,l.pointB._owner.global_position,Color.RED,2)
+	return
 	
 func process_input():
 	left_thrust.visible = false
@@ -103,9 +103,12 @@ func process_input():
 		pointC.add_force(get_ship_right_angle_vector("CLOCK")*rotational_thrust_power)
 		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*(rotational_thrust_power/30))
 		right_thrust.visible = true
-		
-
+	return
+	
+func _physics_process(delta: float) -> void:
+	#ship.update(delta)
 	return	
+	
 func _process(delta: float) -> void:
 	process_input()
 	ship.update(delta)
@@ -113,5 +116,5 @@ func _process(delta: float) -> void:
 	left_thrust.global_rotation = get_ship_rot() + PI/2
 	right_thrust.global_rotation = get_ship_rot() + PI/2
 	resource_amount.text = str(ship.resource)
-	#queue_redraw()
+	queue_redraw()
 	return
