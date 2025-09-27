@@ -51,4 +51,4 @@ func _process(delta: float) -> void:
 		# Update input_value as it moves back
 		var offset = knob_pos - center
 		input_value = 0.0 #offset.x / knob_radius
-	ShipManager.auxilary_thrust.emit(input_value)
+	ShipManager.auxilary_thrust.emit(input_value,delta)

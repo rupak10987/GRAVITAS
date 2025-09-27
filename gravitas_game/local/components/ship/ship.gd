@@ -14,6 +14,8 @@ var ship:Verlet_Ship
 @export var main_thrust_power = 100.0
 @export var rotational_thrust_power = 100.0
 @export var collision_damper = 0.10
+@export  var fuel_drain_rate:float = 0.1
+
 var pointA:Verlet_point
 var pointB:Verlet_point
 var pointC:Verlet_point
@@ -87,35 +89,47 @@ func get_ship_drift_direction():
 		#draw_line(l.pointA._owner.global_position,l.pointB._owner.global_position,Color.RED,2)
 	#return
 	
-func process_input():
+func process_input(delta):
 	left_thrust.visible = false
 	right_thrust.visible = false
 	full_thrust.visible = false
+	if ShipManager.fuel < 1.0:
+			print("out of fuel")
+			return
 	if Input.is_action_pressed("full_thrust"):
 		pointC.add_force(get_ship_forward()*main_thrust_power) #15
 		full_thrust.visible = true
+		ShipManager.set_fuel(delta,fuel_drain_rate,false)
+		
 	if Input.is_action_pressed("right_thrust"):#if thrust on right ship rotates in anticlockwise
 		pointC.add_force(get_ship_right_angle_vector("ANTICLOCK")*rotational_thrust_power) #1.5
 		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*(rotational_thrust_power/30)) #0.1
 		left_thrust.visible = true
+		ShipManager.set_fuel(delta,fuel_drain_rate*0.1,false)
 		
 	if Input.is_action_pressed("left_thrust"):#if thrust on left ship rotates in clockwise
 		pointC.add_force(get_ship_right_angle_vector("CLOCK")*rotational_thrust_power)
 		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*(rotational_thrust_power/30))
 		right_thrust.visible = true
+		ShipManager.set_fuel(delta,fuel_drain_rate*0.1,false)
 	return
 	
-func process_auxilary_thrust(val:float):
+func process_auxilary_thrust(val:float, delta:float):
 	#left_thrust.visible = false
 	#right_thrust.visible = false
+	if ShipManager.fuel < 1.0:
+			print("out of fuel")
+			return
 	if val>0:
-		pointC.add_force(get_ship_right_angle_vector("ANTICLOCK")*rotational_thrust_power*val) #1.5
-		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*(rotational_thrust_power/30)*val) #0.1
+		pointC.add_force(get_ship_right_angle_vector("ANTICLOCK")*rotational_thrust_power) #*val
+		pointA.add_force(get_rotational_thrus_dir(Vector2.LEFT)*(rotational_thrust_power/30)) #*val
 		left_thrust.visible = true
+		ShipManager.set_fuel(delta,fuel_drain_rate*0.1,false)
 	elif val<0:
-		pointC.add_force(get_ship_right_angle_vector("CLOCK")*rotational_thrust_power*(-val))
-		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*(rotational_thrust_power/30)*(-val))
+		pointC.add_force(get_ship_right_angle_vector("CLOCK")*rotational_thrust_power) #*(-val)
+		pointB.add_force(get_rotational_thrus_dir(Vector2.RIGHT)*(rotational_thrust_power/30))#*(-val)
 		right_thrust.visible = true
+		ShipManager.set_fuel(delta,fuel_drain_rate*0.1,false)
 	return	
 	
 func _physics_process(delta: float) -> void:
@@ -123,7 +137,7 @@ func _physics_process(delta: float) -> void:
 	return	
 	
 func _process(delta: float) -> void:
-	process_input()
+	process_input(delta)
 	#ship.update(delta)
 	ship_bod.global_rotation = get_ship_rot() + PI/2
 	left_thrust.global_rotation = get_ship_rot() + PI/2

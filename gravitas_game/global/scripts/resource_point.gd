@@ -13,6 +13,7 @@ func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_
 	is_resource = _is_resource
 	state = _state
 	is_ship = _is_ship
+	PointsManager.resources_added.emit()
 	return
 func set_owener_planet(o_p:Verlet_point):
 	owner_planet = o_p
@@ -20,7 +21,7 @@ func set_owener_planet(o_p:Verlet_point):
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is self
 	match state:
 		"caged":
-			if pointB.is_resource && pointA.owner_planet == pointB.owner_planet:
+			if pointB.is_resource && (pointA.owner_planet == pointB.owner_planet) && pointB.state == "caged":
 				var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 				var length_sqrd:float =max(dir.length_squared(), 1.0)
 				var F:Vector2 = (-dir * (G*1 )* pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
@@ -48,6 +49,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 			var should_be_dist = pointB.radius + pointA.radius
 			if dist < should_be_dist:
 				if pointB.is_ship:
+					ShipManager.set_fuel(1.0,3,true)
 					ShipManager.add_resource(1)
 					state = "sucked"
 					pointA._owner.queue_free()
