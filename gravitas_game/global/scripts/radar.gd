@@ -21,16 +21,19 @@ func _process(delta: float) -> void:
 	resources.rotation_degrees += 150*delta
 	
 	var r_size = PointsManager.resource_dir.size()
-	if r_size == 0 || max_resource_to_show == 0:
-		return
+	var	v_size = min(r_size, max_resource_to_show)
 		
-	for i in range(r_size-1):
+	for i in range(v_size):
 		if resources.get_child(i) == null:
 			continue
 		resources.get_child(i).visible = true
 		var _offset:Vector2 = PointsManager.resource_dir[i].normalized() * clamp((150.0/1000.0) * PointsManager.resource_dir[i].length(),0,150)
 		resources.get_child(i).global_position = grid.global_position + _offset
-	for i in range(r_size-1,max_resource_to_show):	
+		
+	if v_size<r_size:
+		return
+	
+	for i in range(r_size,max_resource_to_show):	
 		if resources.get_child(i) == null:
 			continue
 		resources.get_child(i).visible = false

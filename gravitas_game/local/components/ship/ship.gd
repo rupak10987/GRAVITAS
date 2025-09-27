@@ -94,7 +94,6 @@ func process_input(delta):
 	right_thrust.visible = false
 	full_thrust.visible = false
 	if ShipManager.fuel < 1.0:
-			print("out of fuel")
 			return
 	if Input.is_action_pressed("full_thrust"):
 		pointC.add_force(get_ship_forward()*main_thrust_power) #15
@@ -118,7 +117,6 @@ func process_auxilary_thrust(val:float, delta:float):
 	#left_thrust.visible = false
 	#right_thrust.visible = false
 	if ShipManager.fuel < 1.0:
-			print("out of fuel")
 			return
 	if val>0:
 		pointC.add_force(get_ship_right_angle_vector("ANTICLOCK")*rotational_thrust_power) #*val
