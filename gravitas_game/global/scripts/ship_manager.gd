@@ -1,6 +1,17 @@
 extends Node2D
 class_name SHIP
+
 var active_ship:Verlet_Ship = null
-signal auxilary_thrust(val:float)
+
+var fuel:float = 100.0
+
+signal auxilary_thrust(val:float, delta:float)
+
+func set_fuel(delta:float, rate:float, generate:bool = true):
+	if generate:
+		fuel = clamp(fuel + rate, 0, 100) 
+	else:
+		fuel = clamp(fuel - delta * rate, 0, 100)
+		
 func add_resource(point:int):
 	active_ship.resource += point

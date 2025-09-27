@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://c504ex4yry3eu"]
+
+[ext_resource type="Texture2D" uid="uid://rl1jg3l3c74o" path="res://assets/radar/radar_rocket.png" id="1_6ongo"]
+[ext_resource type="Texture2D" uid="uid://bok0d08q21t4u" path="res://assets/radar/radar_mask.png" id="1_a6nln"]
+[ext_resource type="Script" path="res://global/scripts/radar.gd" id="1_kubqq"]
+[ext_resource type="Texture2D" uid="uid://yyxpawbowtpq" path="res://assets/radar/radar_grid.png" id="2_57pl6"]
+[ext_resource type="Texture2D" uid="uid://c3kq7kspjv8te" path="res://assets/radar/radar_lead.png" id="4_4kuq8"]
+
+[node name="Radar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_kubqq")
+
+[node name="centre" type="Sprite2D" parent="."]
+position = Vector2(150, 150)
+texture = ExtResource("1_6ongo")
+
+[node name="mask" type="Sprite2D" parent="."]
+clip_children = 1
+position = Vector2(150, 150)
+texture = ExtResource("1_a6nln")
+
+[node name="grid" type="Sprite2D" parent="mask"]
+texture = ExtResource("2_57pl6")
+
+[node name="head" type="Sprite2D" parent="mask"]
+texture = ExtResource("4_4kuq8")
+
+[node name="resources" type="Node2D" parent="mask"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=78 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=82 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -73,6 +73,10 @@
 [ext_resource type="Texture2D" uid="uid://cd2n6dmco6iqt" path="res://assets/effects/comet_whoosh/0060.png" id="63_ey2ti"]
 [ext_resource type="Texture2D" uid="uid://bs14rpwlj3o8k" path="res://assets/buttons/thrust2.png" id="72_oecux"]
 [ext_resource type="Texture2D" uid="uid://cwgmwq24w232s" path="res://assets/buttons/thrust2_pressed.png" id="73_0ggoq"]
+[ext_resource type="Script" path="res://global/scripts/fuel_meter.gd" id="75_jtp1x"]
+[ext_resource type="Texture2D" uid="uid://pia8jjt0lg77" path="res://assets/fuel/fulel_meter.png" id="76_d3xop"]
+[ext_resource type="Texture2D" uid="uid://dbchj4mqcnqir" path="res://assets/fuel/fulel_indicator.png" id="77_txdqx"]
+[ext_resource type="PackedScene" uid="uid://c504ex4yry3eu" path="res://global/scenes/radar.tscn" id="78_030rp"]
 [ext_resource type="PackedScene" uid="uid://owxkmcv5kei1" path="res://global/scenes/joystick.tscn" id="78_kw5xn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
@@ -290,9 +294,12 @@ sprite_frames = SubResource("SpriteFrames_ot011")
 [node name="ship" type="Node2D" parent="."]
 top_level = true
 script = ExtResource("2_yk4bh")
+ship_mass = 0.2
 attraction_constant = 30.0
-main_thrust_power = 200.0
+main_thrust_power = 25.0
+rotational_thrust_power = 12.0
 collision_damper = 0.15
+fuel_drain_rate = 5.0
 
 [node name="A" type="Node2D" parent="ship"]
 position = Vector2(1709, 363.64)
@@ -449,5 +456,24 @@ scale = Vector2(1.5, 1.5)
 texture_normal = ExtResource("72_oecux")
 texture_pressed = ExtResource("73_0ggoq")
 action = "full_thrust"
+
+[node name="fuel_meter" type="TextureRect" parent="CanvasLayer"]
+offset_left = 86.0
+offset_top = 84.0
+offset_right = 86.0
+offset_bottom = 84.0
+texture = ExtResource("76_d3xop")
+script = ExtResource("75_jtp1x")
+
+[node name="indicator" type="Sprite2D" parent="CanvasLayer/fuel_meter"]
+position = Vector2(75, 75)
+texture = ExtResource("77_txdqx")
+
+[node name="Radar" parent="CanvasLayer" instance=ExtResource("78_030rp")]
+offset_left = 1571.0
+offset_top = 48.0
+offset_right = 1571.0
+offset_bottom = 48.0
+max_resource_to_show = 22
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]
