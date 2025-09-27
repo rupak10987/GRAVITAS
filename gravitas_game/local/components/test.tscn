@@ -294,10 +294,10 @@ sprite_frames = SubResource("SpriteFrames_ot011")
 [node name="ship" type="Node2D" parent="."]
 top_level = true
 script = ExtResource("2_yk4bh")
-ship_mass = 0.2
+ship_mass = 0.3
 attraction_constant = 30.0
-main_thrust_power = 25.0
-rotational_thrust_power = 12.0
+main_thrust_power = 80.0
+rotational_thrust_power = 40.0
 collision_damper = 0.15
 fuel_drain_rate = 5.0
 
@@ -366,9 +366,8 @@ position_smoothing_speed = 20.0
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
-scale = Vector2(0.59, 0.59)
 script = ExtResource("2_gnfeo")
-mass = 8.0
+mass = 12.0
 initial_vel = 0.0
 stationary = true
 
@@ -378,11 +377,11 @@ texture = ExtResource("7_ljosu")
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
 [node name="planet2" type="Node2D" parent="."]
-position = Vector2(248, 68)
-scale = Vector2(0.07, 0.07)
+position = Vector2(204, 45)
+scale = Vector2(0.11, 0.11)
 script = ExtResource("2_gnfeo")
-mass = 0.33
-initial_vel = 10.0
+mass = 1.0
+initial_vel = 15.0
 
 [node name="trail" type="Line2D" parent="planet2"]
 top_level = true
@@ -400,10 +399,10 @@ position = Vector2(-1100, 2000)
 
 [node name="planet1" type="Node2D" parent="."]
 position = Vector2(278, 170)
-scale = Vector2(0.165, 0.165)
+scale = Vector2(0.335, 0.335)
 script = ExtResource("2_gnfeo")
-mass = 1.0
-initial_vel = 10.0
+mass = 3.0
+initial_vel = 15.0
 
 [node name="trail" type="Line2D" parent="planet1"]
 top_level = true
@@ -428,7 +427,7 @@ resource_rad = 15.0
 [node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../planet1")
-resource_count = 3
+resource_count = 0
 resource_rad = 15.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -458,10 +457,10 @@ texture_pressed = ExtResource("73_0ggoq")
 action = "full_thrust"
 
 [node name="fuel_meter" type="TextureRect" parent="CanvasLayer"]
-offset_left = 86.0
-offset_top = 84.0
-offset_right = 86.0
-offset_bottom = 84.0
+offset_left = 302.0
+offset_top = 23.0
+offset_right = 452.0
+offset_bottom = 173.0
 texture = ExtResource("76_d3xop")
 script = ExtResource("75_jtp1x")
 
@@ -470,10 +469,5 @@ position = Vector2(75, 75)
 texture = ExtResource("77_txdqx")
 
 [node name="Radar" parent="CanvasLayer" instance=ExtResource("78_030rp")]
-offset_left = 1571.0
-offset_top = 48.0
-offset_right = 1571.0
-offset_bottom = 48.0
-max_resource_to_show = 22
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]
