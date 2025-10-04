@@ -32,7 +32,7 @@ func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is
 	if pointB.is_ship:
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 		var length_sqrd:float =max(dir.length_squared(), 1.0)
-		var F:Vector2 = (dir * G * pointB.mass  ) / length_sqrd #Gm1m2* pointA.mass
+		var F:Vector2 = (dir * G * pointB.mass *10.0 ) / length_sqrd #Gm1m2* pointA.mass
 		add_force(F)
 	return	
 func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#pointA is self
