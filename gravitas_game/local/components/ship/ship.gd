@@ -170,6 +170,7 @@ func _process(delta: float) -> void:
 	process_input(delta)
 	#ship.update(delta)
 	ship_bod.global_rotation = get_ship_rot() + PI/2
+	ShipManager.ship_rotation = get_ship_rot() + PI/2
 	left_thrust.global_rotation = get_ship_rot() + PI/2
 	right_thrust.global_rotation = get_ship_rot() + PI/2
 	source_effect_mask.global_rotation = get_mother_ship_dir().angle()

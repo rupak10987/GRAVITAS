@@ -27,3 +27,5 @@ texture = ExtResource("2_57pl6")
 texture = ExtResource("4_4kuq8")
 
 [node name="resources" type="Node2D" parent="mask"]
+
+[node name="satelite" type="Node2D" parent="mask"]
