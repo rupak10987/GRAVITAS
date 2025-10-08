@@ -8,6 +8,9 @@ var ship:Verlet_Ship
 @onready var right_thrust = $B/exhaust
 @onready var full_thrust = $forward/ship_sprite/exhaust
 @onready var ship_bod = $forward/ship_sprite
+@onready var source_effect_mask = $forward/source_dir_mask
+@onready var source_effect = $forward/source_dir_mask/effect
+
 
 @export var ship_mass:float = 1.0
 @export var attraction_constant:float = 20.0
@@ -15,6 +18,10 @@ var ship:Verlet_Ship
 @export var rotational_thrust_power = 100.0
 @export var collision_damper = 0.10
 @export  var fuel_drain_rate:float = 0.1
+@export var origin:Node2D = null
+@export var mother_ship:Sprite2D = null
+
+var max_distance_from_mother:float
 
 var pointA:Verlet_point
 var pointB:Verlet_point
@@ -29,6 +36,8 @@ var ship_rotation:float
 #fancy effects
 
 func _ready() -> void:
+	max_distance_from_mother = (mother_ship.get_node("range_radius").global_position - mother_ship.global_position).length()
+	#var prev_pos =forward.global_position - (initial_dir.global_position- forward.global_position).normalized()*initial_vel
 	ShipManager.auxilary_thrust.connect(process_auxilary_thrust)
 	ship = Verlet_Ship.new()
 	##skeleton construction
@@ -49,6 +58,7 @@ func _ready() -> void:
 	ship.add_line(line1)
 	ship.add_line(line2)
 	ship.add_line(line3)
+	initial_thrust_for_orbit()
 	return
 
 func get_ship_forward() ->Vector2:
@@ -78,10 +88,23 @@ func get_rotational_thrus_dir(dir:Vector2):
 	
 func get_ship_drift_direction():
 	var prev_pos = (pointA.prev_pos + pointB.prev_pos + pointC.prev_pos)/3.0
-	var cur_pos = (pointA.global_position + pointB.global_position + pointC.global_position)/3.0
+	var cur_pos = (a.global_position + b.global_position + forward.global_position)/3.0
 	var drift_dir = (cur_pos - prev_pos).normalized()
 	return drift_dir
-	
+
+func get_mother_ship_dir():
+	var cur_pos = (a.global_position + b.global_position + forward.global_position)/3.0
+	var mother_ship_dir = (mother_ship.global_position - cur_pos).normalized()
+	return mother_ship_dir
+
+func calculate_distance_from_mother():
+	var cur_pos = (a.global_position + b.global_position + forward.global_position)/3.0
+	var distance_from_mother = (cur_pos - mother_ship.global_position).length()
+	if distance_from_mother >= max_distance_from_mother:
+		ShipManager.out_of_range.emit(true)
+	else:
+		ShipManager.out_of_range.emit(false)
+	return
 #func _draw():
 	#for l in ship.v_lines:
 		#draw_circle(l.pointA._owner.global_position,l.pointA.radius,Color.RED,false,2)
@@ -133,6 +156,15 @@ func process_auxilary_thrust(val:float, delta:float):
 func _physics_process(delta: float) -> void:
 	ship.update(delta)
 	return	
+
+func initial_thrust_for_orbit():
+	var cur_pos = (a.global_position + b.global_position + forward.global_position)/3.0
+	var source_dir = (cur_pos - origin.global_position).normalized()
+	var right_dir = Vector2(source_dir.y,source_dir.x)
+	pointA.add_force(right_dir*3000)
+	pointB.add_force(right_dir*3000)
+	pointC.add_force(right_dir*3000)
+	return
 	
 func _process(delta: float) -> void:
 	process_input(delta)
@@ -140,6 +172,9 @@ func _process(delta: float) -> void:
 	ship_bod.global_rotation = get_ship_rot() + PI/2
 	left_thrust.global_rotation = get_ship_rot() + PI/2
 	right_thrust.global_rotation = get_ship_rot() + PI/2
+	source_effect_mask.global_rotation = get_mother_ship_dir().angle()
+	source_effect.global_rotation = -get_mother_ship_dir().angle()
 	resource_amount.text = str(ship.resource)
+	calculate_distance_from_mother()
 	#queue_redraw()
 	return
