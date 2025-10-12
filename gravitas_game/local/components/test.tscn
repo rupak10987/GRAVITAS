@@ -1,4 +1,4 @@
-[gd_scene load_steps=169 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=170 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -162,6 +162,7 @@
 [ext_resource type="Texture2D" uid="uid://bws07qvlhov2o" path="res://assets/effects/drift_wave_effect/0059.png" id="128_5bdlm"]
 [ext_resource type="Texture2D" uid="uid://kivd18jvik4i" path="res://assets/effects/drift_wave_effect/0060.png" id="129_3cyjt"]
 [ext_resource type="Script" path="res://global/scripts/out_of_range.gd" id="141_ufsg5"]
+[ext_resource type="Script" path="res://global/scripts/health_bar.gd" id="155_dr43l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
@@ -803,6 +804,21 @@ resource_count = 0
 resource_rad = 15.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="health_bar" type="ColorRect" parent="CanvasLayer"]
+offset_left = 458.0
+offset_top = 32.0
+offset_right = 558.0
+offset_bottom = 42.0
+script = ExtResource("155_dr43l")
+
+[node name="dead" type="Label" parent="CanvasLayer/health_bar"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 14.0
+offset_right = 102.0
+offset_bottom = 37.0
+text = "You Are Dead"
 
 [node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
 anchors_preset = 2

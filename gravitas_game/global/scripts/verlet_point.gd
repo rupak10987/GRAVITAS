@@ -1,19 +1,28 @@
 extends Node2D
 class_name Verlet_point
+
 var mass:float = 1.0
 var prev_pos:Vector2 = Vector2.ZERO
 var acc:Vector2 = Vector2.ZERO
 var radius:float
-var m_id:int
 var collided:bool = false
-var _owner:Node2D
-var stationary:bool = false
 var pull_constant:float = 100.0
 var collision_dampening_constant:float = 1.0
+
+var m_id:int
+var _owner:Node2D
+
+var stationary:bool = false
 var is_resource:bool = false
 var is_ship:bool = false
 var state:String = ""
 static var id:int = 0
+
+#ship_damage properties
+const damage_threshold:float = 3.0
+const damage_time:float = 0.05
+var damage_timer:float = 0
+
 func _init() -> void:
 	id+=1
 	m_id = id
@@ -55,6 +64,13 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 	if dist < should_be_dist:
 		collided = true
 		var overlap:float = should_be_dist - dist
+		
+		###Ship Damage Codes
+		if (pointA.is_ship || pointB.is_ship) && damage_timer == 0:
+			if overlap>=damage_threshold:
+				damage_timer += 0.001
+				ShipManager.damage_ship(overlap*2)
+				
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 		if pointA.stationary:
 			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
@@ -63,7 +79,15 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 		else:
 			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant #0.15 is experimental value looks good
 			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
-
+			
+func handle_damage_timer(delta):
+	if damage_timer<damage_time:
+		if damage_timer>0:
+			damage_timer += delta
+			return
+	damage_timer = 0	
+	return
+	
 func update(dt:float):
 	if stationary:
 		_owner.rotate((1/mass)*dt)
@@ -82,5 +106,6 @@ func update(dt:float):
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt
 	acc = Vector2.ZERO
-	#_owner.global_position = cur_pos
+	
+	handle_damage_timer(dt)
 	return

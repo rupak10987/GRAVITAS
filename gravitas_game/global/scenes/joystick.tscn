@@ -16,15 +16,15 @@ return_speed = 16.0
 [node name="JoystickBase" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 100.0
-offset_top = -325.0
+offset_top = -375.0
 offset_right = 700.0
-offset_bottom = -100.0
+offset_bottom = -150.0
 texture = ExtResource("1_r8h2s")
 
 [node name="JoystickKnob" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 100.0
-offset_top = -325.0
+offset_top = -375.0
 offset_right = 700.0
-offset_bottom = -100.0
+offset_bottom = -150.0
 texture = ExtResource("2_xyedf")
