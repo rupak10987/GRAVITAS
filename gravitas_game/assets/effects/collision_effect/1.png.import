@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://demghgmqh5osl"
-path="res://.godot/imported/0001.png-7c3fc0de47dcfbf582b89eb40d9b8b8a.ctex"
+uid="uid://dlcqtd4422csn"
+path="res://.godot/imported/1.png-ad6b4732b18ab92dff0f19bc442be236.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/effects/collision_effect/0001.png"
-dest_files=["res://.godot/imported/0001.png-7c3fc0de47dcfbf582b89eb40d9b8b8a.ctex"]
+source_file="res://assets/effects/collision_effect/1.png"
+dest_files=["res://.godot/imported/1.png-ad6b4732b18ab92dff0f19bc442be236.ctex"]
 
 [params]
 
