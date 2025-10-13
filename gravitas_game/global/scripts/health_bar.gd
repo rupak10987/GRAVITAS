@@ -1,4 +1,4 @@
-extends ColorRect
+extends TextureProgressBar
 
 
 # Called when the node enters the scene tree for the first time.
@@ -9,7 +9,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	size.x = ShipManager.ship_health
+	value = ShipManager.ship_health
 	if ShipManager.ship_health<=0:
 		get_node("dead").visible = true
 	
