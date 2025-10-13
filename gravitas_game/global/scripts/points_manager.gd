@@ -1,6 +1,7 @@
 extends Node2D
 class_name POINTS
 signal resources_added
+signal collision_happened(g_position:Vector2, scale_normalized:float)
 var all_points:Array = []
 var resource_dir:Array = []
 func calculate_gravity_and_collision(delta:float):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=170 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=172 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -75,7 +75,6 @@
 [ext_resource type="Texture2D" uid="uid://q18bej43qkpy" path="res://assets/effects/satelite_signal/0002.png" id="66_f7hco"]
 [ext_resource type="Texture2D" uid="uid://b2ensugybvo4k" path="res://assets/effects/satelite_signal/0003.png" id="67_kyj2c"]
 [ext_resource type="Texture2D" uid="uid://c4fsh6kmfkcqm" path="res://assets/effects/satelite_signal/0004.png" id="68_2wld4"]
-[ext_resource type="Texture2D" uid="uid://bhxj50d5boprx" path="res://assets/ship1.png" id="68_yi0g2"]
 [ext_resource type="Texture2D" uid="uid://co6i2gll3ga80" path="res://assets/_effect_mask_.png" id="69_52r6q"]
 [ext_resource type="Texture2D" uid="uid://b0cik3bvp52s8" path="res://assets/effects/satelite_signal/0005.png" id="69_bk1oy"]
 [ext_resource type="Texture2D" uid="uid://c25v8ooxxmiip" path="res://assets/effects/satelite_signal/0006.png" id="70_3mrxk"]
@@ -122,6 +121,7 @@
 [ext_resource type="Texture2D" uid="uid://cneldhq7c2jcs" path="res://assets/effects/drift_wave_effect/0019.png" id="88_j8qrd"]
 [ext_resource type="Texture2D" uid="uid://bqbbjtk21v1qd" path="res://assets/effects/drift_wave_effect/0020.png" id="89_jc1sp"]
 [ext_resource type="Texture2D" uid="uid://bv8ssnuxaa421" path="res://assets/effects/drift_wave_effect/0021.png" id="90_cadsc"]
+[ext_resource type="Texture2D" uid="uid://b70uaba73q7h6" path="res://assets/ship6.png" id="90_jxc6v"]
 [ext_resource type="Texture2D" uid="uid://bvqnrlpxlbnq0" path="res://assets/effects/drift_wave_effect/0022.png" id="91_ri7v3"]
 [ext_resource type="Texture2D" uid="uid://crj2vkws4rb6w" path="res://assets/effects/drift_wave_effect/0023.png" id="92_rkqa2"]
 [ext_resource type="Texture2D" uid="uid://bwi1sptuejy1r" path="res://assets/effects/drift_wave_effect/0024.png" id="93_0uu26"]
@@ -162,6 +162,7 @@
 [ext_resource type="Texture2D" uid="uid://bws07qvlhov2o" path="res://assets/effects/drift_wave_effect/0059.png" id="128_5bdlm"]
 [ext_resource type="Texture2D" uid="uid://kivd18jvik4i" path="res://assets/effects/drift_wave_effect/0060.png" id="129_3cyjt"]
 [ext_resource type="Script" path="res://global/scripts/out_of_range.gd" id="141_ufsg5"]
+[ext_resource type="Script" path="res://global/scripts/collision_effects.gd" id="155_2pth8"]
 [ext_resource type="Script" path="res://global/scripts/health_bar.gd" id="155_dr43l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
@@ -620,6 +621,9 @@ animations = [{
 "speed": 30.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_1fi7c"]
+font_size = 100
+
 [sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
 font_size = 100
 
@@ -703,7 +707,7 @@ position = Vector2(965, 1091)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
-texture = ExtResource("68_yi0g2")
+texture = ExtResource("90_jxc6v")
 offset = Vector2(0, 14)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
@@ -715,9 +719,9 @@ offset = Vector2(0, 109.055)
 
 [node name="Label" type="Label" parent="ship/forward/ship_sprite"]
 offset_left = -20.0
-offset_top = -3.64001
+offset_top = 2.35999
 offset_right = 20.0
-offset_bottom = 19.36
+offset_bottom = 25.36
 text = "0"
 label_settings = SubResource("LabelSettings_flxir")
 horizontal_alignment = 1
@@ -803,6 +807,9 @@ source_planet = NodePath("../planet1")
 resource_count = 0
 resource_rad = 15.0
 
+[node name="collision_effects" type="Node2D" parent="."]
+script = ExtResource("155_2pth8")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="health_bar" type="ColorRect" parent="CanvasLayer"]
@@ -814,11 +821,14 @@ script = ExtResource("155_dr43l")
 
 [node name="dead" type="Label" parent="CanvasLayer/health_bar"]
 layout_mode = 0
-offset_left = -3.0
-offset_top = 14.0
-offset_right = 102.0
-offset_bottom = 37.0
+offset_left = 150.0
+offset_top = 439.56
+offset_right = 804.0
+offset_bottom = 576.56
 text = "You Are Dead"
+label_settings = SubResource("LabelSettings_1fi7c")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
 anchors_preset = 2
