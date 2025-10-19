@@ -6,7 +6,8 @@ var active_ship:Verlet_Ship = null
 var fuel:float = 100.0
 var ship_health:float = 100.0
 var ship_rotation:float = 0
-
+var gun_position:Vector2 =  Vector2(0,0)
+var gun_direction:Vector2 = Vector2(0,0)
 signal auxilary_thrust(val:float, delta:float)
 signal  out_of_range(t:bool)
 
@@ -19,4 +20,5 @@ func damage_ship(amount:float):
 	ship_health -= amount	
 	
 func add_resource(point:int):
-	active_ship.resource += point
+	active_ship.total_resouce_collected = clamp(active_ship.total_resouce_collected+point,0,active_ship.max_resource)
+	active_ship.resource = (active_ship.total_resouce_collected*100.0)/active_ship.max_resource

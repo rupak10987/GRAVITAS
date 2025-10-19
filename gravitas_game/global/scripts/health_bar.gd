@@ -1,9 +1,9 @@
 extends TextureProgressBar
 
-
+@export var dead_text:Label = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	get_node("dead").visible = false
+	dead_text.visible = false
 	pass # Replace with function body.
 
 
@@ -11,6 +11,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	value = ShipManager.ship_health
 	if ShipManager.ship_health<=0:
-		get_node("dead").visible = true
+		dead_text.visible = true
 	
 	pass

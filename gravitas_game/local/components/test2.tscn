@@ -1,0 +1,872 @@
+[gd_scene load_steps=175 format=3 uid="uid://d3nrdhj0nb0hu"]
+
+[ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_80dlb"]
+[ext_resource type="Texture2D" uid="uid://l4ayugs0ahp3" path="res://assets/star_dust2.png" id="2_6jp32"]
+[ext_resource type="Script" path="res://global/scripts/background_effects.gd" id="3_27qy0"]
+[ext_resource type="Texture2D" uid="uid://coj8kteid0fe8" path="res://assets/effects/comet_whoosh/0001.png" id="4_p4t1w"]
+[ext_resource type="Texture2D" uid="uid://c5aegpbrm8436" path="res://assets/effects/comet_whoosh/0002.png" id="5_l0cwl"]
+[ext_resource type="Texture2D" uid="uid://dgsrj1xn3ptdx" path="res://assets/effects/comet_whoosh/0003.png" id="6_igoco"]
+[ext_resource type="Texture2D" uid="uid://gml3q56p6hhn" path="res://assets/effects/comet_whoosh/0004.png" id="7_iufv3"]
+[ext_resource type="Texture2D" uid="uid://5bi6o5aj3jaq" path="res://assets/effects/comet_whoosh/0005.png" id="8_2nhn8"]
+[ext_resource type="Texture2D" uid="uid://bip5tnxoqeccb" path="res://assets/effects/comet_whoosh/0006.png" id="9_geqn0"]
+[ext_resource type="Texture2D" uid="uid://cwsyr43mm8r4i" path="res://assets/effects/comet_whoosh/0007.png" id="10_e8fiv"]
+[ext_resource type="Texture2D" uid="uid://drrt7gprjodgo" path="res://assets/effects/comet_whoosh/0008.png" id="11_yhjsb"]
+[ext_resource type="Texture2D" uid="uid://c851y2n6pm5pq" path="res://assets/effects/comet_whoosh/0009.png" id="12_utdxd"]
+[ext_resource type="Texture2D" uid="uid://bx0sf01cy2q8h" path="res://assets/effects/comet_whoosh/0010.png" id="13_16qb7"]
+[ext_resource type="Texture2D" uid="uid://35ixpjg3xdsd" path="res://assets/effects/comet_whoosh/0011.png" id="14_4afar"]
+[ext_resource type="Texture2D" uid="uid://byeuqdg6moc5v" path="res://assets/effects/comet_whoosh/0012.png" id="15_nayg5"]
+[ext_resource type="Texture2D" uid="uid://br7k8ajqake82" path="res://assets/effects/comet_whoosh/0013.png" id="16_5u43r"]
+[ext_resource type="Texture2D" uid="uid://bl1vy2edjtx6f" path="res://assets/effects/comet_whoosh/0014.png" id="17_rc1ga"]
+[ext_resource type="Texture2D" uid="uid://ct78frwdgtv35" path="res://assets/effects/comet_whoosh/0015.png" id="18_hen81"]
+[ext_resource type="Texture2D" uid="uid://ds86fipapxl24" path="res://assets/effects/comet_whoosh/0016.png" id="19_fugpu"]
+[ext_resource type="Texture2D" uid="uid://bsvbhpbfe2m5o" path="res://assets/effects/comet_whoosh/0017.png" id="20_ywkxc"]
+[ext_resource type="Texture2D" uid="uid://bxbtjxvq4cmt" path="res://assets/effects/comet_whoosh/0018.png" id="21_murup"]
+[ext_resource type="Texture2D" uid="uid://bywg4vhhnm2y7" path="res://assets/effects/comet_whoosh/0019.png" id="22_7dogi"]
+[ext_resource type="Texture2D" uid="uid://dt0hmnhhphrq7" path="res://assets/effects/comet_whoosh/0020.png" id="23_g8tdg"]
+[ext_resource type="Texture2D" uid="uid://olxfic38m5v" path="res://assets/effects/comet_whoosh/0021.png" id="24_6j5sd"]
+[ext_resource type="Texture2D" uid="uid://cc44xu2yvfrl" path="res://assets/effects/comet_whoosh/0022.png" id="25_qrcom"]
+[ext_resource type="Texture2D" uid="uid://bb52cl20nfqr8" path="res://assets/effects/comet_whoosh/0023.png" id="26_ur4i3"]
+[ext_resource type="Texture2D" uid="uid://dj8u77ogi1fgm" path="res://assets/effects/comet_whoosh/0024.png" id="27_cg62q"]
+[ext_resource type="Texture2D" uid="uid://dyplqas7pa4i7" path="res://assets/effects/comet_whoosh/0025.png" id="28_knbku"]
+[ext_resource type="Texture2D" uid="uid://cntl61oghex8" path="res://assets/effects/comet_whoosh/0026.png" id="29_qt044"]
+[ext_resource type="Texture2D" uid="uid://ckh7xjuj2yby7" path="res://assets/effects/comet_whoosh/0027.png" id="30_k6gdw"]
+[ext_resource type="Texture2D" uid="uid://dbc12aq71gy8h" path="res://assets/effects/comet_whoosh/0028.png" id="31_lwuc6"]
+[ext_resource type="Texture2D" uid="uid://626kx65ts6lk" path="res://assets/effects/comet_whoosh/0029.png" id="32_shypl"]
+[ext_resource type="Texture2D" uid="uid://bbmsfop8asp4s" path="res://assets/effects/comet_whoosh/0030.png" id="33_k2mrj"]
+[ext_resource type="Texture2D" uid="uid://bi24x8tahsw1h" path="res://assets/effects/comet_whoosh/0031.png" id="34_sy2b6"]
+[ext_resource type="Texture2D" uid="uid://bdeg8pmh1s5dm" path="res://assets/effects/comet_whoosh/0032.png" id="35_slc3v"]
+[ext_resource type="Texture2D" uid="uid://wygr4dkkhp1" path="res://assets/effects/comet_whoosh/0033.png" id="36_4vb2y"]
+[ext_resource type="Texture2D" uid="uid://bphjtk5kxbiqp" path="res://assets/effects/comet_whoosh/0034.png" id="37_vmus8"]
+[ext_resource type="Texture2D" uid="uid://dyigpnxdui4bu" path="res://assets/effects/comet_whoosh/0035.png" id="38_5xy2m"]
+[ext_resource type="Texture2D" uid="uid://dridpnsbdy1e4" path="res://assets/effects/comet_whoosh/0036.png" id="39_7q7so"]
+[ext_resource type="Texture2D" uid="uid://pc2rx60uehf3" path="res://assets/effects/comet_whoosh/0037.png" id="40_dvdvo"]
+[ext_resource type="Texture2D" uid="uid://d0iu86t1aljbi" path="res://assets/effects/comet_whoosh/0038.png" id="41_7h8r8"]
+[ext_resource type="Texture2D" uid="uid://vxnlyydpd7is" path="res://assets/effects/comet_whoosh/0039.png" id="42_lnwwj"]
+[ext_resource type="Texture2D" uid="uid://vo3db54cnxo" path="res://assets/effects/comet_whoosh/0040.png" id="43_q0poa"]
+[ext_resource type="Texture2D" uid="uid://70v3pwgrn6oj" path="res://assets/effects/comet_whoosh/0041.png" id="44_wnmk1"]
+[ext_resource type="Texture2D" uid="uid://c2t3ueaisple5" path="res://assets/effects/comet_whoosh/0042.png" id="45_tv3bb"]
+[ext_resource type="Texture2D" uid="uid://b41lua8prh0sy" path="res://assets/effects/comet_whoosh/0043.png" id="46_af1f8"]
+[ext_resource type="Texture2D" uid="uid://sn5kodjdxi8i" path="res://assets/effects/comet_whoosh/0044.png" id="47_qr7od"]
+[ext_resource type="Texture2D" uid="uid://cf7euwpys1im7" path="res://assets/effects/comet_whoosh/0045.png" id="48_12s2n"]
+[ext_resource type="Texture2D" uid="uid://senyo4ayji7f" path="res://assets/effects/comet_whoosh/0046.png" id="49_frqy5"]
+[ext_resource type="Texture2D" uid="uid://dmjqdf3fi4a1s" path="res://assets/effects/comet_whoosh/0047.png" id="50_23d0r"]
+[ext_resource type="Texture2D" uid="uid://d3kcbc3rhwfy" path="res://assets/effects/comet_whoosh/0048.png" id="51_kodg1"]
+[ext_resource type="Texture2D" uid="uid://bcrefw5uc4p6u" path="res://assets/effects/comet_whoosh/0049.png" id="52_jinr5"]
+[ext_resource type="Texture2D" uid="uid://dk7i1o3kq144v" path="res://assets/effects/comet_whoosh/0050.png" id="53_26e8y"]
+[ext_resource type="Texture2D" uid="uid://bn535qckmet5o" path="res://assets/effects/comet_whoosh/0051.png" id="54_sucvc"]
+[ext_resource type="Texture2D" uid="uid://devj151bxi2uu" path="res://assets/effects/comet_whoosh/0052.png" id="55_wgfd8"]
+[ext_resource type="Texture2D" uid="uid://cca7ek682s8po" path="res://assets/effects/comet_whoosh/0053.png" id="56_3bgmm"]
+[ext_resource type="Texture2D" uid="uid://dhkg7tgqewu5c" path="res://assets/effects/comet_whoosh/0054.png" id="57_gprwa"]
+[ext_resource type="Texture2D" uid="uid://rm3jaefql5tu" path="res://assets/effects/comet_whoosh/0055.png" id="58_5eukr"]
+[ext_resource type="Texture2D" uid="uid://dgcrnaqgk3wr3" path="res://assets/effects/comet_whoosh/0056.png" id="59_iull5"]
+[ext_resource type="Texture2D" uid="uid://cfnf3j3gtblgj" path="res://assets/effects/comet_whoosh/0057.png" id="60_mxdch"]
+[ext_resource type="Texture2D" uid="uid://ccj2eowui1prw" path="res://assets/effects/comet_whoosh/0058.png" id="61_7ehdk"]
+[ext_resource type="Texture2D" uid="uid://dosp2ff643y6j" path="res://assets/effects/comet_whoosh/0059.png" id="62_b8vtf"]
+[ext_resource type="Texture2D" uid="uid://cd2n6dmco6iqt" path="res://assets/effects/comet_whoosh/0060.png" id="63_qa77e"]
+[ext_resource type="Texture2D" uid="uid://br1c10g1ppgux" path="res://assets/mother_ship.png" id="64_1fich"]
+[ext_resource type="Texture2D" uid="uid://ty50ot2mcl4w" path="res://assets/effects/satelite_signal/0001.png" id="65_4ea5y"]
+[ext_resource type="Texture2D" uid="uid://q18bej43qkpy" path="res://assets/effects/satelite_signal/0002.png" id="66_dkmjg"]
+[ext_resource type="Texture2D" uid="uid://b2ensugybvo4k" path="res://assets/effects/satelite_signal/0003.png" id="67_50x10"]
+[ext_resource type="Texture2D" uid="uid://c4fsh6kmfkcqm" path="res://assets/effects/satelite_signal/0004.png" id="68_lcb6m"]
+[ext_resource type="Texture2D" uid="uid://b0cik3bvp52s8" path="res://assets/effects/satelite_signal/0005.png" id="69_4g7nv"]
+[ext_resource type="Texture2D" uid="uid://c25v8ooxxmiip" path="res://assets/effects/satelite_signal/0006.png" id="70_vc5q4"]
+[ext_resource type="Texture2D" uid="uid://dqqmiv02joeip" path="res://assets/effects/satelite_signal/0007.png" id="71_dm352"]
+[ext_resource type="Texture2D" uid="uid://wg0jf1nml8e3" path="res://assets/effects/satelite_signal/0008.png" id="72_27hgo"]
+[ext_resource type="Texture2D" uid="uid://ch42bs2mhmu68" path="res://assets/effects/satelite_signal/0009.png" id="73_m8iey"]
+[ext_resource type="Texture2D" uid="uid://b8gagl1subt3s" path="res://assets/effects/satelite_signal/0010.png" id="74_iitgm"]
+[ext_resource type="Texture2D" uid="uid://ye7b3qcm7ssp" path="res://assets/effects/satelite_signal/0011.png" id="75_4sihs"]
+[ext_resource type="Texture2D" uid="uid://baahgi0eaxy5s" path="res://assets/effects/satelite_signal/0012.png" id="76_7n4if"]
+[ext_resource type="Texture2D" uid="uid://65v06r86ocio" path="res://assets/effects/satelite_signal/0013.png" id="77_nqps5"]
+[ext_resource type="Texture2D" uid="uid://cp0qh0jvan5eh" path="res://assets/effects/satelite_signal/0014.png" id="78_tiwdq"]
+[ext_resource type="Texture2D" uid="uid://bkddncx0qvd5k" path="res://assets/effects/satelite_signal/0015.png" id="79_h8ded"]
+[ext_resource type="Texture2D" uid="uid://dhc0jwik76dlc" path="res://assets/effects/satelite_signal/0016.png" id="80_snqd1"]
+[ext_resource type="Texture2D" uid="uid://ddjkkdyjfytvm" path="res://assets/effects/satelite_signal/0017.png" id="81_rclbw"]
+[ext_resource type="Texture2D" uid="uid://chjs08ljag54j" path="res://assets/effects/satelite_signal/0018.png" id="82_fk6es"]
+[ext_resource type="Texture2D" uid="uid://b1uis8aksb4vp" path="res://assets/effects/satelite_signal/0019.png" id="83_0twmm"]
+[ext_resource type="Texture2D" uid="uid://cs1yxjka6ah8j" path="res://assets/effects/satelite_signal/0020.png" id="84_2mv8r"]
+[ext_resource type="Texture2D" uid="uid://cjmbh8332wjya" path="res://assets/effects/satelite_signal/0021.png" id="85_l3s6i"]
+[ext_resource type="Script" path="res://local/components/ship/ship.gd" id="86_2fe3k"]
+[ext_resource type="SpriteFrames" uid="uid://dfenr615p4lnh" path="res://assets/effects/thrust_2/white_line_thrust.tres" id="87_k4ogs"]
+[ext_resource type="Gradient" uid="uid://di1c172qecbyf" path="res://assets/trail_gradiant.tres" id="88_s8s6e"]
+[ext_resource type="Script" path="res://global/scripts/trail.gd" id="89_x3l4c"]
+[ext_resource type="Texture2D" uid="uid://bhxj50d5boprx" path="res://assets/ship1.png" id="90_j6m5y"]
+[ext_resource type="Texture2D" uid="uid://u1w03w5s2mm7" path="res://assets/resource_bank/resource_meter_overlay.png" id="91_5weqf"]
+[ext_resource type="Texture2D" uid="uid://uaicivcn4pp3" path="res://assets/resource_bank/resource_meter.png" id="92_ep3it"]
+[ext_resource type="Texture2D" uid="uid://co6i2gll3ga80" path="res://assets/_effect_mask_.png" id="93_imn4m"]
+[ext_resource type="Texture2D" uid="uid://psgphtdjh31a" path="res://assets/effects/drift_wave_effect/0001.png" id="94_jp6sa"]
+[ext_resource type="Texture2D" uid="uid://cf4fppi38s6ga" path="res://assets/effects/drift_wave_effect/0002.png" id="95_58m1o"]
+[ext_resource type="Texture2D" uid="uid://cc4iadm7jduno" path="res://assets/effects/drift_wave_effect/0003.png" id="96_ae3kc"]
+[ext_resource type="Texture2D" uid="uid://rxjxn0xpmhd6" path="res://assets/effects/drift_wave_effect/0004.png" id="97_g78xp"]
+[ext_resource type="Texture2D" uid="uid://cvetfsg06kb2k" path="res://assets/effects/drift_wave_effect/0005.png" id="98_je1of"]
+[ext_resource type="Texture2D" uid="uid://da0hrcclkejs0" path="res://assets/effects/drift_wave_effect/0006.png" id="99_8y0v6"]
+[ext_resource type="Texture2D" uid="uid://u8pqj4kmvp4i" path="res://assets/effects/drift_wave_effect/0007.png" id="100_pdl2e"]
+[ext_resource type="Texture2D" uid="uid://cpi0ax6fs167q" path="res://assets/effects/drift_wave_effect/0008.png" id="101_hudfv"]
+[ext_resource type="Texture2D" uid="uid://cn75m0qqbru30" path="res://assets/effects/drift_wave_effect/0009.png" id="102_og2lm"]
+[ext_resource type="Texture2D" uid="uid://cq60ochakpe5g" path="res://assets/effects/drift_wave_effect/0010.png" id="103_qqjr4"]
+[ext_resource type="Texture2D" uid="uid://oh5mh5waqin8" path="res://assets/effects/drift_wave_effect/0011.png" id="104_mcjho"]
+[ext_resource type="Texture2D" uid="uid://b83sbqlpad4xo" path="res://assets/effects/drift_wave_effect/0012.png" id="105_drrs0"]
+[ext_resource type="Texture2D" uid="uid://bha1qiavngxtt" path="res://assets/effects/drift_wave_effect/0013.png" id="106_c7y8s"]
+[ext_resource type="Texture2D" uid="uid://dakyhg553frr0" path="res://assets/effects/drift_wave_effect/0014.png" id="107_uvew5"]
+[ext_resource type="Texture2D" uid="uid://b3idkieepq6wh" path="res://assets/effects/drift_wave_effect/0015.png" id="108_llxxi"]
+[ext_resource type="Texture2D" uid="uid://cflqtpsslbm32" path="res://assets/effects/drift_wave_effect/0016.png" id="109_gxwq8"]
+[ext_resource type="Texture2D" uid="uid://f61widq8gei3" path="res://assets/effects/drift_wave_effect/0017.png" id="110_ku7o8"]
+[ext_resource type="Texture2D" uid="uid://dj1hidyoc8gdp" path="res://assets/effects/drift_wave_effect/0018.png" id="111_i36np"]
+[ext_resource type="Texture2D" uid="uid://cneldhq7c2jcs" path="res://assets/effects/drift_wave_effect/0019.png" id="112_nwj55"]
+[ext_resource type="Texture2D" uid="uid://bqbbjtk21v1qd" path="res://assets/effects/drift_wave_effect/0020.png" id="113_iarsm"]
+[ext_resource type="Texture2D" uid="uid://bv8ssnuxaa421" path="res://assets/effects/drift_wave_effect/0021.png" id="114_0sdyj"]
+[ext_resource type="Texture2D" uid="uid://bvqnrlpxlbnq0" path="res://assets/effects/drift_wave_effect/0022.png" id="115_ji22v"]
+[ext_resource type="Texture2D" uid="uid://crj2vkws4rb6w" path="res://assets/effects/drift_wave_effect/0023.png" id="116_70fuk"]
+[ext_resource type="Texture2D" uid="uid://bwi1sptuejy1r" path="res://assets/effects/drift_wave_effect/0024.png" id="117_jpgj7"]
+[ext_resource type="Texture2D" uid="uid://cyldfjqa14ool" path="res://assets/effects/drift_wave_effect/0025.png" id="118_hod6o"]
+[ext_resource type="Texture2D" uid="uid://gujqn7ssim4n" path="res://assets/effects/drift_wave_effect/0026.png" id="119_g7dwf"]
+[ext_resource type="Texture2D" uid="uid://i8063jevo1as" path="res://assets/effects/drift_wave_effect/0027.png" id="120_v5w3x"]
+[ext_resource type="Texture2D" uid="uid://d3oue4ms0brni" path="res://assets/effects/drift_wave_effect/0028.png" id="121_h7cc3"]
+[ext_resource type="Texture2D" uid="uid://ds64xe23ccu6" path="res://assets/effects/drift_wave_effect/0029.png" id="122_7dxyr"]
+[ext_resource type="Texture2D" uid="uid://blvrbjitw5bxe" path="res://assets/effects/drift_wave_effect/0030.png" id="123_v5vks"]
+[ext_resource type="Texture2D" uid="uid://cpfakiacowweg" path="res://assets/effects/drift_wave_effect/0031.png" id="124_svptq"]
+[ext_resource type="Texture2D" uid="uid://cfpbebforvtu5" path="res://assets/effects/drift_wave_effect/0032.png" id="125_yim0s"]
+[ext_resource type="Texture2D" uid="uid://bxtskx10npyxu" path="res://assets/effects/drift_wave_effect/0033.png" id="126_pfp37"]
+[ext_resource type="Texture2D" uid="uid://o56q2rnmm7o0" path="res://assets/effects/drift_wave_effect/0034.png" id="127_13uq0"]
+[ext_resource type="Texture2D" uid="uid://buyp7oyolqluy" path="res://assets/effects/drift_wave_effect/0035.png" id="128_ud6aw"]
+[ext_resource type="Texture2D" uid="uid://bswtqu2jyb003" path="res://assets/effects/drift_wave_effect/0036.png" id="129_kmp3i"]
+[ext_resource type="Texture2D" uid="uid://cffcljrage7tp" path="res://assets/effects/drift_wave_effect/0037.png" id="130_2xxcs"]
+[ext_resource type="Texture2D" uid="uid://g0v5xwwxyuq" path="res://assets/effects/drift_wave_effect/0038.png" id="131_rn5yc"]
+[ext_resource type="Texture2D" uid="uid://cuxv0qw252st1" path="res://assets/effects/drift_wave_effect/0039.png" id="132_cvi5u"]
+[ext_resource type="Texture2D" uid="uid://bwehhii8ri0p1" path="res://assets/effects/drift_wave_effect/0040.png" id="133_qcxkr"]
+[ext_resource type="Texture2D" uid="uid://dyumkmmlr3i1e" path="res://assets/effects/drift_wave_effect/0041.png" id="134_tr2e1"]
+[ext_resource type="Texture2D" uid="uid://bt4c3yfm3duyh" path="res://assets/effects/drift_wave_effect/0042.png" id="135_qbkxf"]
+[ext_resource type="Texture2D" uid="uid://kjec7ff0htw" path="res://assets/effects/drift_wave_effect/0043.png" id="136_u73ot"]
+[ext_resource type="Texture2D" uid="uid://bosut2br2rbs2" path="res://assets/effects/drift_wave_effect/0044.png" id="137_icvjj"]
+[ext_resource type="Texture2D" uid="uid://3l76irstpx8f" path="res://assets/effects/drift_wave_effect/0045.png" id="138_8jno3"]
+[ext_resource type="Texture2D" uid="uid://62q2fdl7sa4t" path="res://assets/effects/drift_wave_effect/0046.png" id="139_2xv4o"]
+[ext_resource type="Texture2D" uid="uid://k8cs2mmffdsq" path="res://assets/effects/drift_wave_effect/0047.png" id="140_nwda4"]
+[ext_resource type="Texture2D" uid="uid://b06r7nxkmvr6f" path="res://assets/effects/drift_wave_effect/0048.png" id="141_5h5s6"]
+[ext_resource type="Texture2D" uid="uid://bc80ty2ugw0yb" path="res://assets/effects/drift_wave_effect/0049.png" id="142_tc06c"]
+[ext_resource type="Texture2D" uid="uid://bt1gvy0hokpp7" path="res://assets/effects/drift_wave_effect/0050.png" id="143_2ar3e"]
+[ext_resource type="Texture2D" uid="uid://btklwnbpls33v" path="res://assets/effects/drift_wave_effect/0051.png" id="144_ae1sn"]
+[ext_resource type="Texture2D" uid="uid://x7kwwyvyihv7" path="res://assets/effects/drift_wave_effect/0052.png" id="145_11qdq"]
+[ext_resource type="Texture2D" uid="uid://fk1lrvuqg542" path="res://assets/effects/drift_wave_effect/0053.png" id="146_sonc3"]
+[ext_resource type="Texture2D" uid="uid://byaprxxjdtaea" path="res://assets/effects/drift_wave_effect/0054.png" id="147_h51tu"]
+[ext_resource type="Texture2D" uid="uid://dv0tgrcsvi7s7" path="res://assets/effects/drift_wave_effect/0055.png" id="148_e6rrb"]
+[ext_resource type="Texture2D" uid="uid://msgl6gvdtkaw" path="res://assets/effects/drift_wave_effect/0056.png" id="149_uvgxx"]
+[ext_resource type="Texture2D" uid="uid://b2ojy125mjcp6" path="res://assets/effects/drift_wave_effect/0057.png" id="150_qhw6m"]
+[ext_resource type="Texture2D" uid="uid://b4u2spevudjqn" path="res://assets/effects/drift_wave_effect/0058.png" id="151_r1dwd"]
+[ext_resource type="Texture2D" uid="uid://bws07qvlhov2o" path="res://assets/effects/drift_wave_effect/0059.png" id="152_v3b5o"]
+[ext_resource type="Texture2D" uid="uid://kivd18jvik4i" path="res://assets/effects/drift_wave_effect/0060.png" id="153_brwje"]
+[ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="154_god8y"]
+[ext_resource type="Texture2D" uid="uid://bjsictmp2tmur" path="res://assets/planet.png" id="155_s0n14"]
+[ext_resource type="Script" path="res://local/components/collectables/resources.gd" id="156_vqgqe"]
+[ext_resource type="Script" path="res://global/scripts/collision_effects.gd" id="157_oolhb"]
+[ext_resource type="Texture2D" uid="uid://d0ukjv3ajf4ld" path="res://assets/health/health_border.png" id="158_4mcbi"]
+[ext_resource type="Texture2D" uid="uid://brgnfnjeik2mq" path="res://assets/health/health_bar.png" id="159_pcrec"]
+[ext_resource type="Script" path="res://global/scripts/health_bar.gd" id="160_jodhb"]
+[ext_resource type="PackedScene" uid="uid://owxkmcv5kei1" path="res://global/scenes/joystick.tscn" id="161_xp4vy"]
+[ext_resource type="Texture2D" uid="uid://cxhxo3ifq8hpj" path="res://assets/buttons/THRUST_ICON_SIMPLE.png" id="162_vg18d"]
+[ext_resource type="Texture2D" uid="uid://babswdbyl2kia" path="res://assets/buttons/THRUST_ICON_SIMPLE_pressed.png" id="163_cn7h1"]
+[ext_resource type="Texture2D" uid="uid://pia8jjt0lg77" path="res://assets/fuel/fulel_meter.png" id="164_7q5b4"]
+[ext_resource type="Script" path="res://global/scripts/fuel_meter.gd" id="165_uecpi"]
+[ext_resource type="Texture2D" uid="uid://dbchj4mqcnqir" path="res://assets/fuel/fulel_indicator.png" id="166_6t8xr"]
+[ext_resource type="PackedScene" uid="uid://c504ex4yry3eu" path="res://global/scenes/radar.tscn" id="167_piun4"]
+[ext_resource type="Script" path="res://global/scripts/out_of_range.gd" id="168_7cn5b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_p4t1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_l0cwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_igoco")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iufv3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2nhn8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_geqn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e8fiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_yhjsb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_utdxd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_16qb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4afar")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_nayg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_5u43r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_rc1ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hen81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_fugpu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ywkxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_murup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_7dogi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_g8tdg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_6j5sd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_qrcom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ur4i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_cg62q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_knbku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_qt044")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_k6gdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_lwuc6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_shypl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_k2mrj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_sy2b6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_slc3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_4vb2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_vmus8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_5xy2m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_7q7so")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_dvdvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_7h8r8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_lnwwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_q0poa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_wnmk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_tv3bb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_af1f8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_qr7od")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_12s2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_frqy5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_23d0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_kodg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_jinr5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_26e8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_sucvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_wgfd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_3bgmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_gprwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_5eukr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_iull5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_mxdch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_7ehdk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_b8vtf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_qa77e")
+}],
+"loop": false,
+"name": &"default",
+"speed": 60.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0cf4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("65_4ea5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_dkmjg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_50x10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_lcb6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_4g7nv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_vc5q4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_dm352")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_27hgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_m8iey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_iitgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_4sihs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_7n4if")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_nqps5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_tiwdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_h8ded")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_snqd1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_rclbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_fk6es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_0twmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_2mv8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_l3s6i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="Curve" id="Curve_w0nla"]
+max_value = 2.0
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.310714, 2), -0.222454, -0.222454, 0, 0, Vector2(0.896429, 1.51698), -1.46299, -1.46299, 0, 0, Vector2(1, 0.188679), -6.09579, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fa17n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("94_jp6sa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_58m1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_ae3kc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_g78xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_je1of")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_8y0v6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_pdl2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_hudfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_og2lm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_qqjr4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_mcjho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_drrs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_c7y8s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_uvew5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_llxxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_gxwq8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_ku7o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_i36np")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_nwj55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_iarsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_0sdyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_ji22v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_70fuk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_jpgj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_hod6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_g7dwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_v5w3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_h7cc3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_7dxyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_v5vks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_svptq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_yim0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_pfp37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_13uq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_ud6aw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_kmp3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_2xxcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_rn5yc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_cvi5u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_qcxkr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_tr2e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_qbkxf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_u73ot")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_icvjj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("138_8jno3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_2xv4o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_nwda4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_5h5s6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_tc06c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_2ar3e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_ae1sn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_11qdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_sonc3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_h51tu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_e6rrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_uvgxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_qhw6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_r1dwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_v3b5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_brwje")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_1fi7c"]
+font_size = 100
+
+[node name="test" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_80dlb")
+
+[node name="bkg" type="Sprite2D" parent="."]
+position = Vector2(971, 540)
+texture = ExtResource("2_6jp32")
+script = ExtResource("3_27qy0")
+
+[node name="comets" type="AnimatedSprite2D" parent="bkg"]
+position = Vector2(-7, -20)
+scale = Vector2(0.55, 0.55)
+sprite_frames = SubResource("SpriteFrames_ot011")
+
+[node name="mother_ship" type="Sprite2D" parent="."]
+position = Vector2(1826, 41)
+rotation = 1.73311
+texture = ExtResource("64_1fich")
+
+[node name="range_radius" type="Node2D" parent="mother_ship"]
+position = Vector2(1919.71, -1977.22)
+
+[node name="signal_emit" type="AnimatedSprite2D" parent="mother_ship"]
+position = Vector2(13.5897, -96.4641)
+sprite_frames = SubResource("SpriteFrames_n0cf4")
+autoplay = "default"
+frame = 3
+frame_progress = 0.700855
+
+[node name="ship" type="Node2D" parent="." node_paths=PackedStringArray("origin", "mother_ship")]
+top_level = true
+script = ExtResource("86_2fe3k")
+ship_mass = 0.3
+attraction_constant = 30.0
+main_thrust_power = 120.0
+rotational_thrust_power = 45.0
+collision_damper = 0.15
+fuel_drain_rate = 2.0
+origin = NodePath("../sun")
+mother_ship = NodePath("../mother_ship")
+max_resource_capacity = 22.0
+
+[node name="A" type="Node2D" parent="ship"]
+position = Vector2(935, 1141.64)
+
+[node name="exhaust" type="AnimatedSprite2D" parent="ship/A"]
+scale = Vector2(0.27, 0.27)
+sprite_frames = ExtResource("87_k4ogs")
+autoplay = "default"
+offset = Vector2(11, 35)
+
+[node name="trail" type="Line2D" parent="ship/A"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_w0nla")
+gradient = ExtResource("88_s8s6e")
+script = ExtResource("89_x3l4c")
+max_length = 500
+
+[node name="B" type="Node2D" parent="ship"]
+position = Vector2(995, 1141.64)
+
+[node name="exhaust" type="AnimatedSprite2D" parent="ship/B"]
+scale = Vector2(0.275, 0.275)
+sprite_frames = ExtResource("87_k4ogs")
+autoplay = "default"
+offset = Vector2(-9, 35)
+
+[node name="trail" type="Line2D" parent="ship/B"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_w0nla")
+gradient = ExtResource("88_s8s6e")
+script = ExtResource("89_x3l4c")
+max_length = 500
+
+[node name="forward" type="Node2D" parent="ship"]
+position = Vector2(965, 1091)
+
+[node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
+position = Vector2(0, -0.359985)
+texture = ExtResource("90_j6m5y")
+offset = Vector2(0, 14)
+
+[node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
+position = Vector2(0, 1.00002)
+scale = Vector2(0.434, 0.833)
+sprite_frames = ExtResource("87_k4ogs")
+autoplay = "default"
+offset = Vector2(0, 109.055)
+
+[node name="resource_meter_border" type="Sprite2D" parent="ship/forward/ship_sprite"]
+modulate = Color(0.768012, 0.341649, 0.688724, 1)
+position = Vector2(0, 14)
+texture = ExtResource("91_5weqf")
+
+[node name="resource_meter" type="TextureProgressBar" parent="ship/forward/ship_sprite/resource_meter_border"]
+offset_left = -10.0
+offset_top = -15.64
+offset_right = 10.0
+offset_bottom = 4.35999
+value = 100.0
+fill_mode = 3
+texture_progress = ExtResource("92_ep3it")
+
+[node name="Camera2D" type="Camera2D" parent="ship/forward"]
+position_smoothing_speed = 20.0
+
+[node name="source_dir_mask" type="Sprite2D" parent="ship/forward"]
+clip_children = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("93_imn4m")
+
+[node name="effect" type="AnimatedSprite2D" parent="ship/forward/source_dir_mask"]
+scale = Vector2(0.975, 0.975)
+sprite_frames = SubResource("SpriteFrames_fa17n")
+autoplay = "default"
+
+[node name="sun" type="Node2D" parent="."]
+position = Vector2(965, 515)
+scale = Vector2(1.52, 1.52)
+script = ExtResource("154_god8y")
+mass = 12.0
+initial_vel = 0.0
+stationary = true
+
+[node name="Sprite2D" type="Sprite2D" parent="sun"]
+texture = ExtResource("155_s0n14")
+
+[node name="initial_dir_vector" type="Node2D" parent="sun"]
+
+[node name="sun2" type="Node2D" parent="."]
+position = Vector2(2623, 480)
+scale = Vector2(1.52, 1.52)
+script = ExtResource("154_god8y")
+mass = 12.0
+initial_vel = 0.0
+stationary = true
+
+[node name="Sprite2D" type="Sprite2D" parent="sun2"]
+texture = ExtResource("155_s0n14")
+
+[node name="initial_dir_vector" type="Node2D" parent="sun2"]
+
+[node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
+script = ExtResource("156_vqgqe")
+source_planet = NodePath("../sun")
+resource_count = 25
+resource_rad = 15.0
+
+[node name="collision_effects" type="Node2D" parent="."]
+script = ExtResource("157_oolhb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="health_bar_border" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(395, 35)
+texture = ExtResource("158_4mcbi")
+
+[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/health_bar_border" node_paths=PackedStringArray("dead_text")]
+modulate = Color(0.691357, 0.691357, 0.691357, 1)
+show_behind_parent = true
+offset_left = -94.0
+offset_top = -30.0
+offset_right = 106.0
+offset_bottom = 30.0
+value = 100.0
+texture_progress = ExtResource("159_pcrec")
+script = ExtResource("160_jodhb")
+dead_text = NodePath("../../dead")
+
+[node name="Joystick" parent="CanvasLayer" instance=ExtResource("161_xp4vy")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+knob_radius = 180.0
+
+[node name="thrust_controll" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="thrust" type="TouchScreenButton" parent="CanvasLayer/thrust_controll"]
+position = Vector2(-400, -400)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("162_vg18d")
+texture_pressed = ExtResource("163_cn7h1")
+action = "full_thrust"
+
+[node name="fuel_meter" type="TextureRect" parent="CanvasLayer"]
+offset_left = 294.0
+offset_top = 77.0
+offset_right = 444.0
+offset_bottom = 227.0
+texture = ExtResource("164_7q5b4")
+script = ExtResource("165_uecpi")
+
+[node name="indicator" type="Sprite2D" parent="CanvasLayer/fuel_meter"]
+position = Vector2(75, 75)
+texture = ExtResource("166_6t8xr")
+
+[node name="Radar" parent="CanvasLayer" node_paths=PackedStringArray("satelite", "ship_forward") instance=ExtResource("167_piun4")]
+satelite = NodePath("../../mother_ship")
+ship_forward = NodePath("../../ship/forward")
+radar_refresh_rate = 400
+
+[node name="out_of_range" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -441.0
+offset_top = 23.5
+offset_right = 441.0
+offset_bottom = 160.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ship Out Of Range"
+label_settings = SubResource("LabelSettings_wqps7")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("168_7cn5b")
+
+[node name="dead" type="Label" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Are Dead"
+label_settings = SubResource("LabelSettings_1fi7c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]

@@ -3,7 +3,7 @@ var ship:Verlet_Ship
 @onready var a = $A
 @onready var b = $B
 @onready var forward = $forward
-@onready var resource_amount = $forward/ship_sprite/Label
+@onready var resource_amount = $forward/ship_sprite/resource_meter_border/resource_meter
 @onready var left_thrust = $A/exhaust
 @onready var right_thrust = $B/exhaust
 @onready var full_thrust = $forward/ship_sprite/exhaust
@@ -20,6 +20,8 @@ var ship:Verlet_Ship
 @export  var fuel_drain_rate:float = 0.1
 @export var origin:Node2D = null
 @export var mother_ship:Sprite2D = null
+@export var max_resource_capacity:float = 20.0
+@export var suck_time_per_resource:float = 0.5
 
 var max_distance_from_mother:float
 
@@ -58,6 +60,8 @@ func _ready() -> void:
 	ship.add_line(line1)
 	ship.add_line(line2)
 	ship.add_line(line3)
+	ship.max_resource = max_resource_capacity
+	ship.suck_delay = suck_time_per_resource
 	initial_thrust_for_orbit()
 	return
 
@@ -171,11 +175,15 @@ func _process(delta: float) -> void:
 	ship_bod.global_rotation = get_ship_rot() + PI/2
 	
 	ShipManager.ship_rotation = get_ship_rot() + PI/2
+	ShipManager.gun_position = forward.global_position + get_ship_forward()*20 
+	ShipManager.gun_direction = get_ship_forward()
+	
 	left_thrust.global_rotation = get_ship_rot() + PI/2
 	right_thrust.global_rotation = get_ship_rot() + PI/2
 	source_effect_mask.global_rotation = get_mother_ship_dir().angle()
 	source_effect.global_rotation = -get_mother_ship_dir().angle()
-	resource_amount.text = str(ship.resource)
+	
+	resource_amount.value = ship.resource
 	calculate_distance_from_mother()
 	#queue_redraw()
 	return
