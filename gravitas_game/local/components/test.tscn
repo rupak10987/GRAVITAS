@@ -1,4 +1,4 @@
-[gd_scene load_steps=174 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=176 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -82,9 +82,7 @@
 [ext_resource type="Texture2D" uid="uid://dqqmiv02joeip" path="res://assets/effects/satelite_signal/0007.png" id="71_6awrh"]
 [ext_resource type="Texture2D" uid="uid://cf4fppi38s6ga" path="res://assets/effects/drift_wave_effect/0002.png" id="71_q1y70"]
 [ext_resource type="Texture2D" uid="uid://wg0jf1nml8e3" path="res://assets/effects/satelite_signal/0008.png" id="72_5nk1t"]
-[ext_resource type="Texture2D" uid="uid://bs14rpwlj3o8k" path="res://assets/buttons/thrust2.png" id="72_oecux"]
 [ext_resource type="Texture2D" uid="uid://cc4iadm7jduno" path="res://assets/effects/drift_wave_effect/0003.png" id="72_swdoi"]
-[ext_resource type="Texture2D" uid="uid://cwgmwq24w232s" path="res://assets/buttons/thrust2_pressed.png" id="73_0ggoq"]
 [ext_resource type="Texture2D" uid="uid://ch42bs2mhmu68" path="res://assets/effects/satelite_signal/0009.png" id="73_qsy8e"]
 [ext_resource type="Texture2D" uid="uid://rxjxn0xpmhd6" path="res://assets/effects/drift_wave_effect/0004.png" id="73_w2msi"]
 [ext_resource type="Texture2D" uid="uid://b8gagl1subt3s" path="res://assets/effects/satelite_signal/0010.png" id="74_g8q7a"]
@@ -120,9 +118,11 @@
 [ext_resource type="Texture2D" uid="uid://dj1hidyoc8gdp" path="res://assets/effects/drift_wave_effect/0018.png" id="87_78adp"]
 [ext_resource type="Texture2D" uid="uid://cneldhq7c2jcs" path="res://assets/effects/drift_wave_effect/0019.png" id="88_j8qrd"]
 [ext_resource type="Texture2D" uid="uid://bqbbjtk21v1qd" path="res://assets/effects/drift_wave_effect/0020.png" id="89_jc1sp"]
+[ext_resource type="Texture2D" uid="uid://bhxj50d5boprx" path="res://assets/ship1.png" id="90_5wljt"]
 [ext_resource type="Texture2D" uid="uid://bv8ssnuxaa421" path="res://assets/effects/drift_wave_effect/0021.png" id="90_cadsc"]
-[ext_resource type="Texture2D" uid="uid://b70uaba73q7h6" path="res://assets/ship6.png" id="90_jxc6v"]
+[ext_resource type="Texture2D" uid="uid://u1w03w5s2mm7" path="res://assets/resource_bank/resource_meter_overlay.png" id="91_reujs"]
 [ext_resource type="Texture2D" uid="uid://bvqnrlpxlbnq0" path="res://assets/effects/drift_wave_effect/0022.png" id="91_ri7v3"]
+[ext_resource type="Texture2D" uid="uid://uaicivcn4pp3" path="res://assets/resource_bank/resource_meter.png" id="92_lnfja"]
 [ext_resource type="Texture2D" uid="uid://crj2vkws4rb6w" path="res://assets/effects/drift_wave_effect/0023.png" id="92_rkqa2"]
 [ext_resource type="Texture2D" uid="uid://bwi1sptuejy1r" path="res://assets/effects/drift_wave_effect/0024.png" id="93_0uu26"]
 [ext_resource type="Texture2D" uid="uid://cyldfjqa14ool" path="res://assets/effects/drift_wave_effect/0025.png" id="94_ha6ki"]
@@ -162,10 +162,13 @@
 [ext_resource type="Texture2D" uid="uid://bws07qvlhov2o" path="res://assets/effects/drift_wave_effect/0059.png" id="128_5bdlm"]
 [ext_resource type="Texture2D" uid="uid://kivd18jvik4i" path="res://assets/effects/drift_wave_effect/0060.png" id="129_3cyjt"]
 [ext_resource type="Script" path="res://global/scripts/out_of_range.gd" id="141_ufsg5"]
+[ext_resource type="Script" path="res://global/scripts/gun.gd" id="154_yy2tn"]
 [ext_resource type="Script" path="res://global/scripts/collision_effects.gd" id="155_2pth8"]
 [ext_resource type="Script" path="res://global/scripts/health_bar.gd" id="155_dr43l"]
 [ext_resource type="Texture2D" uid="uid://d0ukjv3ajf4ld" path="res://assets/health/health_border.png" id="156_0tx2g"]
 [ext_resource type="Texture2D" uid="uid://brgnfnjeik2mq" path="res://assets/health/health_bar.png" id="157_cl0eu"]
+[ext_resource type="Texture2D" uid="uid://cxhxo3ifq8hpj" path="res://assets/buttons/THRUST_ICON_SIMPLE.png" id="160_kith4"]
+[ext_resource type="Texture2D" uid="uid://babswdbyl2kia" path="res://assets/buttons/THRUST_ICON_SIMPLE_pressed.png" id="161_n61ou"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
@@ -431,10 +434,6 @@ max_value = 2.0
 _data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.310714, 2), -0.222454, -0.222454, 0, 0, Vector2(0.896429, 1.51698), -1.46299, -1.46299, 0, 0, Vector2(1, 0.188679), -6.09579, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="LabelSettings" id="LabelSettings_flxir"]
-font_color = Color(0, 0, 0, 1)
-outline_size = 5
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_fa17n"]
 animations = [{
 "frames": [{
@@ -623,10 +622,10 @@ animations = [{
 "speed": 30.0
 }]
 
-[sub_resource type="LabelSettings" id="LabelSettings_1fi7c"]
+[sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
 font_size = 100
 
-[sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
+[sub_resource type="LabelSettings" id="LabelSettings_1fi7c"]
 font_size = 100
 
 [node name="test" type="Control"]
@@ -664,11 +663,14 @@ top_level = true
 script = ExtResource("2_yk4bh")
 ship_mass = 0.3
 attraction_constant = 30.0
-rotational_thrust_power = 35.0
+main_thrust_power = 110.0
+rotational_thrust_power = 45.0
 collision_damper = 0.15
 fuel_drain_rate = 5.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
+max_resource_capacity = 22.0
+suck_time_per_resource = 0.3
 
 [node name="A" type="Node2D" parent="ship"]
 position = Vector2(935, 1141.64)
@@ -677,7 +679,7 @@ position = Vector2(935, 1141.64)
 scale = Vector2(0.27, 0.27)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(13, 32)
+offset = Vector2(11, 35)
 
 [node name="trail" type="Line2D" parent="ship/A"]
 top_level = true
@@ -694,7 +696,7 @@ position = Vector2(995, 1141.64)
 scale = Vector2(0.275, 0.275)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(-13, 32)
+offset = Vector2(-9, 35)
 
 [node name="trail" type="Line2D" parent="ship/B"]
 top_level = true
@@ -709,7 +711,7 @@ position = Vector2(965, 1091)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
-texture = ExtResource("90_jxc6v")
+texture = ExtResource("90_5wljt")
 offset = Vector2(0, 14)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
@@ -719,18 +721,21 @@ sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
 offset = Vector2(0, 109.055)
 
-[node name="Label" type="Label" parent="ship/forward/ship_sprite"]
-offset_left = -20.0
-offset_top = 2.35999
-offset_right = 20.0
-offset_bottom = 25.36
-text = "0"
-label_settings = SubResource("LabelSettings_flxir")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="resource_meter_border" type="Sprite2D" parent="ship/forward/ship_sprite"]
+modulate = Color(0.768012, 0.341649, 0.688724, 1)
+position = Vector2(0, 14)
+texture = ExtResource("91_reujs")
+
+[node name="resource_meter" type="TextureProgressBar" parent="ship/forward/ship_sprite/resource_meter_border"]
+offset_left = -10.0
+offset_top = -15.64
+offset_right = 10.0
+offset_bottom = 4.35999
+value = 100.0
+fill_mode = 3
+texture_progress = ExtResource("92_lnfja")
 
 [node name="Camera2D" type="Camera2D" parent="ship/forward"]
-zoom = Vector2(1.5, 1.5)
 position_smoothing_speed = 20.0
 
 [node name="source_dir_mask" type="Sprite2D" parent="ship/forward"]
@@ -742,6 +747,10 @@ texture = ExtResource("69_52r6q")
 scale = Vector2(0.975, 0.975)
 sprite_frames = SubResource("SpriteFrames_fa17n")
 autoplay = "default"
+
+[node name="gun" type="Node2D" parent="ship"]
+script = ExtResource("154_yy2tn")
+shoot_cool_down_time = 0.115
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
@@ -756,7 +765,7 @@ texture = ExtResource("7_ljosu")
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
 [node name="planet2" type="Node2D" parent="."]
-position = Vector2(204, 45)
+position = Vector2(49, -10)
 scale = Vector2(0.11, 0.11)
 script = ExtResource("2_gnfeo")
 mass = 1.0
@@ -777,7 +786,7 @@ texture = ExtResource("7_ljosu")
 position = Vector2(-1100, 2000)
 
 [node name="planet1" type="Node2D" parent="."]
-position = Vector2(278, 170)
+position = Vector2(123, 115)
 scale = Vector2(0.335, 0.335)
 script = ExtResource("2_gnfeo")
 mass = 3.0
@@ -814,26 +823,20 @@ script = ExtResource("155_2pth8")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer"]
-offset_left = 466.0
-offset_top = 15.0
-offset_right = 666.0
-offset_bottom = 75.0
+[node name="health_bar_border" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(395, 35)
+texture = ExtResource("156_0tx2g")
+
+[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/health_bar_border" node_paths=PackedStringArray("dead_text")]
+show_behind_parent = true
+offset_left = -94.0
+offset_top = -30.0
+offset_right = 106.0
+offset_bottom = 30.0
 value = 100.0
-texture_over = ExtResource("156_0tx2g")
 texture_progress = ExtResource("157_cl0eu")
 script = ExtResource("155_dr43l")
-
-[node name="dead" type="Label" parent="CanvasLayer/health_bar"]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 439.56
-offset_right = 804.0
-offset_bottom = 576.56
-text = "You Are Dead"
-label_settings = SubResource("LabelSettings_1fi7c")
-horizontal_alignment = 1
-vertical_alignment = 1
+dead_text = NodePath("../../dead")
 
 [node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
 anchors_preset = 2
@@ -855,15 +858,15 @@ grow_vertical = 0
 [node name="thrust" type="TouchScreenButton" parent="CanvasLayer/thrust_controll"]
 position = Vector2(-400, -400)
 scale = Vector2(1.5, 1.5)
-texture_normal = ExtResource("72_oecux")
-texture_pressed = ExtResource("73_0ggoq")
+texture_normal = ExtResource("160_kith4")
+texture_pressed = ExtResource("161_n61ou")
 action = "full_thrust"
 
 [node name="fuel_meter" type="TextureRect" parent="CanvasLayer"]
-offset_left = 302.0
-offset_top = 23.0
-offset_right = 452.0
-offset_bottom = 173.0
+offset_left = 294.0
+offset_top = 77.0
+offset_right = 444.0
+offset_bottom = 227.0
 texture = ExtResource("76_d3xop")
 script = ExtResource("75_jtp1x")
 
@@ -893,5 +896,16 @@ label_settings = SubResource("LabelSettings_wqps7")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("141_ufsg5")
+
+[node name="dead" type="Label" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Are Dead"
+label_settings = SubResource("LabelSettings_1fi7c")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]

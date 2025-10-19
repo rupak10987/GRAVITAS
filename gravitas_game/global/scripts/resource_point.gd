@@ -2,6 +2,10 @@ extends Verlet_point
 class_name Resource_point
 var owner_planet:Verlet_point = null
 var extraction_timer:float = 1.0
+
+var alive_time:float = 0
+var max_alive_time:float = 3
+
 func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_const:float = 100.0, collison_damper:float = 0.15,_is_resource:bool = false,_is_ship:bool = false, _state:String = "caged"):
 	prev_pos = p
 	radius = rad
@@ -18,7 +22,7 @@ func setup(p:Vector2, rad:float, m:float, owner_:Node2D, _stationary:bool, pull_
 func set_owener_planet(o_p:Verlet_point):
 	owner_planet = o_p
 	return
-func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is self
+func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is self this function also works for alive time
 	match state:
 		"caged":
 			if pointB.is_resource && (pointA.owner_planet == pointB.owner_planet) && pointB.state == "caged":
@@ -27,7 +31,7 @@ func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is
 				var F:Vector2 = (-dir * (G*1 )* pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
 				add_force(F)
 				return
-		#"extracted":#
+		#"extracted":
 	#attracted to ship regardless of the state
 	if pointB.is_ship:
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
@@ -45,6 +49,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 					var dir:Vector2 = (pointA._owner.global_position - owner_planet._owner.global_position).normalized()
 					pointA._owner.global_position -= (overlap)* dir * 0.5
 		"extracted":
+			
 			var dist:float = (pointB._owner.global_position - pointA._owner.global_position).length()
 			var should_be_dist = pointB.radius + pointA.radius
 			if dist < should_be_dist:
@@ -56,4 +61,13 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 					PointsManager.all_points.erase(pointA)
 					pointA.queue_free()
 				# implement what happens when colidded with other planets and moons
+	return
+func update_alive_time(delta:float):
+	if state=="extracted":
+		alive_time += delta
+		if alive_time>max_alive_time:
+			state = "vanished"
+			self._owner.queue_free()
+			PointsManager.all_points.erase(self)
+			self.queue_free()
 	return
