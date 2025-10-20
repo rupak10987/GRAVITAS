@@ -25,7 +25,7 @@ const damage_time:float = 0.05
 var damage_timer:float = 0
 
 #bullet_properties
-var bullet_dead_time:float = 1
+var bullet_dead_time:float = 1.5
 var bullet_life_time:float = 0.0
 
 func _init() -> void:
@@ -69,7 +69,14 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 	if dist < should_be_dist:
 		collided = true
 		var overlap:float = should_be_dist - dist
-		
+		###bullet_damage
+		if pointA.is_bullet:
+			PointsManager.collision_happened.emit(pointA._owner.global_position,0.5)
+			#delete the bullet
+			PointsManager.all_points.erase(pointA)
+			pointA._owner.queue_free()
+			pointA.queue_free()
+			#do some damage code
 		###Ship Damage Codes
 		if (pointA.is_ship || pointB.is_ship) && damage_timer == 0:
 			if overlap>=damage_threshold:
@@ -79,7 +86,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 				elif pointB.is_ship:
 					PointsManager.collision_happened.emit(pointB._owner.global_position,clamp(overlap*2.0/10.0,0.1,1))
 				damage_timer += 0.001
-				ShipManager.damage_ship(overlap*2)
+				ShipManager.damage_ship(overlap)
 				
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 		if pointA.stationary:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=176 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=180 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -125,6 +125,8 @@
 [ext_resource type="Texture2D" uid="uid://uaicivcn4pp3" path="res://assets/resource_bank/resource_meter.png" id="92_lnfja"]
 [ext_resource type="Texture2D" uid="uid://crj2vkws4rb6w" path="res://assets/effects/drift_wave_effect/0023.png" id="92_rkqa2"]
 [ext_resource type="Texture2D" uid="uid://bwi1sptuejy1r" path="res://assets/effects/drift_wave_effect/0024.png" id="93_0uu26"]
+[ext_resource type="Texture2D" uid="uid://cfx8ov5065q3l" path="res://assets/antena_gun.png" id="93_82fjh"]
+[ext_resource type="Script" path="res://global/scripts/camera.gd" id="93_ljqlq"]
 [ext_resource type="Texture2D" uid="uid://cyldfjqa14ool" path="res://assets/effects/drift_wave_effect/0025.png" id="94_ha6ki"]
 [ext_resource type="Texture2D" uid="uid://gujqn7ssim4n" path="res://assets/effects/drift_wave_effect/0026.png" id="95_f2c08"]
 [ext_resource type="Texture2D" uid="uid://i8063jevo1as" path="res://assets/effects/drift_wave_effect/0027.png" id="96_sm5xy"]
@@ -169,6 +171,8 @@
 [ext_resource type="Texture2D" uid="uid://brgnfnjeik2mq" path="res://assets/health/health_bar.png" id="157_cl0eu"]
 [ext_resource type="Texture2D" uid="uid://cxhxo3ifq8hpj" path="res://assets/buttons/THRUST_ICON_SIMPLE.png" id="160_kith4"]
 [ext_resource type="Texture2D" uid="uid://babswdbyl2kia" path="res://assets/buttons/THRUST_ICON_SIMPLE_pressed.png" id="161_n61ou"]
+[ext_resource type="Texture2D" uid="uid://b3ek4dtu8hj8a" path="res://assets/buttons/bullet_normal.png" id="165_m6ww0"]
+[ext_resource type="Texture2D" uid="uid://bj13eeljn0ent" path="res://assets/buttons/bullet_pressed.png" id="166_gr7o4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
@@ -643,6 +647,13 @@ position = Vector2(-7, -20)
 scale = Vector2(0.55, 0.55)
 sprite_frames = SubResource("SpriteFrames_ot011")
 
+[node name="reference_point_camera" type="Node2D" parent="."]
+position = Vector2(965, 516)
+rotation = 1.73311
+
+[node name="zoom_distance" type="Node2D" parent="reference_point_camera"]
+position = Vector2(-655.866, -843.092)
+
 [node name="mother_ship" type="Sprite2D" parent="."]
 position = Vector2(354, 188)
 rotation = 1.73311
@@ -658,13 +669,15 @@ autoplay = "default"
 frame = 3
 frame_progress = 0.700855
 
+[node name="camera_zoom_suitable" type="Node2D" parent="mother_ship"]
+position = Vector2(394.481, -1248.15)
+
 [node name="ship" type="Node2D" parent="." node_paths=PackedStringArray("origin", "mother_ship")]
 top_level = true
 script = ExtResource("2_yk4bh")
 ship_mass = 0.3
 attraction_constant = 30.0
-main_thrust_power = 110.0
-rotational_thrust_power = 45.0
+rotational_thrust_power = 50.0
 collision_damper = 0.15
 fuel_drain_rate = 5.0
 origin = NodePath("../sun")
@@ -735,8 +748,10 @@ value = 100.0
 fill_mode = 3
 texture_progress = ExtResource("92_lnfja")
 
-[node name="Camera2D" type="Camera2D" parent="ship/forward"]
-position_smoothing_speed = 20.0
+[node name="Sprite2D" type="Sprite2D" parent="ship/forward/ship_sprite"]
+position = Vector2(1, -24.64)
+scale = Vector2(0.395, 0.395)
+texture = ExtResource("93_82fjh")
 
 [node name="source_dir_mask" type="Sprite2D" parent="ship/forward"]
 clip_children = 1
@@ -748,9 +763,19 @@ scale = Vector2(0.975, 0.975)
 sprite_frames = SubResource("SpriteFrames_fa17n")
 autoplay = "default"
 
+[node name="Camera2D" type="Camera2D" parent="ship/forward" node_paths=PackedStringArray("reference_point", "distance_point")]
+zoom = Vector2(1.2, 1.2)
+position_smoothing_speed = 20.0
+script = ExtResource("93_ljqlq")
+reference_point = NodePath("../../../reference_point_camera")
+distance_point = NodePath("../../../reference_point_camera/zoom_distance")
+
 [node name="gun" type="Node2D" parent="ship"]
 script = ExtResource("154_yy2tn")
-shoot_cool_down_time = 0.115
+shoot_cool_down_time = 0.15
+muzzle_distance_from_gun_head = 15
+
+[node name="muzzle" type="Node2D" parent="ship/gun"]
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
@@ -845,7 +870,7 @@ anchor_bottom = 1.0
 grow_vertical = 0
 knob_radius = 180.0
 
-[node name="thrust_controll" type="Control" parent="CanvasLayer"]
+[node name="butons_controll" type="Control" parent="CanvasLayer"]
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
@@ -855,12 +880,18 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="thrust" type="TouchScreenButton" parent="CanvasLayer/thrust_controll"]
+[node name="thrust" type="TouchScreenButton" parent="CanvasLayer/butons_controll"]
 position = Vector2(-400, -400)
 scale = Vector2(1.5, 1.5)
 texture_normal = ExtResource("160_kith4")
 texture_pressed = ExtResource("161_n61ou")
 action = "full_thrust"
+
+[node name="shoot" type="TouchScreenButton" parent="CanvasLayer/butons_controll"]
+position = Vector2(-250, -561)
+texture_normal = ExtResource("165_m6ww0")
+texture_pressed = ExtResource("166_gr7o4")
+action = "shoot"
 
 [node name="fuel_meter" type="TextureRect" parent="CanvasLayer"]
 offset_left = 294.0
