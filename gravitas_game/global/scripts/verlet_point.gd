@@ -17,6 +17,7 @@ var is_resource:bool = false
 var is_ship:bool = false
 var is_ship_forward = false
 var is_bullet:bool = false
+
 var state:String = ""
 static var id:int = 0
 
@@ -51,8 +52,6 @@ func add_force(f:Vector2):
 	acc += f/mass
 	return
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float): #pointA is self
-	if pointB.is_resource || pointA.is_resource:
-		return
 	var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 	var length_sqrd:float =max(dir.length_squared(), 1.0)
 	var F:Vector2 = (dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
@@ -98,25 +97,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 		else:
 			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant #0.15 is experimental value looks good
 			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
-			
-func handle_damage_timer(delta):
-	if damage_timer<damage_time:
-		if damage_timer>0:
-			damage_timer += delta
-			return
-	damage_timer = 0	
-	return
-
-func bullet_timer(delta:float):
-	if !is_bullet:
-		return
-	bullet_life_time += delta
-	if bullet_life_time >= bullet_dead_time:
-		self._owner.queue_free()
-		PointsManager.all_points.erase(self)
-		self.queue_free()
-	return
-
+	
 func update(dt:float):
 	if stationary:
 		_owner.rotate((1/mass)*dt)
@@ -138,7 +119,26 @@ func update(dt:float):
 	
 	if is_ship_forward:
 		ShipManager.gun_del_s =  vt + acc*dt*dt #storing so the bullet can inherit ships initial vel
-	
+		
+	#type specifi updates
 	handle_damage_timer(dt)
 	bullet_timer(dt)
+	return
+
+func handle_damage_timer(delta):
+	if damage_timer<damage_time:
+		if damage_timer>0:
+			damage_timer += delta
+			return
+	damage_timer = 0	
+	return
+
+func bullet_timer(delta:float):
+	if !is_bullet:
+		return
+	bullet_life_time += delta
+	if bullet_life_time >= bullet_dead_time:
+		self._owner.queue_free()
+		PointsManager.all_points.erase(self)
+		self.queue_free()
 	return
