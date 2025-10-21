@@ -15,6 +15,7 @@ var _owner:Node2D
 var stationary:bool = false
 var is_resource:bool = false
 var is_ship:bool = false
+var is_ship_forward = false
 var is_bullet:bool = false
 var state:String = ""
 static var id:int = 0
@@ -69,7 +70,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 	if dist < should_be_dist:
 		collided = true
 		var overlap:float = should_be_dist - dist
-		###bullet_damage
+		###shipbullet_damage #not  applicable to ship
 		if pointA.is_bullet:
 			PointsManager.collision_happened.emit(pointA._owner.global_position,0.5)
 			#delete the bullet
@@ -77,8 +78,9 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 			pointA._owner.queue_free()
 			pointA.queue_free()
 			#do some damage code
-		###Ship Damage Codes
-		if (pointA.is_ship || pointB.is_ship) && damage_timer == 0:
+		###Ship Damage Codes no applicable to ships own bullet
+		if pointA.is_ship && damage_timer == 0:
+			
 			if overlap>=damage_threshold:
 				#determine collision point here
 				if pointA.is_ship:
@@ -133,6 +135,9 @@ func update(dt:float):
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt
 	acc = Vector2.ZERO
+	
+	if is_ship_forward:
+		ShipManager.gun_del_s =  vt + acc*dt*dt #storing so the bullet can inherit ships initial vel
 	
 	handle_damage_timer(dt)
 	bullet_timer(dt)

@@ -119,7 +119,7 @@
 [ext_resource type="Texture2D" uid="uid://cneldhq7c2jcs" path="res://assets/effects/drift_wave_effect/0019.png" id="88_j8qrd"]
 [ext_resource type="Texture2D" uid="uid://bqbbjtk21v1qd" path="res://assets/effects/drift_wave_effect/0020.png" id="89_jc1sp"]
 [ext_resource type="Texture2D" uid="uid://bv8ssnuxaa421" path="res://assets/effects/drift_wave_effect/0021.png" id="90_cadsc"]
-[ext_resource type="Texture2D" uid="uid://c6jpj5l72qc2o" path="res://assets/ship2.png" id="90_loqke"]
+[ext_resource type="Texture2D" uid="uid://lfgad804b12a" path="res://assets/ship3.png" id="90_em3qm"]
 [ext_resource type="Texture2D" uid="uid://u1w03w5s2mm7" path="res://assets/resource_bank/resource_meter_overlay.png" id="91_reujs"]
 [ext_resource type="Texture2D" uid="uid://bvqnrlpxlbnq0" path="res://assets/effects/drift_wave_effect/0022.png" id="91_ri7v3"]
 [ext_resource type="Texture2D" uid="uid://uaicivcn4pp3" path="res://assets/resource_bank/resource_meter.png" id="92_lnfja"]
@@ -688,7 +688,7 @@ position = Vector2(935, 1141.64)
 scale = Vector2(0.27, 0.27)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(11, 35)
+offset = Vector2(0, 35)
 
 [node name="trail" type="Line2D" parent="ship/A"]
 top_level = true
@@ -705,7 +705,7 @@ position = Vector2(995, 1141.64)
 scale = Vector2(0.275, 0.275)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
-offset = Vector2(-9, 35)
+offset = Vector2(3, 35)
 
 [node name="trail" type="Line2D" parent="ship/B"]
 top_level = true
@@ -720,7 +720,7 @@ position = Vector2(965, 1091)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
-texture = ExtResource("90_loqke")
+texture = ExtResource("90_em3qm")
 offset = Vector2(0, 14)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
@@ -731,6 +731,7 @@ autoplay = "default"
 offset = Vector2(0, 109.055)
 
 [node name="resource_meter_border" type="Sprite2D" parent="ship/forward/ship_sprite"]
+visible = false
 modulate = Color(0.768012, 0.341649, 0.688724, 1)
 position = Vector2(0, 14)
 texture = ExtResource("91_reujs")

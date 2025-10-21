@@ -8,6 +8,8 @@ var ship_health:float = 100.0
 var ship_rotation:float = 0
 var gun_position:Vector2 =  Vector2(0,0)
 var gun_direction:Vector2 = Vector2(0,0)
+var gun_del_s:Vector2 = Vector2(0,0)
+
 signal auxilary_thrust(val:float, delta:float)
 signal  out_of_range(t:bool)
 
