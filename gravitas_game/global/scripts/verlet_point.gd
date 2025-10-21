@@ -25,7 +25,7 @@ const damage_time:float = 0.05
 var damage_timer:float = 0
 
 #bullet_properties
-var bullet_dead_time:float = 1.5
+var bullet_dead_time:float = 2
 var bullet_life_time:float = 0.0
 
 func _init() -> void:

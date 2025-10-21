@@ -43,6 +43,9 @@ func process_input(delta:float):
 			var verlet_point = Verlet_point.new()
 			verlet_point.setup((bullet.global_position - ShipManager.gun_direction*20),5,0.01,bullet,false)
 			verlet_point.is_bullet = true
+			for balls in ShipManager.active_ship.v_balls:
+				balls.add_force(ShipManager.gun_direction*-5)
+			
 	return
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

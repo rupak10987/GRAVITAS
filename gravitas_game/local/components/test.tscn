@@ -1,4 +1,4 @@
-[gd_scene load_steps=180 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=179 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -118,14 +118,13 @@
 [ext_resource type="Texture2D" uid="uid://dj1hidyoc8gdp" path="res://assets/effects/drift_wave_effect/0018.png" id="87_78adp"]
 [ext_resource type="Texture2D" uid="uid://cneldhq7c2jcs" path="res://assets/effects/drift_wave_effect/0019.png" id="88_j8qrd"]
 [ext_resource type="Texture2D" uid="uid://bqbbjtk21v1qd" path="res://assets/effects/drift_wave_effect/0020.png" id="89_jc1sp"]
-[ext_resource type="Texture2D" uid="uid://bhxj50d5boprx" path="res://assets/ship1.png" id="90_5wljt"]
 [ext_resource type="Texture2D" uid="uid://bv8ssnuxaa421" path="res://assets/effects/drift_wave_effect/0021.png" id="90_cadsc"]
+[ext_resource type="Texture2D" uid="uid://c6jpj5l72qc2o" path="res://assets/ship2.png" id="90_loqke"]
 [ext_resource type="Texture2D" uid="uid://u1w03w5s2mm7" path="res://assets/resource_bank/resource_meter_overlay.png" id="91_reujs"]
 [ext_resource type="Texture2D" uid="uid://bvqnrlpxlbnq0" path="res://assets/effects/drift_wave_effect/0022.png" id="91_ri7v3"]
 [ext_resource type="Texture2D" uid="uid://uaicivcn4pp3" path="res://assets/resource_bank/resource_meter.png" id="92_lnfja"]
 [ext_resource type="Texture2D" uid="uid://crj2vkws4rb6w" path="res://assets/effects/drift_wave_effect/0023.png" id="92_rkqa2"]
 [ext_resource type="Texture2D" uid="uid://bwi1sptuejy1r" path="res://assets/effects/drift_wave_effect/0024.png" id="93_0uu26"]
-[ext_resource type="Texture2D" uid="uid://cfx8ov5065q3l" path="res://assets/antena_gun.png" id="93_82fjh"]
 [ext_resource type="Script" path="res://global/scripts/camera.gd" id="93_ljqlq"]
 [ext_resource type="Texture2D" uid="uid://cyldfjqa14ool" path="res://assets/effects/drift_wave_effect/0025.png" id="94_ha6ki"]
 [ext_resource type="Texture2D" uid="uid://gujqn7ssim4n" path="res://assets/effects/drift_wave_effect/0026.png" id="95_f2c08"]
@@ -652,7 +651,7 @@ position = Vector2(965, 516)
 rotation = 1.73311
 
 [node name="zoom_distance" type="Node2D" parent="reference_point_camera"]
-position = Vector2(-655.866, -843.092)
+position = Vector2(-440.445, -573.359)
 
 [node name="mother_ship" type="Sprite2D" parent="."]
 position = Vector2(354, 188)
@@ -669,9 +668,6 @@ autoplay = "default"
 frame = 3
 frame_progress = 0.700855
 
-[node name="camera_zoom_suitable" type="Node2D" parent="mother_ship"]
-position = Vector2(394.481, -1248.15)
-
 [node name="ship" type="Node2D" parent="." node_paths=PackedStringArray("origin", "mother_ship")]
 top_level = true
 script = ExtResource("2_yk4bh")
@@ -679,7 +675,7 @@ ship_mass = 0.3
 attraction_constant = 30.0
 rotational_thrust_power = 50.0
 collision_damper = 0.15
-fuel_drain_rate = 5.0
+fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
 max_resource_capacity = 22.0
@@ -724,7 +720,7 @@ position = Vector2(965, 1091)
 
 [node name="ship_sprite" type="Sprite2D" parent="ship/forward"]
 position = Vector2(0, -0.359985)
-texture = ExtResource("90_5wljt")
+texture = ExtResource("90_loqke")
 offset = Vector2(0, 14)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/forward/ship_sprite"]
@@ -747,11 +743,6 @@ offset_bottom = 4.35999
 value = 100.0
 fill_mode = 3
 texture_progress = ExtResource("92_lnfja")
-
-[node name="Sprite2D" type="Sprite2D" parent="ship/forward/ship_sprite"]
-position = Vector2(1, -24.64)
-scale = Vector2(0.395, 0.395)
-texture = ExtResource("93_82fjh")
 
 [node name="source_dir_mask" type="Sprite2D" parent="ship/forward"]
 clip_children = 1

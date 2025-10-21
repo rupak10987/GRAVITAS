@@ -122,10 +122,6 @@ func process_input(delta):
 	full_thrust.visible = false
 	if ShipManager.fuel < 1.0 || ShipManager.ship_health <= 0:
 			return
-	if Input.is_action_pressed("shoot"):
-		pointA.add_force(get_ship_forward()*(-5))
-		pointB.add_force(get_ship_forward()*(-5))
-		pointC.add_force(get_ship_forward()*(-5))
 		
 	if Input.is_action_pressed("full_thrust"):
 		pointC.add_force(get_ship_forward()*main_thrust_power) #15
