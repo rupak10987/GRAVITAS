@@ -35,14 +35,14 @@ func process_input(delta:float):
 			muzzle(ShipManager.gun_position,ShipManager.gun_direction)
 			shoot = true
 			var bullet = Node2D.new()
-			bullet.global_position = ShipManager.gun_position
+			bullet.global_position = ShipManager.gun_position + ShipManager.gun_del_s
 			#print(ShipManager.gun_del_s)
 			add_child(bullet)
 			var bullet_texture = Sprite2D.new()
 			bullet_texture.texture = load("res://assets/bullet_texture.png")
 			bullet.add_child(bullet_texture)
 			var verlet_point = Verlet_point.new()
-			verlet_point.setup((ShipManager.gun_position - ShipManager.gun_direction*25 - ShipManager.gun_del_s),5,0.01,bullet,false)
+			verlet_point.setup((ShipManager.gun_position - ShipManager.gun_direction*20),5,0.01,bullet,false)
 			verlet_point.is_bullet = true
 			for balls in ShipManager.active_ship.v_balls:
 				balls.add_force(ShipManager.gun_direction*-5)
