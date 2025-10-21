@@ -49,6 +49,7 @@ func _ready() -> void:
 	pointB.setup(b.global_position,15,ship_mass/3.5,b,false,attraction_constant,collision_damper,false,true)
 	pointC = Verlet_point.new()
 	pointC.setup(forward.global_position,15,ship_mass/3,forward,false,attraction_constant,collision_damper,false,true)
+	pointC.is_ship_forward = true
 	
 	line1 = Verlet_Line.new()
 	line1.setup(pointA,pointB,60)

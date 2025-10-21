@@ -15,6 +15,7 @@ var _owner:Node2D
 var stationary:bool = false
 var is_resource:bool = false
 var is_ship:bool = false
+var is_ship_forward = false
 var is_bullet:bool = false
 var state:String = ""
 static var id:int = 0
@@ -133,6 +134,9 @@ func update(dt:float):
 	prev_pos = _owner.global_position
 	_owner.global_position += vt + acc*dt*dt
 	acc = Vector2.ZERO
+	
+	if is_ship_forward:
+		ShipManager.gun_del_s =  vt + acc*dt*dt #storing so the bullet can inherit ships initial vel
 	
 	handle_damage_timer(dt)
 	bullet_timer(dt)
