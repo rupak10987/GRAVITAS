@@ -62,7 +62,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 					pointA.queue_free()
 				# implement what happens when colidded with other planets and moons
 	return
-func update_alive_time(delta:float):
+func update_specific(delta:float):
 	if state=="extracted":
 		alive_time += delta
 		if alive_time>max_alive_time:

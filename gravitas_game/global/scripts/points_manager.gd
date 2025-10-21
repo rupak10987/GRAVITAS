@@ -6,8 +6,8 @@ var all_points:Array = []
 var resource_dir:Array = []
 func calculate_gravity_and_collision(delta:float):
 	for p1 in all_points:
-		if p1.has_method("update_alive_time"): #for resources
-			p1.update_alive_time(delta)
+		if p1.has_method("update_specific"): #for resources
+			p1.update_specific(delta)
 		for p2 in all_points:
 			if p1.m_id== p2.m_id:
 				continue
