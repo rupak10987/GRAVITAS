@@ -17,6 +17,7 @@ var is_resource:bool = false
 var is_ship:bool = false
 var is_ship_forward = false
 var is_bullet:bool = false
+var is_enemy:bool   = false
 
 var state:String = ""
 static var id:int = 0
@@ -54,7 +55,7 @@ func add_force(f:Vector2):
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float): #pointA is self
 	var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 	var length_sqrd:float =max(dir.length_squared(), 1.0)
-	var F:Vector2 = (dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
+	var F:Vector2 = (dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2/d^2
 	add_force(F)
 	return
 func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #pointA is self
@@ -76,6 +77,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 			PointsManager.all_points.erase(pointA)
 			pointA._owner.queue_free()
 			pointA.queue_free()
+			return
 			#do some damage code
 		###Ship Damage Codes no applicable to ships own bullet
 		if pointA.is_ship && damage_timer == 0:

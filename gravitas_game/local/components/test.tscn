@@ -1,4 +1,4 @@
-[gd_scene load_steps=179 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=180 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -168,6 +168,7 @@
 [ext_resource type="Script" path="res://global/scripts/health_bar.gd" id="155_dr43l"]
 [ext_resource type="Texture2D" uid="uid://d0ukjv3ajf4ld" path="res://assets/health/health_border.png" id="156_0tx2g"]
 [ext_resource type="Texture2D" uid="uid://brgnfnjeik2mq" path="res://assets/health/health_bar.png" id="157_cl0eu"]
+[ext_resource type="Script" path="res://local/components/enemy/enemies.gd" id="159_v7vuo"]
 [ext_resource type="Texture2D" uid="uid://cxhxo3ifq8hpj" path="res://assets/buttons/THRUST_ICON_SIMPLE.png" id="160_kith4"]
 [ext_resource type="Texture2D" uid="uid://babswdbyl2kia" path="res://assets/buttons/THRUST_ICON_SIMPLE_pressed.png" id="161_n61ou"]
 [ext_resource type="Texture2D" uid="uid://b3ek4dtu8hj8a" path="res://assets/buttons/bullet_normal.png" id="165_m6ww0"]
@@ -835,6 +836,11 @@ script = ExtResource("8_rhb7c")
 source_planet = NodePath("../planet1")
 resource_count = 0
 resource_rad = 15.0
+
+[node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
+script = ExtResource("159_v7vuo")
+home_planet = NodePath("../sun")
+enemy_count = 10
 
 [node name="collision_effects" type="Node2D" parent="."]
 script = ExtResource("155_2pth8")
