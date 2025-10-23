@@ -13,7 +13,7 @@ func _ready() -> void:
 	for i in range(enemy_count):
 		var enemy_node=Node2D.new()
 		enemy_node.global_position = home_planet.global_position + \
-		Vector2(rng.randf_range(-5.0, 5.0),rng.randf_range(-5.0, 5.0)).normalized() * home_planet.get_verlet_point().radius
+		Vector2(rng.randf_range(-5.0, 5.0),rng.randf_range(-5.0, 5.0)).normalized() * home_planet.get_verlet_point().radius 
 		add_child(enemy_node)
 		var enemy_texture = Sprite2D.new()
 		enemy_texture.texture = tex
@@ -22,10 +22,15 @@ func _ready() -> void:
 		
 		points.append(Enemy_point.new())
 		points[i].setup(enemy_node.global_position,enemy_diameter/2.0,0.1,enemy_node,false,1000)
+		points[i].is_enemy = true
 		points[i].owner_planet=home_planet.get_verlet_point()
 	return
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	for child in get_children():
+		var dir:Vector2 = (ShipManager.gun_position - child.global_position).normalized()
+		
+		child.global_rotation = dir.angle()
 	return
