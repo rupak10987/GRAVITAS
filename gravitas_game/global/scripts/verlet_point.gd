@@ -54,8 +54,8 @@ func add_force(f:Vector2):
 	return
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float): #pointA is self
 	var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
-	var length_sqrd:float =max(dir.length_squared(), 1.0)
-	var F:Vector2 = (dir * G * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2/d^2
+	var length_sqrd:float =(pointB._owner.global_position - pointA._owner.global_position).length()
+	var F:Vector2 = (dir * G*300 * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2/d^2
 	add_force(F)
 	return
 func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #pointA is self
@@ -107,7 +107,7 @@ func update(dt:float):
 	if _owner == null:
 		acc = Vector2.ZERO
 		return
-	if !is_resource && !is_ship:
+	if !is_resource && !is_ship && !is_enemy:
 		_owner.rotate((1/mass)*dt)
 	var vt:Vector2 = _owner.global_position - prev_pos
 	

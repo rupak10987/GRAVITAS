@@ -53,7 +53,6 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
 	return
 func update_specific(delta:float):
-	
 	if health<=0:
 		self._owner.queue_free()
 		PointsManager.all_points.erase(self)
