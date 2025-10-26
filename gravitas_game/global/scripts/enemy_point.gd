@@ -2,7 +2,7 @@ extends Verlet_point
 class_name Enemy_point
 
 var shoot_time:float = 2
-var last_sho0t_time:float = 0
+var last_shoot_time:float = 0
 var shoot:bool = false
 var owner_planet:Verlet_point = null
 var health:float = 100
@@ -57,4 +57,9 @@ func update_specific(delta:float):
 		self._owner.queue_free()
 		PointsManager.all_points.erase(self)
 		self.queue_free()
+	if shoot:
+		last_shoot_time += delta
+		if last_shoot_time>shoot_time:
+			last_shoot_time = 0
+			shoot = false
 	return

@@ -22,6 +22,7 @@ func _ready() -> void:
 		
 		points.append(Enemy_point.new())
 		points[i].setup(enemy_node.global_position,enemy_diameter/2.0,0.1,enemy_node,false,1000)
+		points[i].last_shoot_time = randf_range(0,1)
 		points[i].is_enemy = true
 		points[i].owner_planet=home_planet.get_verlet_point()
 	return
@@ -29,8 +30,22 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	for child in get_children():
-		var dir:Vector2 = (ShipManager.gun_position - child.global_position).normalized()
-		
-		child.global_rotation = dir.angle()
+	for point in points:
+		if point==null:
+			continue 
+		var dir:Vector2 = (ShipManager.gun_position - point._owner.global_position).normalized()
+		point._owner.global_rotation = dir.angle()
+		if !point.shoot:
+			point.shoot = true
+			
+			var bullet = Node2D.new()
+			var bullet_position = point._owner.global_position + dir*100
+			bullet.global_position = bullet_position
+			add_child(bullet)
+			var bullet_texture = Sprite2D.new()
+			bullet_texture.texture = load("res://assets/bullet_texture.png")
+			bullet.add_child(bullet_texture)
+			var verlet_point = Verlet_point.new()
+			verlet_point.setup((bullet_position - dir*20),5,0.01,bullet,false)
+			verlet_point.is_bullet = true
 	return
