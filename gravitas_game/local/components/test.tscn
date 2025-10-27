@@ -674,7 +674,7 @@ top_level = true
 script = ExtResource("2_yk4bh")
 ship_mass = 0.3
 attraction_constant = 100.0
-main_thrust_power = 140.0
+main_thrust_power = 160.0
 rotational_thrust_power = 50.0
 collision_damper = 0.15
 fuel_drain_rate = 3.0
@@ -841,7 +841,8 @@ resource_rad = 15.0
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("159_v7vuo")
 home_planet = NodePath("../sun")
-enemy_diameter = 100.0
+enemy_count = 3
+enemy_diameter = 50.0
 
 [node name="collision_effects" type="Node2D" parent="."]
 script = ExtResource("155_2pth8")

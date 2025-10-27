@@ -17,8 +17,8 @@ var is_resource:bool = false
 var is_ship:bool = false
 var is_ship_forward = false
 var is_bullet:bool = false
+var is_enemy_bullet:bool = false ###enemy to enemy not triggered
 var is_enemy:bool   = false
-
 var state:String = ""
 static var id:int = 0
 
