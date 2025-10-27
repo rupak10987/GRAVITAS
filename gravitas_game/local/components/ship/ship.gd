@@ -3,7 +3,6 @@ var ship:Verlet_Ship
 @onready var a = $A
 @onready var b = $B
 @onready var forward = $forward
-@onready var resource_amount = $forward/ship_sprite/resource_meter_border/resource_meter
 @onready var left_thrust = $A/exhaust
 @onready var right_thrust = $B/exhaust
 @onready var full_thrust = $forward/ship_sprite/exhaust
@@ -184,8 +183,6 @@ func _process(delta: float) -> void:
 	right_thrust.global_rotation = get_ship_rot() + PI/2
 	source_effect_mask.global_rotation = get_mother_ship_dir().angle()
 	source_effect.global_rotation = -get_mother_ship_dir().angle()
-	
-	resource_amount.value = ship.resource
 	calculate_distance_from_mother()
 	#queue_redraw()
 	return
