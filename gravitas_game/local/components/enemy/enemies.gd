@@ -17,15 +17,16 @@ func _ready() -> void:
 		enemy_node.global_position = home_planet.global_position + \
 		Vector2(rng.randf_range(-5.0, 5.0),rng.randf_range(-5.0, 5.0)).normalized() * home_planet.get_verlet_point().radius 
 		add_child(enemy_node)
-		var enemy_texture = Sprite2D.new()
-		enemy_texture.texture = tex
-		enemy_texture.scale = Vector2((enemy_diameter)/50.0,(enemy_diameter)/50.0)
-		enemy_node.add_child(enemy_texture)
 		
 		var enemy_texture_base = Sprite2D.new()
 		enemy_texture_base.texture = tex_base
 		enemy_texture_base.scale = Vector2((enemy_diameter)/50.0,(enemy_diameter)/50.0)
 		enemy_node.add_child(enemy_texture_base)
+		
+		var enemy_texture = Sprite2D.new()
+		enemy_texture.texture = tex
+		enemy_texture.scale = Vector2((enemy_diameter)/50.0,(enemy_diameter)/50.0)
+		enemy_node.add_child(enemy_texture)
 		
 		points.append(Enemy_point.new())
 		points[i].setup(enemy_node.global_position,enemy_diameter/2.0,0.1,enemy_node,false,1000)
@@ -42,10 +43,10 @@ func _process(delta: float) -> void:
 			continue 
 		#base direction
 		var base_dir:Vector2 = point._owner.global_position - home_planet.global_position
-		point._owner.get_child(1).global_rotation = base_dir.angle() + PI/2
+		point._owner.get_child(0).global_rotation = base_dir.angle() + PI/2
 		#nol direction	
 		var dir:Vector2 = (ShipManager.gun_position - point._owner.global_position).normalized()
-		point._owner.get_child(0).global_rotation = dir.angle()
+		point._owner.get_child(1).global_rotation = dir.angle()
 		
 		if !point.shoot:
 			point.shoot = true
