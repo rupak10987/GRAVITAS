@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 			point.shoot = true
 			
 			var bullet = Node2D.new()
-			var bullet_position = point._owner.global_position + dir*100
+			var bullet_position = point._owner.global_position + dir*enemy_diameter
 			bullet.global_position = bullet_position
 			add_child(bullet)
 			var bullet_texture = Sprite2D.new()
