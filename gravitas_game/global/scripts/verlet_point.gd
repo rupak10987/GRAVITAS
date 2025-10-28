@@ -53,12 +53,18 @@ func add_force(f:Vector2):
 	acc += f/mass
 	return
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float): #pointA is self
+	if pointB.is_resource:
+		#no  other component will be attracted to resource.
+		return
 	var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 	var length_sqrd:float =(pointB._owner.global_position - pointA._owner.global_position).length()
 	var F:Vector2 = (dir * G*300 * pointB.mass * pointA.mass ) / length_sqrd #Gm1m2/d^2
 	add_force(F)
 	return
 func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #pointA is self
+	if pointA.is_ship && pointB.is_ship:
+		#self collision might happen due to physics properties, for now ignoring that
+		return
 	if pointB.is_resource || pointA.is_resource:
 		return
 	var dist:float = (pointB._owner.global_position - pointA._owner.global_position).length()

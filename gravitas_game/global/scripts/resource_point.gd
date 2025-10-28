@@ -23,14 +23,17 @@ func set_owener_planet(o_p:Verlet_point):
 	owner_planet = o_p
 	return
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float):#pointA is self this function also works for alive time
+	if !pointB.is_resource && !pointB.is_ship:
+		return
 	match state:
 		"caged":
-			if pointB.is_resource && (pointA.owner_planet == pointB.owner_planet) && pointB.state == "caged":
-				var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
-				var length_sqrd:float =max(dir.length_squared(), 1.0)
-				var F:Vector2 = (-dir * (G*1 )* pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
-				add_force(F)
-				return
+			if pointB.is_resource && (pointA.owner_planet == pointB.owner_planet):
+				if pointB.state == "caged":
+					var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
+					var length_sqrd:float =max(dir.length_squared(), 1.0)
+					var F:Vector2 = (-dir * (G*1 )* pointB.mass * pointA.mass ) / length_sqrd #Gm1m2
+					add_force(F)
+					#return
 		#"extracted":
 	#attracted to ship regardless of the state
 	if pointB.is_ship:
@@ -47,7 +50,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 				if distance_from_owner_planet >= should_be_dist:
 					var overlap:float = distance_from_owner_planet-should_be_dist
 					var dir:Vector2 = (pointA._owner.global_position - owner_planet._owner.global_position).normalized()
-					pointA._owner.global_position -= (overlap)* dir * 0.5
+					pointA._owner.global_position -= (overlap)* dir #* 0.5
 		"extracted":
 			
 			var dist:float = (pointB._owner.global_position - pointA._owner.global_position).length()
