@@ -16,8 +16,8 @@ func muzzle(_position:Vector2, _direction:Vector2):
 	anim_sprite.rotation = _direction.angle()
 	anim_sprite.scale = Vector2(0.7,0.7)
 	var frames = SpriteFrames.new()
-	for i in range(0,6):
-		var tex = load("res://assets/effects/muzzle2/%d.png" % i)
+	for i in range(1,8):
+		var tex = load("res://assets/effects/muzzle/%d.png" % i)
 		frames.add_frame("default", tex)
 	frames.set_animation_loop("default", false)
 	frames.set_animation_speed("default",60)

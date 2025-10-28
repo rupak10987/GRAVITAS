@@ -661,7 +661,7 @@ rotation = 3.85369
 texture = ExtResource("64_qc64w")
 
 [node name="range_radius" type="Node2D" parent="mother_ship"]
-position = Vector2(633.487, -1818.27)
+position = Vector2(743.411, -2660.21)
 
 [node name="signal_emit" type="AnimatedSprite2D" parent="mother_ship"]
 position = Vector2(13.5897, -96.4641)
@@ -681,7 +681,7 @@ collision_damper = 0.15
 fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
-max_resource_capacity = 22.0
+max_resource_capacity = 30.0
 suck_time_per_resource = 0.3
 
 [node name="A" type="Node2D" parent="ship"]
@@ -770,33 +770,12 @@ texture = ExtResource("7_ljosu")
 
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
-[node name="planet2" type="Node2D" parent="."]
-position = Vector2(-179, -661)
-scale = Vector2(0.11, 0.11)
-script = ExtResource("2_gnfeo")
-mass = 1.0
-initial_vel = 15.0
-
-[node name="trail" type="Line2D" parent="planet2"]
-top_level = true
-width = 1.0
-width_curve = SubResource("Curve_w0nla")
-gradient = ExtResource("4_wp3pl")
-script = ExtResource("4_6xu5y")
-max_length = 2000
-
-[node name="Sprite2D" type="Sprite2D" parent="planet2"]
-texture = ExtResource("7_ljosu")
-
-[node name="initial_dir_vector" type="Node2D" parent="planet2"]
-position = Vector2(-1700, 1954.55)
-
 [node name="planet1" type="Node2D" parent="."]
-position = Vector2(-113, -449)
+position = Vector2(62, -108)
 scale = Vector2(0.335, 0.335)
 script = ExtResource("2_gnfeo")
 mass = 3.0
-initial_vel = 15.0
+initial_vel = 12.0
 
 [node name="trail" type="Line2D" parent="planet1"]
 top_level = true
@@ -812,6 +791,27 @@ texture = ExtResource("7_ljosu")
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
 position = Vector2(-772.773, 627.499)
 
+[node name="planet2" type="Node2D" parent="."]
+position = Vector2(-20, -268)
+scale = Vector2(0.11, 0.11)
+script = ExtResource("2_gnfeo")
+mass = 1.0
+initial_vel = 12.0
+
+[node name="trail" type="Line2D" parent="planet2"]
+top_level = true
+width = 1.0
+width_curve = SubResource("Curve_w0nla")
+gradient = ExtResource("4_wp3pl")
+script = ExtResource("4_6xu5y")
+max_length = 2000
+
+[node name="Sprite2D" type="Sprite2D" parent="planet2"]
+texture = ExtResource("7_ljosu")
+
+[node name="initial_dir_vector" type="Node2D" parent="planet2"]
+position = Vector2(-1700, 1954.55)
+
 [node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../sun")
@@ -821,7 +821,7 @@ resource_rad = 15.0
 [node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../planet1")
-resource_count = 0
+resource_count = 5
 resource_rad = 15.0
 
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
@@ -912,6 +912,7 @@ position = Vector2(75, 75)
 texture = ExtResource("77_txdqx")
 
 [node name="Radar" parent="CanvasLayer" node_paths=PackedStringArray("satelite", "ship_forward") instance=ExtResource("78_030rp")]
+max_resource_to_show = 30
 satelite = NodePath("../../mother_ship")
 ship_forward = NodePath("../../ship/forward")
 radar_refresh_rate = 400

@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 			add_child(bullet)
 			var bullet_texture = Sprite2D.new()
 			bullet_texture.texture = load("res://assets/bullet_texture.png")
-			bullet_texture.self_modulate = Color.RED
+			bullet_texture.self_modulate = Color.LIGHT_CORAL
 			bullet.add_child(bullet_texture)
 			var verlet_point = Verlet_point.new()
 			verlet_point.setup((bullet_position - dir*20),5,0.01,bullet,false)
