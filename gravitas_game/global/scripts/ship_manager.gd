@@ -13,6 +13,10 @@ var gun_del_s:Vector2 = Vector2(0,0)
 signal auxilary_thrust(val:float, delta:float)
 signal  out_of_range(t:bool)
 
+#for score_system_signals
+signal resource_collected()
+signal enemy_killed()
+
 func set_fuel(delta:float, rate:float, generate:bool = true):
 	if generate:
 		fuel = clamp(fuel + rate, 0, 100) 

@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 			time_elapsed_out_of_range = 5.0
 	if out_prev_state:
 		if ShipManager.ship_health>0:
-			text = str("Ship Out Of Range\n Return in ",int(time_elapsed_out_of_range), "Seconds")
+			text = str("Ship Out Of Range\n Return in \n","%.2f" %time_elapsed_out_of_range, "\nSeconds")
 		else:
 			text = ""
 	pass

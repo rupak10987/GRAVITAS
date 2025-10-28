@@ -98,7 +98,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 				elif pointB.is_ship:
 					PointsManager.collision_happened.emit(pointB._owner.global_position,clamp(overlap*2.0/10.0,0.1,1))
 				damage_timer += 0.001
-				ShipManager.damage_ship(overlap)
+				ShipManager.damage_ship(overlap/2.0)
 				
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 		if pointA.stationary:

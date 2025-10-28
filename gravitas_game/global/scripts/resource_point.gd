@@ -59,6 +59,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 				if pointB.is_ship:
 					ShipManager.set_fuel(1.0,3,true)
 					ShipManager.add_resource(1)
+					ShipManager.resource_collected.emit()
 					state = "sucked"
 					pointA._owner.queue_free()
 					PointsManager.all_points.erase(pointA)

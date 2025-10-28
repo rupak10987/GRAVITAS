@@ -1,4 +1,4 @@
-[gd_scene load_steps=181 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=183 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -174,6 +174,8 @@
 [ext_resource type="Texture2D" uid="uid://babswdbyl2kia" path="res://assets/buttons/THRUST_ICON_SIMPLE_pressed.png" id="161_n61ou"]
 [ext_resource type="Texture2D" uid="uid://b3ek4dtu8hj8a" path="res://assets/buttons/bullet_normal.png" id="165_m6ww0"]
 [ext_resource type="Texture2D" uid="uid://bj13eeljn0ent" path="res://assets/buttons/bullet_pressed.png" id="166_gr7o4"]
+[ext_resource type="PackedScene" uid="uid://cc47khpn0jwl6" path="res://global/scenes/Score_system.tscn" id="175_m6g06"]
+[ext_resource type="Texture2D" uid="uid://cyiw54g554owq" path="res://assets/tank/tank_broken.png" id="176_f0h4c"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
@@ -676,12 +678,12 @@ script = ExtResource("2_yk4bh")
 ship_mass = 0.3
 attraction_constant = 100.0
 main_thrust_power = 170.0
-rotational_thrust_power = 50.0
+rotational_thrust_power = 70.0
 collision_damper = 0.15
 fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
-max_resource_capacity = 30.0
+max_resource_capacity = 15.0
 suck_time_per_resource = 0.3
 
 [node name="A" type="Node2D" parent="ship"]
@@ -771,11 +773,11 @@ texture = ExtResource("7_ljosu")
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
 [node name="planet1" type="Node2D" parent="."]
-position = Vector2(62, -108)
-scale = Vector2(0.335, 0.335)
+position = Vector2(-199, -197)
+scale = Vector2(0.49, 0.49)
 script = ExtResource("2_gnfeo")
 mass = 3.0
-initial_vel = 12.0
+initial_vel = 14.0
 
 [node name="trail" type="Line2D" parent="planet1"]
 top_level = true
@@ -789,12 +791,12 @@ max_length = 2000
 texture = ExtResource("7_ljosu")
 
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
-position = Vector2(-772.773, 627.499)
+position = Vector2(-724.49, 681.633)
 
 [node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../sun")
-resource_count = 25
+resource_count = 15
 resource_rad = 15.0
 
 [node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
@@ -806,6 +808,7 @@ resource_rad = 15.0
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("159_v7vuo")
 home_planet = NodePath("../sun")
+enemy_count = 7
 enemy_diameter = 75.0
 
 [node name="enemies2" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
@@ -929,5 +932,12 @@ text = "You Are Dead"
 label_settings = SubResource("LabelSettings_1fi7c")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ScoreSystem" parent="CanvasLayer" instance=ExtResource("175_m6g06")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+enemy_dead_texture = ExtResource("176_f0h4c")
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]

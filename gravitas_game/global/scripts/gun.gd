@@ -16,11 +16,11 @@ func muzzle(_position:Vector2, _direction:Vector2):
 	anim_sprite.rotation = _direction.angle()
 	anim_sprite.scale = Vector2(0.7,0.7)
 	var frames = SpriteFrames.new()
-	for i in range(1,8):
+	for i in range(0,13):
 		var tex = load("res://assets/effects/muzzle/%d.png" % i)
 		frames.add_frame("default", tex)
 	frames.set_animation_loop("default", false)
-	frames.set_animation_speed("default",60)
+	frames.set_animation_speed("default",24)
 	anim_sprite.sprite_frames = frames
 	anim_sprite.animation_finished.connect(func(): on_muzzle_playing_finished(anim_sprite))
 	anim_sprite.frame = 0
@@ -50,9 +50,9 @@ func process_input(delta:float):
 	return
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	for child in muzzle_node.get_children():
-		child.global_position = ShipManager.gun_position + ShipManager.gun_direction*muzzle_distance_from_gun_head
-		child.rotation = ShipManager.gun_direction.angle()
+	#for child in muzzle_node.get_children():
+		#child.global_position = ShipManager.gun_position + ShipManager.gun_direction*muzzle_distance_from_gun_head
+		#child.rotation = ShipManager.gun_direction.angle()
 	process_input(delta)
 	
 	if shoot:
