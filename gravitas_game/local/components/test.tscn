@@ -791,27 +791,6 @@ texture = ExtResource("7_ljosu")
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
 position = Vector2(-772.773, 627.499)
 
-[node name="planet2" type="Node2D" parent="."]
-position = Vector2(-20, -268)
-scale = Vector2(0.11, 0.11)
-script = ExtResource("2_gnfeo")
-mass = 1.0
-initial_vel = 12.0
-
-[node name="trail" type="Line2D" parent="planet2"]
-top_level = true
-width = 1.0
-width_curve = SubResource("Curve_w0nla")
-gradient = ExtResource("4_wp3pl")
-script = ExtResource("4_6xu5y")
-max_length = 2000
-
-[node name="Sprite2D" type="Sprite2D" parent="planet2"]
-texture = ExtResource("7_ljosu")
-
-[node name="initial_dir_vector" type="Node2D" parent="planet2"]
-position = Vector2(-1700, 1954.55)
-
 [node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../sun")
@@ -827,7 +806,12 @@ resource_rad = 15.0
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("159_v7vuo")
 home_planet = NodePath("../sun")
-enemy_count = 3
+enemy_diameter = 75.0
+
+[node name="enemies2" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
+script = ExtResource("159_v7vuo")
+home_planet = NodePath("../planet1")
+enemy_count = 2
 enemy_diameter = 75.0
 
 [node name="collision_effects" type="Node2D" parent="."]

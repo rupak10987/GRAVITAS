@@ -53,8 +53,11 @@ func add_force(f:Vector2):
 	acc += f/mass
 	return
 func apply_gravity(pointA:Verlet_point, pointB:Verlet_point, G:float): #pointA is self
-	if pointB.is_resource:
-		#no  other component will be attracted to resource.
+	if pointB.is_resource || pointB.is_enemy:
+		#no  other component will be attracted to resource or enemies.
+		return
+	if pointA.is_enemy || pointB.is_enemy:
+		#enemy not attracted towards planets
 		return
 	var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 	var length_sqrd:float =(pointB._owner.global_position - pointA._owner.global_position).length()
@@ -103,8 +106,11 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 		elif pointB.stationary:
 			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant
 		else:
-			pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant #0.15 is experimental value looks good
-			pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
+			if pointB.is_enemy:
+				pointB._owner.global_position += (overlap)*dir#*(massA_normalized)*pointB.collision_dampening_constant
+			else:
+				pointA._owner.global_position -= (overlap)*dir*(massB_normalized)*pointA.collision_dampening_constant #0.15 is experimental value looks good
+				pointB._owner.global_position += (overlap)*dir*(massA_normalized)*pointB.collision_dampening_constant
 	
 func update(dt:float):
 	if stationary:
