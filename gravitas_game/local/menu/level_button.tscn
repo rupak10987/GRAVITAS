@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://ln5iny0ay4wp"]
+
+[ext_resource type="Script" path="res://local/menu/level_button.gd" id="1_ekn45"]
+[ext_resource type="Texture2D" uid="uid://tjjvqpoax2ob" path="res://assets/level_bkg.png" id="1_wxb8j"]
+[ext_resource type="Texture2D" uid="uid://btffg178w5ljf" path="res://assets/level_bkg_pressed.png" id="2_w8d1a"]
+[ext_resource type="Texture2D" uid="uid://1imyhysp18r" path="res://assets/bullet_texture.png" id="4_bobi7"]
+[ext_resource type="Gradient" uid="uid://di1c172qecbyf" path="res://assets/trail_gradiant.tres" id="5_4w3rg"]
+[ext_resource type="Script" path="res://global/scripts/trail.gd" id="6_xwmvk"]
+
+[sub_resource type="Curve" id="Curve_maygg"]
+max_value = 2.0
+_data = [Vector2(0, 1.16484), 0.0, 0.0, 0, 0, Vector2(0.358974, 0.901099), -1.71429, -1.71429, 0, 0, Vector2(0.704887, 0.133842), -0.49191, -0.49191, 0, 0, Vector2(1, 0), -0.271274, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_lbvx7"]
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0gamo"]
+font_size = 45
+font_color = Color(0, 0, 0, 1)
+
+[node name="LevelButton" type="TouchScreenButton"]
+texture_normal = ExtResource("1_wxb8j")
+texture_pressed = ExtResource("2_w8d1a")
+script = ExtResource("1_ekn45")
+
+[node name="center" type="Node2D" parent="."]
+position = Vector2(50, 50)
+
+[node name="moon" type="Sprite2D" parent="."]
+position = Vector2(16, 19)
+texture = ExtResource("4_bobi7")
+
+[node name="trail" type="Line2D" parent="moon"]
+top_level = true
+points = PackedVector2Array(50, 90)
+width = 2.0
+width_curve = SubResource("Curve_maygg")
+gradient = ExtResource("5_4w3rg")
+script = ExtResource("6_xwmvk")
+max_length = 700
+
+[node name="h_score" type="Label" parent="."]
+offset_left = 29.0
+offset_top = 72.0
+offset_right = 71.0
+offset_bottom = 98.0
+text = "1000"
+label_settings = SubResource("LabelSettings_lbvx7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level_number" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 17.0
+offset_right = 95.0
+offset_bottom = 80.0
+text = "5"
+label_settings = SubResource("LabelSettings_0gamo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

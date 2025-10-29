@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbkj7w2orb12m"]
+
+[ext_resource type="Script" path="res://local/menu/levels.gd" id="1_d3yy2"]
+[ext_resource type="Texture2D" uid="uid://d0ukjv3ajf4ld" path="res://assets/health/health_border.png" id="2_vvbcx"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d3yy2")
+
+[node name="levels" type="Node2D" parent="."]
+
+[node name="back" type="TouchScreenButton" parent="."]
+position = Vector2(-100, -300)
+texture_normal = ExtResource("2_vvbcx")
+
+[node name="back_home" type="Label" parent="back"]
+offset_left = 28.0
+offset_top = 15.0
+offset_right = 68.0
+offset_bottom = 38.0
+text = "<--"
+
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

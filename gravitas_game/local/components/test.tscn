@@ -663,7 +663,7 @@ rotation = 3.85369
 texture = ExtResource("64_qc64w")
 
 [node name="range_radius" type="Node2D" parent="mother_ship"]
-position = Vector2(743.411, -2660.21)
+position = Vector2(646.397, -3704.62)
 
 [node name="signal_emit" type="AnimatedSprite2D" parent="mother_ship"]
 position = Vector2(13.5897, -96.4641)
@@ -690,7 +690,7 @@ suck_time_per_resource = 0.3
 position = Vector2(925, 1484.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/A"]
-scale = Vector2(0.27, 0.27)
+scale = Vector2(0.27, 0.6)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
 offset = Vector2(0, 35)
@@ -707,7 +707,7 @@ max_length = 500
 position = Vector2(985, 1484.64)
 
 [node name="exhaust" type="AnimatedSprite2D" parent="ship/B"]
-scale = Vector2(0.275, 0.275)
+scale = Vector2(0.275, 0.6)
 sprite_frames = ExtResource("3_sxatx")
 autoplay = "default"
 offset = Vector2(3, 35)
@@ -857,6 +857,7 @@ script = ExtResource("155_dr43l")
 dead_text = NodePath("../../dead")
 
 [node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -864,6 +865,7 @@ grow_vertical = 0
 knob_radius = 180.0
 
 [node name="butons_controll" type="Control" parent="CanvasLayer"]
+visible = false
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
