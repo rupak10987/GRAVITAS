@@ -1,7 +1,7 @@
 extends Line2D
 
 var point_queue:Array = []
-@export var max_length = 20
+@export var max_length = 2000
 @export var trail_color:Color = Color.WHITE
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

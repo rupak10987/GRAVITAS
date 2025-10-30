@@ -17,6 +17,11 @@ signal  out_of_range(t:bool)
 signal resource_collected()
 signal enemy_killed()
 
+func reset():
+	fuel = 100
+	ship_health = 100
+	return
+	
 func set_fuel(delta:float, rate:float, generate:bool = true):
 	if generate:
 		fuel = clamp(fuel + rate, 0, 100) 

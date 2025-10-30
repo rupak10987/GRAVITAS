@@ -1,4 +1,4 @@
-[gd_scene load_steps=183 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=185 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -176,6 +176,8 @@
 [ext_resource type="Texture2D" uid="uid://bj13eeljn0ent" path="res://assets/buttons/bullet_pressed.png" id="166_gr7o4"]
 [ext_resource type="PackedScene" uid="uid://cc47khpn0jwl6" path="res://global/scenes/Score_system.tscn" id="175_m6g06"]
 [ext_resource type="Texture2D" uid="uid://cyiw54g554owq" path="res://assets/tank/tank_broken.png" id="176_f0h4c"]
+[ext_resource type="PackedScene" uid="uid://db1w8mw7r4jc6" path="res://local/menu/pause_menu.tscn" id="177_t80wc"]
+[ext_resource type="Texture2D" uid="uid://0j4ti5nabo2k" path="res://assets/menu/pause/options.png" id="178_axloo"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ot011"]
 animations = [{
@@ -635,10 +637,11 @@ font_size = 100
 [sub_resource type="LabelSettings" id="LabelSettings_1fi7c"]
 font_size = 100
 
-[node name="test" type="Control"]
+[node name="test" type="Control" node_paths=PackedStringArray("pause_menu")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_yp8k5")
+pause_menu = NodePath("CanvasLayer/PauseMenu")
 
 [node name="bkg" type="Sprite2D" parent="."]
 position = Vector2(971, 540)
@@ -785,7 +788,6 @@ width = 2.0
 width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
-max_length = 2000
 
 [node name="Sprite2D" type="Sprite2D" parent="planet1"]
 texture = ExtResource("7_ljosu")
@@ -941,5 +943,23 @@ anchor_left = 1.0
 anchor_right = 1.0
 grow_horizontal = 0
 enemy_dead_texture = ExtResource("176_f0h4c")
+
+[node name="PauseMenu" parent="CanvasLayer" node_paths=PackedStringArray("pause_menu_indicator") instance=ExtResource("177_t80wc")]
+modulate = Color(0.663313, 0.776267, 1, 1)
+pause_menu_indicator = NodePath("../pause_button/pause")
+
+[node name="pause_button" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="pause" type="TouchScreenButton" parent="CanvasLayer/pause_button"]
+position = Vector2(-20, 10)
+texture_normal = ExtResource("178_axloo")
+action = "pause_play"
 
 [connection signal="animation_finished" from="bkg/comets" to="bkg" method="comet_finished"]
