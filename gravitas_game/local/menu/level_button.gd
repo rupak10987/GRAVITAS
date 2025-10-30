@@ -9,8 +9,7 @@ var path = ""
 var rng = RandomNumberGenerator.new()
 var disabled = true
 
-var locked_texture = preload("res://assets/level_bkg.png")
-var unlocked_texture = preload("res://assets/level_bkg_pressed.png")
+var color_locked = Color.DIM_GRAY
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	randomize()
@@ -32,10 +31,10 @@ func set_level_data(id:int, score:int, _disabled:bool):
 	path = SAVES.get_level_path(str(id))
 	disabled = _disabled
 	if disabled:
-		texture_normal = locked_texture
+		modulate = color_locked
+		moon.get_node("trail").set_trail_gradient_color(color_locked)
 		h_score.visible = false
 	else:
-		texture_normal = unlocked_texture
 		h_score.visible = true
 	return
 

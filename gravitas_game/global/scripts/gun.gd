@@ -36,11 +36,12 @@ func process_input(delta:float):
 			shoot = true
 			var bullet = Node2D.new()
 			bullet.global_position = ShipManager.gun_position + ShipManager.gun_del_s
-			#print(ShipManager.gun_del_s)
 			add_child(bullet)
+			
 			var bullet_texture = Sprite2D.new()
 			bullet_texture.texture = load("res://assets/bullet_texture.png")
 			bullet.add_child(bullet_texture)
+			
 			var verlet_point = Verlet_point.new()
 			verlet_point.setup((ShipManager.gun_position - ShipManager.gun_direction*20),5,0.01,bullet,false)
 			verlet_point.is_bullet = true

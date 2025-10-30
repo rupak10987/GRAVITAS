@@ -773,7 +773,7 @@ texture = ExtResource("7_ljosu")
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
 [node name="planet1" type="Node2D" parent="."]
-position = Vector2(-199, -197)
+position = Vector2(5, -5)
 scale = Vector2(0.49, 0.49)
 script = ExtResource("2_gnfeo")
 mass = 3.0
@@ -791,7 +791,7 @@ max_length = 2000
 texture = ExtResource("7_ljosu")
 
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
-position = Vector2(-724.49, 681.633)
+position = Vector2(-538.776, 842.857)
 
 [node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")

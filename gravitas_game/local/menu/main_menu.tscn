@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dnj4dhof7itps"]
+[gd_scene load_steps=5 format=3 uid="uid://dnj4dhof7itps"]
 
-[ext_resource type="Texture2D" uid="uid://brgnfnjeik2mq" path="res://assets/health/health_bar.png" id="1_2kp0l"]
 [ext_resource type="Script" path="res://local/menu/main_menu.gd" id="1_lqmfx"]
+[ext_resource type="Texture2D" uid="uid://wegd0ok1cfe8" path="res://assets/menu/play.png" id="2_swl1e"]
+[ext_resource type="Texture2D" uid="uid://bxw036f0tan31" path="res://assets/menu/load.png" id="3_o1yjb"]
+[ext_resource type="Texture2D" uid="uid://4736quxue3r5" path="res://assets/menu/exit.png" id="4_m8r7v"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -15,36 +17,16 @@ grow_vertical = 2
 script = ExtResource("1_lqmfx")
 
 [node name="Play_Game" type="TouchScreenButton" parent="."]
-texture_normal = ExtResource("1_2kp0l")
-
-[node name="Play_Game" type="Label" parent="Play_Game"]
-offset_left = 15.0
-offset_top = 19.0
-offset_right = 55.0
-offset_bottom = 42.0
-text = "PLAY"
+position = Vector2(-250, -300)
+texture_normal = ExtResource("2_swl1e")
 
 [node name="Load_Game" type="TouchScreenButton" parent="."]
-position = Vector2(0, 100)
-texture_normal = ExtResource("1_2kp0l")
-
-[node name="Load_Game" type="Label" parent="Load_Game"]
-offset_left = 15.0
-offset_top = 19.0
-offset_right = 55.0
-offset_bottom = 42.0
-text = "Load Game"
+position = Vector2(-250, -100)
+texture_normal = ExtResource("3_o1yjb")
 
 [node name="exit" type="TouchScreenButton" parent="."]
-position = Vector2(0, 200)
-texture_normal = ExtResource("1_2kp0l")
-
-[node name="exit" type="Label" parent="exit"]
-offset_left = 15.0
-offset_top = 19.0
-offset_right = 55.0
-offset_bottom = 42.0
-text = "Exit"
+position = Vector2(-250, 100)
+texture_normal = ExtResource("4_m8r7v")
 
 [connection signal="pressed" from="Play_Game" to="." method="_on_play_game_pressed"]
 [connection signal="pressed" from="Load_Game" to="." method="_on_load_game_pressed"]
