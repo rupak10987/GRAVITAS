@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cc47khpn0jwl6"]
+
+[ext_resource type="Script" path="res://global/scripts/score_system.gd" id="1_oy8rl"]
+[ext_resource type="Texture2D" uid="uid://nukvxjyg2byn" path="res://assets/tank/tank_static_part.png" id="2_ynrf6"]
+
+[node name="ScoreSystem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_oy8rl")
+enemy_dead_texture = ExtResource("2_ynrf6")
+
+[node name="queue" type="Node2D" parent="."]
+position = Vector2(-110, 110)

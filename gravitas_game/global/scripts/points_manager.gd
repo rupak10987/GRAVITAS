@@ -4,6 +4,10 @@ signal resources_added
 signal collision_happened(g_position:Vector2, scale_normalized:float)
 var all_points:Array = []
 var resource_dir:Array = []
+func reset():
+	all_points.clear()
+	resource_dir.clear()
+	return
 func calculate_gravity_and_collision(delta:float):
 	for p1 in all_points:
 		if p1.has_method("update_specific"): #for resources

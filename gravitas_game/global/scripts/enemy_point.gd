@@ -54,6 +54,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 	return
 func update_specific(delta:float):
 	if health<=0:
+		ShipManager.enemy_killed.emit()
 		self._owner.queue_free()
 		PointsManager.all_points.erase(self)
 		self.queue_free()

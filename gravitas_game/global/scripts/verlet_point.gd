@@ -90,7 +90,8 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 			#do some damage code
 		###Ship Damage Codes no applicable to ships own bullet
 		if pointA.is_ship && damage_timer == 0:
-			
+			if pointB.is_bullet && !pointB.is_enemy_bullet:
+				return
 			if overlap>=damage_threshold:
 				#determine collision point here
 				if pointA.is_ship:
@@ -98,7 +99,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 				elif pointB.is_ship:
 					PointsManager.collision_happened.emit(pointB._owner.global_position,clamp(overlap*2.0/10.0,0.1,1))
 				damage_timer += 0.001
-				ShipManager.damage_ship(overlap)
+				ShipManager.damage_ship(overlap/2.0)
 				
 		var dir:Vector2 = (pointB._owner.global_position - pointA._owner.global_position).normalized()
 		if pointA.stationary:
