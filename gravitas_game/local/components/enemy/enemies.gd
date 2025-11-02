@@ -11,6 +11,8 @@ var rng = RandomNumberGenerator.new()
 func _ready() -> void:
 	tex = load("res://assets/tank/tank_rotator_part.png")
 	tex_base = load("res://assets/tank/tank_static_part.png")
+	if enemy_count>0:
+		home_planet.set_can_be_claim_status(false)
 	randomize()
 	for i in range(enemy_count):
 		var enemy_node=Node2D.new()
@@ -38,9 +40,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var active_points:int = 0
 	for point in points:
 		if point==null:
 			continue 
+		active_points += 1
 		#base direction
 		var base_dir:Vector2 = point._owner.global_position - home_planet.global_position
 		point._owner.get_child(0).global_rotation = base_dir.angle() + PI/2
@@ -63,4 +67,7 @@ func _process(delta: float) -> void:
 			verlet_point.setup((bullet_position - dir*20),5,0.01,bullet,false)
 			verlet_point.is_bullet = true
 			verlet_point.is_enemy_bullet = true
+	if !home_planet.get_claim_status():
+		if active_points==0:
+			home_planet.set_can_be_claim_status(true)
 	return

@@ -28,9 +28,13 @@ texture = ExtResource("1_a6nln")
 [node name="grid" type="Sprite2D" parent="mask"]
 texture = ExtResource("2_57pl6")
 
-[node name="head" type="Sprite2D" parent="mask"]
-texture = ExtResource("4_4kuq8")
+[node name="planets" type="Node2D" parent="mask"]
 
 [node name="resources" type="Node2D" parent="mask"]
 
 [node name="satelite" type="Node2D" parent="mask"]
+
+[node name="enemies" type="Node2D" parent="mask"]
+
+[node name="head" type="Sprite2D" parent="mask"]
+texture = ExtResource("4_4kuq8")

@@ -21,7 +21,7 @@ var ship:Verlet_Ship
 @export var mother_ship:Sprite2D = null
 @export var max_resource_capacity:float = 20.0
 @export var suck_time_per_resource:float = 0.5
-
+@export var time_to_claim_planet:float = 3.0
 var max_distance_from_mother:float
 
 var pointA:Verlet_point
@@ -62,6 +62,7 @@ func _ready() -> void:
 	ship.add_line(line3)
 	ship.max_resource = max_resource_capacity
 	ship.suck_delay = suck_time_per_resource
+	ship.time_to_claim = time_to_claim_planet
 	initial_thrust_for_orbit()
 	return
 
