@@ -47,7 +47,7 @@ func calculate_flag_height():
 	var planet_rad = scale.x * 250
 	var dir:Vector2 = (ShipManager.active_ship.v_balls[1]._owner.global_position - v_point._owner.global_position).normalized()
 	flag_stick.global_position =  v_point._owner.global_position + (planet_rad * dir) + dir*scale.x*stick_height/2.0
-	flag.global_position = (flag_stick.global_position -dir*stick_height/2.0  + dir*v_point.claim_progress)
+	flag.global_position = (flag_stick.global_position  + dir*v_point.claim_progress*scale.x) - dir*scale.x*stick_height/2.0  + dir*scale.x*flag_height/2.0
 	flag_stick.global_rotation = dir.angle() + PI/2
 	flag.global_rotation = dir.angle() + PI/2
 	return

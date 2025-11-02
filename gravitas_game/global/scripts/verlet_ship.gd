@@ -82,7 +82,7 @@ func process_claim():
 			if cur_dist<dist:
 				dist = cur_dist
 				closest_p = p
-		if dist<= v_balls[0].radius + closest_p.radius:
+		if dist<= v_balls[0].radius + closest_p.radius + 10:
 			if claiming_planet==null || claiming_planet.m_id == p.m_id:
 				if p.can_be_claimed:
 					claiming_planet = p
