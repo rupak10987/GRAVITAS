@@ -551,13 +551,13 @@ resource_rad = 15.0
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("159_v7vuo")
 home_planet = NodePath("../sun")
-enemy_count = 0
+enemy_count = 6
 enemy_diameter = 75.0
 
 [node name="enemies2" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("159_v7vuo")
 home_planet = NodePath("../planet1")
-enemy_count = 0
+enemy_count = 2
 enemy_diameter = 75.0
 
 [node name="collision_effects" type="Node2D" parent="."]
