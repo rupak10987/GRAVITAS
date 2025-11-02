@@ -13,6 +13,7 @@ var m_id:int
 var _owner:Node2D
 
 var stationary:bool = false
+var is_planet:bool = false
 var is_resource:bool = false
 var is_ship:bool = false
 var is_ship_forward = false
@@ -30,6 +31,11 @@ var damage_timer:float = 0
 #bullet_properties
 var bullet_dead_time:float = 2
 var bullet_life_time:float = 0.0
+
+#planet_properties
+var can_be_claimed:bool = true
+var claimed:bool = false
+var claim_progress:float = 0.0
 
 func _init() -> void:
 	id+=1
