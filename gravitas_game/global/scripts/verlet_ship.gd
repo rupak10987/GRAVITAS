@@ -76,6 +76,7 @@ func process_claim():
 			continue
 		var closest_p:Verlet_point = null
 		var dist:float = INF
+		
 		for ball in v_balls:
 			var cur_dist = (ball._owner.global_position - p._owner.global_position).length()
 			if cur_dist<dist:
@@ -88,6 +89,7 @@ func process_claim():
 					claiming = true
 					break
 		else:
+			p.claim_progress = 0
 			claiming_planet = null
 			claiming = false
 			
