@@ -16,6 +16,8 @@ signal  out_of_range(t:bool)
 #for score_system_signals
 signal resource_collected()
 signal enemy_killed()
+signal ship_docked()
+signal a_planet_claimed()
 
 func reset():
 	fuel = 100
