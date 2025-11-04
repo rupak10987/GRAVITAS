@@ -5,10 +5,8 @@ var phase_queue:Array = []
 var phase = 0
 @export var max_length = 2000
 @export var trail_color:Color = Color.WHITE
-
-var stride_length =100
 @export var zagged_trail:bool = false
-@export_range(0, 10, 0.1) var zagged_amount: float = 5.0
+var stride_length =100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var g = Gradient.new()
@@ -30,6 +28,7 @@ func _process(delta: float) -> void:
 	point_queue.push_front(pos)
 	if point_queue.size() > max_length:
 		point_queue.pop_back()
+		phase_queue.pop_back()
 	clear_points()	
 	
 	for i in range(point_queue.size()):
@@ -40,10 +39,9 @@ func _process(delta: float) -> void:
 			continue
 		var multiplier = sin(phase_queue[i]*2.0*PI/stride_length)	
 		var dir:Vector2 = (point_queue[i] - point_queue[i-1])
-		var dir_right = Vector2(dir.y, dir.x).normalized()
+		var dir_right = Vector2(dir.y, -dir.x).normalized()
 		if dir_right == Vector2(0,0):
 			continue
 		var new_point = point_queue[i] + dir_right*multiplier*105*(i)/max_length
 		add_point(new_point)
-		#offset = (offset + 1) % stride_length
 	pass
