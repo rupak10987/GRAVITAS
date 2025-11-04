@@ -596,6 +596,8 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
 max_length = 500
+trail_color = Color(0.730953, 0.982879, 0.967186, 1)
+zagged_trail = true
 
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(985, 1484.64)
@@ -613,6 +615,8 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
 max_length = 500
+trail_color = Color(0.729412, 0.984314, 0.968627, 1)
+zagged_trail = true
 
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(955, 1434)
