@@ -1,6 +1,6 @@
 [gd_scene load_steps=156 format=3 uid="uid://bp10hwdk2wugw"]
 
-[ext_resource type="Script" path="res://local/components/test_main_scene.gd" id="1_yp8k5"]
+[ext_resource type="Script" path="res://local/levels/LEVELS_MANAGER.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
 [ext_resource type="Script" path="res://local/components/ship/ship.gd" id="2_yk4bh"]
 [ext_resource type="Script" path="res://local/components/ship/mother_ship.gd" id="3_msury"]
@@ -840,8 +840,6 @@ grow_horizontal = 0
 enemy_dead_texture = ExtResource("176_f0h4c")
 
 [node name="PauseMenu" parent="CanvasLayer" node_paths=PackedStringArray("pause_menu_indicator") instance=ExtResource("177_t80wc")]
-modulate = Color(0.663313, 0.776267, 1, 1)
-scale = Vector2(2, 2)
 pause_menu_indicator = NodePath("../pause_button/pause")
 
 [node name="pause_button" type="Control" parent="CanvasLayer"]

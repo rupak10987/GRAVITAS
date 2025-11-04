@@ -19,19 +19,19 @@ grow_vertical = 2
 script = ExtResource("1_x8xek")
 
 [node name="resume" type="TouchScreenButton" parent="."]
-position = Vector2(-100, -200)
+position = Vector2(-200, -476)
 texture_normal = ExtResource("1_l234f")
 
 [node name="restart" type="TouchScreenButton" parent="."]
-position = Vector2(-100, -100)
+position = Vector2(-200, -226)
 texture_normal = ExtResource("3_xbf5d")
 
 [node name="menu" type="TouchScreenButton" parent="."]
-position = Vector2(-100, 0)
+position = Vector2(-200, 24)
 texture_normal = ExtResource("4_xc7ma")
 
 [node name="exit" type="TouchScreenButton" parent="."]
-position = Vector2(-100, 100)
+position = Vector2(-200, 274)
 texture_normal = ExtResource("4_4qg3i")
 
 [connection signal="pressed" from="resume" to="." method="_on_resume_pressed"]

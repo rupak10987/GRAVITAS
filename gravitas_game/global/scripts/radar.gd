@@ -47,7 +47,7 @@ func show_dynamic_elements(stored_entities:Array, max_to_show:int, _parent_:Node
 		var _offset:Vector2 = stored_entities[i].normalized() * clamp((150.0/1000.0) * stored_entities[i].length(),0,150)
 		_parent_.get_child(i).global_position = grid.global_position + _offset
 		if scaling:
-			_parent_.get_child(i).scale = Vector2(0.03,0.03)*clamp((150.0/1000.0) * scale_array[i],0,150)
+			_parent_.get_child(i).scale = Vector2(0.01,0.01)*clamp((150.0/1000.0) * scale_array[i],0,150)
 	if v_size<r_size:
 		return
 	for i in range(r_size,max_to_show):	
