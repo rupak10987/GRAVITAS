@@ -4,7 +4,8 @@ extends TouchScreenButton
 @onready var moon = $moon
 @onready var center = $center
 var theta:float = 0
-var rad_of_moon = 45
+@export var rad_of_moon = 250
+
 var path = ""
 var rng = RandomNumberGenerator.new()
 var disabled = true

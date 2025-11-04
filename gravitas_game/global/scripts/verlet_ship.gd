@@ -74,6 +74,8 @@ func process_claim():
 	for p in PointsManager.all_points:
 		if !p.is_planet:
 			continue
+		if p.claimed:
+			continue
 		var closest_p:Verlet_point = null
 		var dist:float = INF
 		
@@ -106,6 +108,7 @@ func update(delta:float):
 		claiming_time += delta
 		claiming_planet.claim_progress = (claiming_time*100.0)/time_to_claim
 		if claiming_time>=time_to_claim:
+			ShipManager.a_planet_claimed.emit()
 			claiming_planet.claimed = true
 			claiming_time = 0
 			claiming_planet = null

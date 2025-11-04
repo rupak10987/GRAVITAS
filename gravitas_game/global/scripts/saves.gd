@@ -3,13 +3,19 @@ var save_path := "user://save.json"
 var save_data := {
 "levels": {
 	"1": {
-		"path": "res://local/components/test.tscn",
+		"path": "res://local/levels/level1.tscn",
 		"name": "Beginning",
 		"unlocked": true,
 		"highest_score": 100
 		},
 	"2": {
-		"path": "res://local/components/test.tscn",
+		"path": "res://local/levels/level2.tscn",
+		"name": "Void",
+		"unlocked": false,
+		"highest_score": 0
+		},
+	"3": {
+		"path": "res://local/levels/level3.tscn",
 		"name": "Void",
 		"unlocked": false,
 		"highest_score": 0

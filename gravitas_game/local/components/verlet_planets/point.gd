@@ -14,7 +14,7 @@ var scale_adjust
 
 func _ready() -> void:
 	flag = Sprite2D.new()
-	flag.texture = load("res://assets/flag/flag.png")
+	flag.texture = load("res://assets/flag/Bangladesh_flag.png")
 	flag.visible = false
 	add_child(flag)
 	
@@ -51,6 +51,7 @@ func calculate_flag_height():
 	flag.global_position = (flag_stick.global_position  + dir*progress_prportionate_to_height) - dir*scale.x*stick_height/2.0  + dir*scale.x*flag_height/2.0
 	flag_stick.global_rotation = dir.angle() + PI/2
 	flag.global_rotation = dir.angle() + PI/2
+	
 	return
 
 func _process(delta: float) -> void:
@@ -67,5 +68,4 @@ func _process(delta: float) -> void:
 	else:
 		flag_stick.visible= false
 		flag.visible = false
-	##process claiming flag
 	return
