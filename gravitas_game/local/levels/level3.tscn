@@ -579,7 +579,7 @@ collision_damper = 0.15
 fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
-max_resource_capacity = 25.0
+max_resource_capacity = 12.0
 suck_time_per_resource = 0.3
 
 [node name="A" type="Node2D" parent="ship"]
@@ -598,6 +598,8 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("57_x6xq3")
 script = ExtResource("58_d0myr")
 max_length = 500
+trail_color = Color(0.729412, 0.984314, 0.968627, 1)
+zagged_trail = true
 
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(985, 1484.64)
@@ -615,6 +617,8 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("57_x6xq3")
 script = ExtResource("58_d0myr")
 max_length = 500
+trail_color = Color(0.729412, 0.984314, 0.968627, 1)
+zagged_trail = true
 
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(955, 1434)
@@ -670,7 +674,7 @@ texture = ExtResource("124_8ielm")
 
 [node name="planet1" type="Node2D" parent="."]
 position = Vector2(-354, -382)
-scale = Vector2(0.65, 0.65)
+scale = Vector2(0.3, 0.3)
 script = ExtResource("123_s7e4l")
 mass = 3.5
 initial_vel = 10.0
@@ -689,11 +693,11 @@ texture = ExtResource("124_8ielm")
 position = Vector2(-538.776, 842.857)
 
 [node name="planet2" type="Node2D" parent="."]
-position = Vector2(-883, -766)
-scale = Vector2(0.285, 0.285)
+position = Vector2(-75, 1347)
+scale = Vector2(0.3, 0.3)
 script = ExtResource("123_s7e4l")
 mass = 3.5
-initial_vel = 16.0
+initial_vel = 10.0
 
 [node name="trail" type="Line2D" parent="planet2"]
 top_level = true
@@ -706,29 +710,49 @@ script = ExtResource("58_d0myr")
 texture = ExtResource("124_8ielm")
 
 [node name="initial_dir_vector" type="Node2D" parent="planet2"]
-position = Vector2(-329.231, 507.692)
+position = Vector2(1153.33, 843.333)
+
+[node name="planet3" type="Node2D" parent="."]
+position = Vector2(2213, 399)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("123_s7e4l")
+mass = 3.5
+initial_vel = 10.0
+
+[node name="trail" type="Line2D" parent="planet3"]
+top_level = true
+width = 2.0
+width_curve = SubResource("Curve_w0nla")
+gradient = ExtResource("57_x6xq3")
+script = ExtResource("58_d0myr")
+
+[node name="Sprite2D" type="Sprite2D" parent="planet3"]
+texture = ExtResource("124_8ielm")
+
+[node name="initial_dir_vector" type="Node2D" parent="planet3"]
+position = Vector2(-146.667, -1500)
 
 [node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("125_ss28b")
 source_planet = NodePath("../sun")
-resource_count = 15
 resource_rad = 15.0
 
 [node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("125_ss28b")
 source_planet = NodePath("../planet1")
-resource_count = 8
+resource_count = 5
 resource_rad = 15.0
 
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("126_k1hsf")
 home_planet = NodePath("../sun")
-enemy_count = 6
+enemy_count = 7
 enemy_diameter = 75.0
 
 [node name="enemies2" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("126_k1hsf")
 home_planet = NodePath("../planet1")
+enemy_count = 0
 enemy_diameter = 75.0
 
 [node name="collision_effects" type="Node2D" parent="."]
@@ -819,9 +843,8 @@ position = Vector2(75, 75)
 texture = ExtResource("142_nkhps")
 
 [node name="Radar" parent="CanvasLayer" node_paths=PackedStringArray("satelite", "ship_forward") instance=ExtResource("143_m0sx0")]
-max_resource_to_show = 30
-max_enemy_to_show = 20
-max_planets_to_show = 3
+max_resource_to_show = 20
+max_planets_to_show = 4
 satelite = NodePath("../../mother_ship")
 ship_forward = NodePath("../../ship/forward")
 radar_refresh_rate = 400
