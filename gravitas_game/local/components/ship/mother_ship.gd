@@ -36,6 +36,7 @@ func check_ship_distance(delta:float):
 			ship_docked = true
 			ShipManager.ship_docked.emit()
 	else:
+		attraction_effect.self_modulate = Color(1,1,1,1)
 		time_docking = 0
 		timer.text = str("%.2f"%max_time_to_dock)
 	return

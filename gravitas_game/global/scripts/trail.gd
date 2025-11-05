@@ -1,12 +1,13 @@
 extends Line2D
-
+const e:float = 2.718
 var point_queue:Array = []
 var phase_queue:Array = []
 var phase = 0
 @export var max_length = 2000
 @export var trail_color:Color = Color.WHITE
 @export var zagged_trail:bool = false
-var stride_length =100
+@export var zagg_wavelength:int = 100
+@export var zagg_amplitude:int = 100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var g = Gradient.new()
@@ -23,7 +24,7 @@ func set_trail_gradient_color(color:Color):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var pos = get_parent().global_position
-	phase = (phase+1)%stride_length
+	phase = (phase+1)%zagg_wavelength
 	phase_queue.push_front(phase)
 	point_queue.push_front(pos)
 	if point_queue.size() > max_length:
@@ -37,11 +38,12 @@ func _process(delta: float) -> void:
 			continue
 		if i==0: 
 			continue
-		var multiplier = sin(phase_queue[i]*2.0*PI/stride_length)	
+		var multiplier = sin(phase_queue[i]*2.0*PI/zagg_wavelength)	
 		var dir:Vector2 = (point_queue[i] - point_queue[i-1])
-		var dir_right = Vector2(dir.y, -dir.x).normalized()
+		var dir_right = Vector2(-dir.y, dir.x).normalized()
 		if dir_right == Vector2(0,0):
 			continue
-		var new_point = point_queue[i] + dir_right*multiplier*105*(i)/max_length
+		
+		var new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)/max_length
 		add_point(new_point)
 	pass

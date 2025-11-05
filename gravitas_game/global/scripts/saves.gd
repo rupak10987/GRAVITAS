@@ -26,6 +26,7 @@ func _ready():
 	load_save()
 	return
 func load_save():
+	DirAccess.remove_absolute(save_path)
 	if FileAccess.file_exists(save_path):
 		var file = FileAccess.open(save_path, FileAccess.READ)
 		var data = JSON.parse_string(file.get_as_text())

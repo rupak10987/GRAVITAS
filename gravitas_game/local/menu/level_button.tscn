@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://local/menu/level_button.gd" id="1_ekn45"]
 [ext_resource type="Texture2D" uid="uid://tjjvqpoax2ob" path="res://assets/level_bkg.png" id="1_wxb8j"]
 [ext_resource type="Texture2D" uid="uid://btffg178w5ljf" path="res://assets/level_bkg_pressed.png" id="2_w8d1a"]
-[ext_resource type="Texture2D" uid="uid://1imyhysp18r" path="res://assets/bullet_texture.png" id="4_bobi7"]
+[ext_resource type="Texture2D" uid="uid://d1jexnsbf1m63" path="res://assets/tiny_rocket_icon.png" id="4_x5x1q"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="6_xwmvk"]
 
 [sub_resource type="Curve" id="Curve_maygg"]
@@ -34,12 +34,11 @@ rad_of_moon = 122
 [node name="center" type="Node2D" parent="."]
 position = Vector2(124, 127)
 
-[node name="moon" type="Sprite2D" parent="."]
+[node name="rocket" type="Sprite2D" parent="."]
 position = Vector2(16, 19)
-scale = Vector2(2, 2)
-texture = ExtResource("4_bobi7")
+texture = ExtResource("4_x5x1q")
 
-[node name="trail" type="Line2D" parent="moon"]
+[node name="trail" type="Line2D" parent="rocket"]
 top_level = true
 points = PackedVector2Array(50, 90)
 width = 2.0
@@ -47,6 +46,8 @@ width_curve = SubResource("Curve_maygg")
 gradient = SubResource("Gradient_b5lj7")
 script = ExtResource("6_xwmvk")
 max_length = 350
+zagged_trail = true
+zagg_amplitude = 10
 
 [node name="h_score" type="Label" parent="."]
 offset_left = 91.0
@@ -67,5 +68,11 @@ text = "00"
 label_settings = SubResource("LabelSettings_0gamo")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
