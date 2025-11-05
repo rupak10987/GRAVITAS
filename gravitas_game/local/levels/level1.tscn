@@ -1,4 +1,4 @@
-[gd_scene load_steps=156 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=157 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/levels/LEVELS_MANAGER.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -125,6 +125,7 @@
 [ext_resource type="Texture2D" uid="uid://byaprxxjdtaea" path="res://assets/effects/drift_wave_effect/0054.png" id="123_e3qek"]
 [ext_resource type="Texture2D" uid="uid://dv0tgrcsvi7s7" path="res://assets/effects/drift_wave_effect/0055.png" id="124_twpor"]
 [ext_resource type="Texture2D" uid="uid://msgl6gvdtkaw" path="res://assets/effects/drift_wave_effect/0056.png" id="125_4vie1"]
+[ext_resource type="Texture2D" uid="uid://fdjdpuodhaj8" path="res://assets/planet_glow.png" id="125_jypb5"]
 [ext_resource type="Texture2D" uid="uid://b2ojy125mjcp6" path="res://assets/effects/drift_wave_effect/0057.png" id="126_4j11f"]
 [ext_resource type="Texture2D" uid="uid://b4u2spevudjqn" path="res://assets/effects/drift_wave_effect/0058.png" id="127_cood5"]
 [ext_resource type="Texture2D" uid="uid://bws07qvlhov2o" path="res://assets/effects/drift_wave_effect/0059.png" id="128_5bdlm"]
@@ -670,6 +671,11 @@ stationary = true
 [node name="Sprite2D" type="Sprite2D" parent="sun"]
 texture = ExtResource("7_ljosu")
 
+[node name="glow" type="Sprite2D" parent="sun/Sprite2D"]
+show_behind_parent = true
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("125_jypb5")
+
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
 [node name="planet1" type="Node2D" parent="."]
@@ -688,6 +694,11 @@ script = ExtResource("4_6xu5y")
 
 [node name="Sprite2D" type="Sprite2D" parent="planet1"]
 texture = ExtResource("7_ljosu")
+
+[node name="glow" type="Sprite2D" parent="planet1/Sprite2D"]
+show_behind_parent = true
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("125_jypb5")
 
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
 position = Vector2(-538.776, 842.857)
@@ -846,6 +857,7 @@ grow_horizontal = 0
 enemy_dead_texture = ExtResource("176_f0h4c")
 
 [node name="PauseMenu" parent="CanvasLayer" node_paths=PackedStringArray("pause_menu_indicator") instance=ExtResource("177_t80wc")]
+visible = false
 pause_menu_indicator = NodePath("../pause_button/pause")
 
 [node name="pause_button" type="Control" parent="CanvasLayer"]

@@ -30,6 +30,13 @@ label_settings = SubResource("LabelSettings_fgn2n")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ColorRect" type="ColorRect" parent="select_level"]
+layout_mode = 0
+offset_left = -27.0
+offset_top = 40.665
+offset_right = 223.0
+offset_bottom = 42.665
+
 [node name="levels" type="Node2D" parent="."]
 
 [node name="back" type="TouchScreenButton" parent="."]

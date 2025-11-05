@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://ln5iny0ay4wp"]
+[gd_scene load_steps=11 format=3 uid="uid://ln5iny0ay4wp"]
 
 [ext_resource type="Script" path="res://local/menu/level_button.gd" id="1_ekn45"]
 [ext_resource type="Texture2D" uid="uid://tjjvqpoax2ob" path="res://assets/level_bkg.png" id="1_wxb8j"]
 [ext_resource type="Texture2D" uid="uid://btffg178w5ljf" path="res://assets/level_bkg_pressed.png" id="2_w8d1a"]
+[ext_resource type="Texture2D" uid="uid://fdjdpuodhaj8" path="res://assets/planet_glow.png" id="4_td7qx"]
 [ext_resource type="Texture2D" uid="uid://d1jexnsbf1m63" path="res://assets/tiny_rocket_icon.png" id="4_x5x1q"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="6_xwmvk"]
 
@@ -18,8 +19,8 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbvx7"]
 font_size = 30
-outline_size = 5
-outline_color = Color(0, 0, 0, 1)
+outline_size = 8
+outline_color = Color(0.118581, 0.118581, 0.118581, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0gamo"]
 font_size = 100
@@ -33,6 +34,11 @@ rad_of_moon = 122
 
 [node name="center" type="Node2D" parent="."]
 position = Vector2(124, 127)
+
+[node name="glow" type="Sprite2D" parent="center"]
+position = Vector2(4, 0)
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("4_td7qx")
 
 [node name="rocket" type="Sprite2D" parent="."]
 position = Vector2(16, 19)
