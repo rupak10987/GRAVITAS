@@ -14,12 +14,6 @@ var save_data := {
 		"unlocked": false,
 		"highest_score": 0
 		},
-	"3": {
-		"path": "res://local/levels/level3.tscn",
-		"name": "Void",
-		"unlocked": false,
-		"highest_score": 0
-		}
 	}
 }
 func _ready():

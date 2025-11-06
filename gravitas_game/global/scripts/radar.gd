@@ -22,9 +22,8 @@ var planet_tex:Texture2D = preload("res://assets/level_bkg.png")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	grid.self_modulate = Color(1,1,1,0.3)
-	satelites.add_child(Sprite2D.new())
-	satelites.get_child(0).texture = sat_tex
 	initialize_dynamic_elements(1,satelites,sat_tex)
+	satelites.modulate = Color.CYAN
 	initialize_dynamic_elements(max_resource_to_show,resources,orb)
 	initialize_dynamic_elements(max_enemy_to_show,enemies,enemy_tex)
 	initialize_dynamic_elements(max_planets_to_show,planets,planet_tex)

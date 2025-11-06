@@ -24,8 +24,8 @@ var state:String = ""
 static var id:int = 0
 
 #ship_damage properties
-const damage_threshold:float = 3.0
-const damage_time:float = 0.05
+const damage_threshold:float = 4.0
+const damage_time:float = 0.07
 var damage_timer:float = 0
 
 #bullet_properties

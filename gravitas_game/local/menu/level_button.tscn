@@ -53,7 +53,8 @@ gradient = SubResource("Gradient_b5lj7")
 script = ExtResource("6_xwmvk")
 max_length = 350
 zagged_trail = true
-zagg_amplitude = 10
+zagg_wavelength = 80
+zagg_amplitude = 20
 
 [node name="h_score" type="Label" parent="."]
 offset_left = 91.0
