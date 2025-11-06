@@ -37,6 +37,7 @@ func _process(delta: float) -> void:
 			add_point(point_queue[i])
 			continue
 		if i==0: 
+			add_point(point_queue[i])
 			continue
 		var multiplier = sin(phase_queue[i]*2.0*PI/zagg_wavelength)	
 		var dir:Vector2 = (point_queue[i] - point_queue[i-1])

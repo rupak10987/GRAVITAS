@@ -1,4 +1,4 @@
-[gd_scene load_steps=161 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=162 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/levels/LEVELS_MANAGER.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -136,6 +136,7 @@
 [ext_resource type="Texture2D" uid="uid://dr8cpow8qb2j3" path="res://assets/new_hud/resource_bar_progress.png" id="135_frbwh"]
 [ext_resource type="Texture2D" uid="uid://cbuce5aqe84sb" path="res://assets/new_hud/planet_bar_bkg.png" id="136_14igh"]
 [ext_resource type="Script" path="res://local/components/planet_bar.gd" id="137_ys367"]
+[ext_resource type="Texture2D" uid="uid://bi6bnl6qwmm7" path="res://assets/new_hud/planet_bar.png" id="138_pc3rt"]
 [ext_resource type="Script" path="res://global/scripts/out_of_range.gd" id="141_ufsg5"]
 [ext_resource type="Texture2D" uid="uid://c350raomsepke" path="res://assets/new_hud/options_button.png" id="150_45p58"]
 [ext_resource type="Script" path="res://global/scripts/gun.gd" id="154_yy2tn"]
@@ -518,11 +519,11 @@ animations = [{
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a8r4n"]
-font_size = 15
-font_color = Color(0.470076, 0.470076, 0.470076, 1)
+font_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_imjdm"]
-font_size = 23
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
 font_size = 100
@@ -552,7 +553,7 @@ max_total_claim = 2
 max_time_to_dock = 1.5
 
 [node name="range_radius" type="Node2D" parent="mother_ship"]
-position = Vector2(646.397, -3704.62)
+position = Vector2(802.506, -4884.29)
 
 [node name="signal_emit" type="AnimatedSprite2D" parent="mother_ship"]
 position = Vector2(13.5897, -96.4641)
@@ -759,14 +760,14 @@ offset_bottom = 40.0
 grow_horizontal = 2
 
 [node name="health_bar_border" type="Sprite2D" parent="CanvasLayer/center_hud"]
-position = Vector2(33, 36)
+position = Vector2(19, 36)
 texture = ExtResource("130_0eylf")
 
 [node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/center_hud/health_bar_border" node_paths=PackedStringArray("dead_text")]
 show_behind_parent = true
-offset_left = -89.0
+offset_left = -81.0
 offset_top = -14.54
-offset_right = 111.0
+offset_right = 119.0
 offset_bottom = 18.46
 scale = Vector2(1, 0.935)
 value = 100.0
@@ -776,17 +777,17 @@ dead_text = NodePath("../../../dead")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/center_hud/health_bar_border"]
-offset_left = -8.0
-offset_top = -12.0
-offset_right = 31.0
-offset_bottom = 10.0
+offset_left = -7.0
+offset_top = 11.0
+offset_right = 45.0
+offset_bottom = 39.0
 text = "100%"
 label_settings = SubResource("LabelSettings_a8r4n")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="resource_bar_bkg" type="Sprite2D" parent="CanvasLayer/center_hud"]
-position = Vector2(-152, 36)
+position = Vector2(-173, 36)
 texture = ExtResource("133_pkpv0")
 script = ExtResource("160_b4m31")
 
@@ -797,42 +798,50 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -31.5
-offset_right = -8.0
-offset_bottom = 1.5
+offset_left = -65.0
+offset_top = -33.5
+offset_right = -3.0
+offset_bottom = -0.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1, 0.92)
 value = 100.0
 texture_progress = ExtResource("135_frbwh")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/center_hud/resource_bar_bkg"]
-offset_left = -8.0
-offset_top = -12.0
-offset_right = 31.0
-offset_bottom = 10.0
+offset_left = -16.0
+offset_top = 8.0
+offset_right = 46.0
+offset_bottom = 42.0
 text = "100%"
 label_settings = SubResource("LabelSettings_a8r4n")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="planet_bar" type="Sprite2D" parent="CanvasLayer/center_hud"]
-position = Vector2(220, 36)
+position = Vector2(208, 36)
 texture = ExtResource("136_14igh")
 script = ExtResource("137_ys367")
 max_plnet_claimed = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/center_hud/planet_bar"]
-offset_left = -15.0
-offset_top = -16.0
-offset_right = 20.0
-offset_bottom = 16.0
+offset_left = -3.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 47.0
 text = "9/9"
 label_settings = SubResource("LabelSettings_imjdm")
-horizontal_alignment = 2
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/center_hud/planet_bar"]
+show_behind_parent = true
+offset_left = -8.0
+offset_top = -17.0
+offset_right = 45.0
+offset_bottom = 23.0
+value = 100.0
+texture_progress = ExtResource("138_pc3rt")
 
 [node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
 anchors_preset = 2
@@ -923,6 +932,7 @@ grow_horizontal = 0
 enemy_dead_texture = ExtResource("176_f0h4c")
 
 [node name="PauseMenu" parent="CanvasLayer" node_paths=PackedStringArray("pause_menu_indicator") instance=ExtResource("177_t80wc")]
+visible = false
 pause_menu_indicator = NodePath("../pause_button/pause")
 
 [node name="pause_button" type="Control" parent="CanvasLayer"]
