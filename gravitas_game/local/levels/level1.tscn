@@ -1,4 +1,4 @@
-[gd_scene load_steps=156 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=162 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/levels/LEVELS_MANAGER.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -125,20 +125,25 @@
 [ext_resource type="Texture2D" uid="uid://byaprxxjdtaea" path="res://assets/effects/drift_wave_effect/0054.png" id="123_e3qek"]
 [ext_resource type="Texture2D" uid="uid://dv0tgrcsvi7s7" path="res://assets/effects/drift_wave_effect/0055.png" id="124_twpor"]
 [ext_resource type="Texture2D" uid="uid://msgl6gvdtkaw" path="res://assets/effects/drift_wave_effect/0056.png" id="125_4vie1"]
+[ext_resource type="Texture2D" uid="uid://fdjdpuodhaj8" path="res://assets/planet_glow.png" id="125_jypb5"]
 [ext_resource type="Texture2D" uid="uid://b2ojy125mjcp6" path="res://assets/effects/drift_wave_effect/0057.png" id="126_4j11f"]
 [ext_resource type="Texture2D" uid="uid://b4u2spevudjqn" path="res://assets/effects/drift_wave_effect/0058.png" id="127_cood5"]
 [ext_resource type="Texture2D" uid="uid://bws07qvlhov2o" path="res://assets/effects/drift_wave_effect/0059.png" id="128_5bdlm"]
 [ext_resource type="Texture2D" uid="uid://kivd18jvik4i" path="res://assets/effects/drift_wave_effect/0060.png" id="129_3cyjt"]
+[ext_resource type="Texture2D" uid="uid://by1rrquq50v4r" path="res://assets/new_hud/health_bar_bkg.png" id="130_0eylf"]
+[ext_resource type="Texture2D" uid="uid://d18q8df7eigla" path="res://assets/new_hud/health_bar_progress.png" id="131_nqgg7"]
+[ext_resource type="Texture2D" uid="uid://do2al8vhhpywk" path="res://assets/new_hud/resource_bar_overlay.png" id="133_pkpv0"]
+[ext_resource type="Texture2D" uid="uid://dr8cpow8qb2j3" path="res://assets/new_hud/resource_bar_progress.png" id="135_frbwh"]
+[ext_resource type="Texture2D" uid="uid://cbuce5aqe84sb" path="res://assets/new_hud/planet_bar_bkg.png" id="136_14igh"]
+[ext_resource type="Script" path="res://local/components/planet_bar.gd" id="137_ys367"]
+[ext_resource type="Texture2D" uid="uid://bi6bnl6qwmm7" path="res://assets/new_hud/planet_bar.png" id="138_pc3rt"]
 [ext_resource type="Script" path="res://global/scripts/out_of_range.gd" id="141_ufsg5"]
+[ext_resource type="Texture2D" uid="uid://c350raomsepke" path="res://assets/new_hud/options_button.png" id="150_45p58"]
 [ext_resource type="Script" path="res://global/scripts/gun.gd" id="154_yy2tn"]
 [ext_resource type="Script" path="res://global/scripts/collision_effects.gd" id="155_2pth8"]
 [ext_resource type="Script" path="res://global/scripts/health_bar.gd" id="155_dr43l"]
-[ext_resource type="Texture2D" uid="uid://d0ukjv3ajf4ld" path="res://assets/health/health_border.png" id="156_0tx2g"]
-[ext_resource type="Texture2D" uid="uid://brgnfnjeik2mq" path="res://assets/health/health_bar.png" id="157_cl0eu"]
-[ext_resource type="Texture2D" uid="uid://bonkhwwu4odds" path="res://assets/resource_meter/meter.png" id="159_if4gh"]
 [ext_resource type="Script" path="res://local/components/background_stars.gd" id="159_imluc"]
 [ext_resource type="Script" path="res://local/components/enemy/enemies.gd" id="159_v7vuo"]
-[ext_resource type="Texture2D" uid="uid://005x6awr88wa" path="res://assets/resource_meter/progress.png" id="160_0451r"]
 [ext_resource type="Script" path="res://local/components/ship/resource_bar.gd" id="160_b4m31"]
 [ext_resource type="Texture2D" uid="uid://cxhxo3ifq8hpj" path="res://assets/buttons/THRUST_ICON_SIMPLE.png" id="160_kith4"]
 [ext_resource type="Texture2D" uid="uid://babswdbyl2kia" path="res://assets/buttons/THRUST_ICON_SIMPLE_pressed.png" id="161_n61ou"]
@@ -147,7 +152,6 @@
 [ext_resource type="PackedScene" uid="uid://cc47khpn0jwl6" path="res://global/scenes/Score_system.tscn" id="175_m6g06"]
 [ext_resource type="Texture2D" uid="uid://cyiw54g554owq" path="res://assets/tank/tank_broken.png" id="176_f0h4c"]
 [ext_resource type="PackedScene" uid="uid://db1w8mw7r4jc6" path="res://local/menu/pause_menu.tscn" id="177_t80wc"]
-[ext_resource type="Texture2D" uid="uid://0j4ti5nabo2k" path="res://assets/menu/pause/options.png" id="178_axloo"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_n0cf4"]
 animations = [{
@@ -514,6 +518,13 @@ animations = [{
 "speed": 30.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_a8r4n"]
+font_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_imjdm"]
+font_size = 20
+
 [sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
 font_size = 100
 
@@ -538,10 +549,11 @@ position = Vector2(1866, -16)
 rotation = 3.85369
 texture = ExtResource("64_qc64w")
 script = ExtResource("3_msury")
+max_total_claim = 2
 max_time_to_dock = 1.5
 
 [node name="range_radius" type="Node2D" parent="mother_ship"]
-position = Vector2(646.397, -3704.62)
+position = Vector2(802.506, -4884.29)
 
 [node name="signal_emit" type="AnimatedSprite2D" parent="mother_ship"]
 position = Vector2(13.5897, -96.4641)
@@ -572,12 +584,12 @@ script = ExtResource("2_yk4bh")
 ship_mass = 0.3
 attraction_constant = 100.0
 main_thrust_power = 170.0
-rotational_thrust_power = 70.0
+rotational_thrust_power = 80.0
 collision_damper = 0.15
 fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
-max_resource_capacity = 15.0
+max_resource_capacity = 16.0
 suck_time_per_resource = 0.3
 
 [node name="A" type="Node2D" parent="ship"]
@@ -598,6 +610,7 @@ script = ExtResource("4_6xu5y")
 max_length = 500
 trail_color = Color(0.730953, 0.982879, 0.967186, 1)
 zagged_trail = true
+zagg_wavelength = 80
 
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(985, 1484.64)
@@ -617,6 +630,7 @@ script = ExtResource("4_6xu5y")
 max_length = 500
 trail_color = Color(0.729412, 0.984314, 0.968627, 1)
 zagged_trail = true
+zagg_wavelength = 80
 
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(955, 1434)
@@ -668,6 +682,11 @@ stationary = true
 [node name="Sprite2D" type="Sprite2D" parent="sun"]
 texture = ExtResource("7_ljosu")
 
+[node name="glow" type="Sprite2D" parent="sun/Sprite2D"]
+show_behind_parent = true
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("125_jypb5")
+
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
 
 [node name="planet1" type="Node2D" parent="."]
@@ -687,6 +706,11 @@ script = ExtResource("4_6xu5y")
 [node name="Sprite2D" type="Sprite2D" parent="planet1"]
 texture = ExtResource("7_ljosu")
 
+[node name="glow" type="Sprite2D" parent="planet1/Sprite2D"]
+show_behind_parent = true
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("125_jypb5")
+
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
 position = Vector2(-538.776, 842.857)
 
@@ -699,7 +723,7 @@ resource_rad = 15.0
 [node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("8_rhb7c")
 source_planet = NodePath("../planet1")
-resource_count = 3
+resource_count = 4
 resource_rad = 15.0
 
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
@@ -725,39 +749,99 @@ distribution_rad = NodePath("../mother_ship/range_radius")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="resource_bar_bkg" type="Sprite2D" parent="CanvasLayer"]
-position = Vector2(456, 101)
-texture = ExtResource("159_if4gh")
+[node name="center_hud" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="health_bar_border" type="Sprite2D" parent="CanvasLayer/center_hud"]
+position = Vector2(19, 36)
+texture = ExtResource("130_0eylf")
+
+[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/center_hud/health_bar_border" node_paths=PackedStringArray("dead_text")]
+show_behind_parent = true
+offset_left = -81.0
+offset_top = -14.54
+offset_right = 119.0
+offset_bottom = 18.46
+scale = Vector2(1, 0.935)
+value = 100.0
+texture_progress = ExtResource("131_nqgg7")
+script = ExtResource("155_dr43l")
+dead_text = NodePath("../../../dead")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/center_hud/health_bar_border"]
+offset_left = -7.0
+offset_top = 11.0
+offset_right = 45.0
+offset_bottom = 39.0
+text = "100%"
+label_settings = SubResource("LabelSettings_a8r4n")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="resource_bar_bkg" type="Sprite2D" parent="CanvasLayer/center_hud"]
+position = Vector2(-173, 36)
+texture = ExtResource("133_pkpv0")
 script = ExtResource("160_b4m31")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/resource_bar_bkg"]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/center_hud/resource_bar_bkg"]
+show_behind_parent = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -76.0
-offset_top = -20.0
-offset_right = -1.0
+offset_left = -65.0
+offset_top = -33.5
+offset_right = -3.0
+offset_bottom = -0.5
 grow_horizontal = 2
 grow_vertical = 2
 value = 100.0
-texture_progress = ExtResource("160_0451r")
+texture_progress = ExtResource("135_frbwh")
+metadata/_edit_use_anchors_ = true
 
-[node name="health_bar_border" type="Sprite2D" parent="CanvasLayer"]
-position = Vector2(395, 35)
-texture = ExtResource("156_0tx2g")
+[node name="Label" type="Label" parent="CanvasLayer/center_hud/resource_bar_bkg"]
+offset_left = -16.0
+offset_top = 8.0
+offset_right = 46.0
+offset_bottom = 42.0
+text = "100%"
+label_settings = SubResource("LabelSettings_a8r4n")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/health_bar_border" node_paths=PackedStringArray("dead_text")]
+[node name="planet_bar" type="Sprite2D" parent="CanvasLayer/center_hud"]
+position = Vector2(208, 36)
+texture = ExtResource("136_14igh")
+script = ExtResource("137_ys367")
+max_plnet_claimed = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/center_hud/planet_bar"]
+offset_left = -3.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 47.0
+text = "9/9"
+label_settings = SubResource("LabelSettings_imjdm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/center_hud/planet_bar"]
 show_behind_parent = true
-offset_left = -94.0
-offset_top = -30.0
-offset_right = 106.0
-offset_bottom = 30.0
+offset_left = -8.0
+offset_top = -17.0
+offset_right = 45.0
+offset_bottom = 23.0
 value = 100.0
-texture_progress = ExtResource("157_cl0eu")
-script = ExtResource("155_dr43l")
-dead_text = NodePath("../../dead")
+texture_progress = ExtResource("138_pc3rt")
 
 [node name="Joystick" parent="CanvasLayer" instance=ExtResource("78_kw5xn")]
 anchors_preset = 2
@@ -790,10 +874,10 @@ texture_pressed = ExtResource("166_gr7o4")
 action = "shoot"
 
 [node name="fuel_meter" type="TextureRect" parent="CanvasLayer"]
-offset_left = 284.0
-offset_top = 77.0
-offset_right = 434.0
-offset_bottom = 227.0
+offset_left = 262.0
+offset_top = 20.0
+offset_right = 412.0
+offset_bottom = 170.0
 texture = ExtResource("76_d3xop")
 script = ExtResource("75_jtp1x")
 
@@ -802,6 +886,10 @@ position = Vector2(75, 75)
 texture = ExtResource("77_txdqx")
 
 [node name="Radar" parent="CanvasLayer" node_paths=PackedStringArray("satelite", "ship_forward") instance=ExtResource("78_030rp")]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 20.0
 max_resource_to_show = 30
 satelite = NodePath("../../mother_ship")
 ship_forward = NodePath("../../ship/forward")
@@ -844,6 +932,7 @@ grow_horizontal = 0
 enemy_dead_texture = ExtResource("176_f0h4c")
 
 [node name="PauseMenu" parent="CanvasLayer" node_paths=PackedStringArray("pause_menu_indicator") instance=ExtResource("177_t80wc")]
+visible = false
 pause_menu_indicator = NodePath("../pause_button/pause")
 
 [node name="pause_button" type="Control" parent="CanvasLayer"]
@@ -856,6 +945,6 @@ offset_bottom = 40.0
 grow_horizontal = 0
 
 [node name="pause" type="TouchScreenButton" parent="CanvasLayer/pause_button"]
-position = Vector2(-70, 70)
-texture_normal = ExtResource("178_axloo")
+position = Vector2(-58, 20)
+texture_normal = ExtResource("150_45p58")
 action = "pause_play"

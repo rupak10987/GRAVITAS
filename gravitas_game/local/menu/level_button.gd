@@ -1,7 +1,7 @@
 extends TouchScreenButton
 @onready var num = $level_number
 @onready var h_score = $h_score
-@onready var moon = $moon
+@onready var rocket_orbit = $rocket
 @onready var center = $center
 var theta:float = 0
 @export var rad_of_moon = 250
@@ -22,7 +22,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if theta>= 2*PI:
 		theta = 0
-	moon.position = center.position + Vector2(rad_of_moon*cos(theta),rad_of_moon*sin(theta))
+	rocket_orbit.position = center.position + Vector2(rad_of_moon*cos(theta),rad_of_moon*sin(theta))
+	rocket_orbit.rotation = (center.position - rocket_orbit.position).angle()
 	theta += delta*2
 	pass
 
@@ -33,7 +34,7 @@ func set_level_data(id:int, score:int, _disabled:bool):
 	disabled = _disabled
 	if disabled:
 		modulate = color_locked
-		moon.get_node("trail").set_trail_gradient_color(color_locked)
+		rocket_orbit.get_node("trail").set_trail_gradient_color(color_locked)
 		h_score.visible = false
 	else:
 		h_score.visible = true

@@ -14,18 +14,13 @@ var save_data := {
 		"unlocked": false,
 		"highest_score": 0
 		},
-	"3": {
-		"path": "res://local/levels/level3.tscn",
-		"name": "Void",
-		"unlocked": false,
-		"highest_score": 0
-		}
 	}
 }
 func _ready():
 	load_save()
 	return
 func load_save():
+	DirAccess.remove_absolute(save_path)
 	if FileAccess.file_exists(save_path):
 		var file = FileAccess.open(save_path, FileAccess.READ)
 		var data = JSON.parse_string(file.get_as_text())
