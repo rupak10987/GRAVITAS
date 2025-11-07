@@ -85,7 +85,13 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point): #poi
 	if dist < should_be_dist:
 		collided = true
 		var overlap:float = should_be_dist - dist
-		###shipbullet_damage #not  applicable to ship
+		#for vibration when landed on planet
+		if pointA.is_ship && pointB.is_planet:
+			ShipManager.ship_planet_touched.emit(overlap)
+		elif pointB.is_ship &&  pointA.is_planet:
+			ShipManager.ship_planet_touched.emit(overlap)
+			
+		###shipbullet_damage #not  applicable to ship	
 		if pointA.is_bullet:
 			PointsManager.collision_happened.emit(pointA._owner.global_position,0.5)
 			#delete the bullet

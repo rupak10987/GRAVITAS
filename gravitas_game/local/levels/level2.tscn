@@ -652,6 +652,7 @@ autoplay = "default"
 zoom = Vector2(0.365, 0.365)
 position_smoothing_speed = 20.0
 script = ExtResource("121_jkhcd")
+smooth_shake = 0.031
 
 [node name="gun" type="Node2D" parent="ship"]
 script = ExtResource("122_g3orw")

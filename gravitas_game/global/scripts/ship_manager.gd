@@ -12,7 +12,7 @@ var gun_del_s:Vector2 = Vector2(0,0)
 var closest_planets_distance:float = INF
 signal auxilary_thrust(val:float, delta:float)
 signal  out_of_range(t:bool)
-
+signal ship_planet_touched(amount:float)
 #for score_system_signals
 signal resource_collected()
 signal enemy_killed()
