@@ -538,13 +538,6 @@ script = ExtResource("1_fehqn")
 pause_menu = NodePath("CanvasLayer/PauseMenu")
 current_level = 2
 
-[node name="reference_point_camera" type="Node2D" parent="."]
-position = Vector2(965, 516)
-rotation = 1.73311
-
-[node name="zoom_distance" type="Node2D" parent="reference_point_camera"]
-position = Vector2(-559.671, -676.447)
-
 [node name="mother_ship" type="Sprite2D" parent="."]
 position = Vector2(1866, -16)
 rotation = 3.85369
@@ -655,12 +648,10 @@ scale = Vector2(0.975, 0.975)
 sprite_frames = SubResource("SpriteFrames_fa17n")
 autoplay = "default"
 
-[node name="Camera2D" type="Camera2D" parent="ship/forward" node_paths=PackedStringArray("reference_point", "distance_point")]
+[node name="Camera2D" type="Camera2D" parent="ship/forward"]
 zoom = Vector2(0.365, 0.365)
 position_smoothing_speed = 20.0
 script = ExtResource("121_jkhcd")
-reference_point = NodePath("../../../reference_point_camera")
-distance_point = NodePath("../../../reference_point_camera/zoom_distance")
 
 [node name="gun" type="Node2D" parent="ship"]
 script = ExtResource("122_g3orw")
@@ -741,7 +732,7 @@ script = ExtResource("127_l2t06")
 [node name="background_stars" type="Node2D" parent="." node_paths=PackedStringArray("center", "distribution_rad")]
 script = ExtResource("128_xbr0k")
 total_stars = 100
-center = NodePath("../reference_point_camera")
+center = NodePath("../sun")
 distribution_rad = NodePath("../mother_ship/range_radius")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
