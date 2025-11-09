@@ -537,13 +537,6 @@ anchors_preset = 0
 script = ExtResource("1_yp8k5")
 pause_menu = NodePath("CanvasLayer/PauseMenu")
 
-[node name="reference_point_camera" type="Node2D" parent="."]
-position = Vector2(965, 516)
-rotation = 1.73311
-
-[node name="zoom_distance" type="Node2D" parent="reference_point_camera"]
-position = Vector2(-559.671, -676.447)
-
 [node name="mother_ship" type="Sprite2D" parent="."]
 position = Vector2(1866, -16)
 rotation = 3.85369
@@ -657,19 +650,11 @@ scale = Vector2(0.975, 0.975)
 sprite_frames = SubResource("SpriteFrames_fa17n")
 autoplay = "default"
 
-[node name="Camera2D" type="Camera2D" parent="ship/forward" node_paths=PackedStringArray("reference_point", "distance_point")]
+[node name="Camera2D" type="Camera2D" parent="ship/forward"]
 zoom = Vector2(0.365, 0.365)
 position_smoothing_speed = 20.0
 script = ExtResource("93_ljqlq")
-reference_point = NodePath("../../../reference_point_camera")
-distance_point = NodePath("../../../reference_point_camera/zoom_distance")
-
-[node name="gun" type="Node2D" parent="ship"]
-script = ExtResource("154_yy2tn")
-shoot_cool_down_time = 0.15
-muzzle_distance_from_gun_head = 15
-
-[node name="muzzle" type="Node2D" parent="ship/gun"]
+smooth_shake = 0.031
 
 [node name="sun" type="Node2D" parent="."]
 position = Vector2(965, 515)
@@ -684,7 +669,7 @@ texture = ExtResource("7_ljosu")
 
 [node name="glow" type="Sprite2D" parent="sun/Sprite2D"]
 show_behind_parent = true
-scale = Vector2(1.2, 1.2)
+scale = Vector2(1.25, 1.25)
 texture = ExtResource("125_jypb5")
 
 [node name="initial_dir_vector" type="Node2D" parent="sun"]
@@ -702,13 +687,14 @@ width = 2.0
 width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
+max_length = 2000
 
 [node name="Sprite2D" type="Sprite2D" parent="planet1"]
 texture = ExtResource("7_ljosu")
 
 [node name="glow" type="Sprite2D" parent="planet1/Sprite2D"]
 show_behind_parent = true
-scale = Vector2(1.2, 1.2)
+scale = Vector2(1.25, 1.25)
 texture = ExtResource("125_jypb5")
 
 [node name="initial_dir_vector" type="Node2D" parent="planet1"]
@@ -742,10 +728,21 @@ enemy_diameter = 75.0
 script = ExtResource("155_2pth8")
 
 [node name="background_stars" type="Node2D" parent="." node_paths=PackedStringArray("center", "distribution_rad")]
+z_index = -1
 script = ExtResource("159_imluc")
 total_stars = 100
-center = NodePath("../reference_point_camera")
+total_cometss = 20
+total_shiny_big_stars = 20
+center = NodePath("../sun")
 distribution_rad = NodePath("../mother_ship/range_radius")
+
+[node name="gun" type="Control" parent="."]
+anchors_preset = 0
+script = ExtResource("154_yy2tn")
+shoot_cool_down_time = 0.15
+muzzle_distance_from_gun_head = 15
+
+[node name="muzzle" type="Node2D" parent="gun"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

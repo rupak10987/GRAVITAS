@@ -70,10 +70,12 @@ func look_for_resouce():
 			#break
 	return
 
-func process_claim():
+func process_claim():#also keeps track of the distance of the closest planet
+	ShipManager.closest_planets_distance = INF
 	for p in PointsManager.all_points:
 		if !p.is_planet:
 			continue
+		ShipManager.closest_planets_distance = clamp(min((v_balls[0]._owner.global_position-p._owner.global_position).length()-p.radius,ShipManager.closest_planets_distance),10,10000)
 		if p.claimed:
 			continue
 		var closest_p:Verlet_point = null

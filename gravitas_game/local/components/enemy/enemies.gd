@@ -63,6 +63,14 @@ func _process(delta: float) -> void:
 			bullet_texture.texture = load("res://assets/bullet_texture.png")
 			bullet_texture.self_modulate = Color.LIGHT_CORAL
 			bullet.add_child(bullet_texture)
+			
+			#var trail_bullet = Line2D.new()
+			#var trail_script = load("res://global/scripts/trail_bullet.gd")
+			#trail_bullet.set_script(trail_script)
+			#trail_bullet.follow_node = bullet
+			#trail_bullet.zagged_trail = true
+			#add_child(trail_bullet)
+			
 			var verlet_point = Verlet_point.new()
 			verlet_point.setup((bullet_position - dir*20),5,0.01,bullet,false)
 			verlet_point.is_bullet = true

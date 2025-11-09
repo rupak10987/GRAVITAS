@@ -1,20 +1,38 @@
 extends Camera2D
-@export var reference_point:Node2D = null
-@export var distance_point:Node2D = null
-var max_safe_distance:float = 100
+var max_safe_distance:float =250
 var prev_zoom = 1
-# Called when the node enters the scene tree for the first time.
+@export var max_shake_strength:float = 20.0
+@export var shake_fade:float = 10.0
+@export_range(0,0.1,0.001) var smooth_shake:float
+var last_shake_time = 0
+var shake_strength:float 
+
 func _ready() -> void:
-	max_safe_distance = (reference_point.global_position - distance_point.global_position).length()
+	shake_strength = max_shake_strength
+	ShipManager.ship_planet_touched.connect(shake_the_cam)
 	pass # Replace with function body.
 
-
+func shake_the_cam(amount:float):
+	if amount<4:
+		return
+	shake_strength = clamp(amount-4,0,max_shake_strength)
+	return
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var  distance =  (self.global_position - reference_point.global_position).length()
-	var should_be_zoom_amount = 1*max_safe_distance/distance
-	var zoom_amount =clamp(lerpf(prev_zoom,should_be_zoom_amount,0.08),0.8,2)
+	var  distance =  ShipManager.closest_planets_distance
+	var should_be_zoom_amount = 1.0*max_safe_distance/distance
+	var zoom_amount =clamp(lerpf(prev_zoom,should_be_zoom_amount,0.008),0.8,1.1)
 	
 	self.zoom = Vector2(1,1)*zoom_amount
 	prev_zoom = zoom_amount
+	
+	#shaking
+	last_shake_time = (last_shake_time + delta)
+	if last_shake_time>smooth_shake:
+		last_shake_time = 0
+	
+	if shake_strength>0:
+		shake_strength = lerpf(shake_strength,0,shake_fade*delta)
+		if last_shake_time == 0:
+			offset = Vector2(randf_range(-shake_strength,shake_strength),randf_range(-shake_strength,shake_strength))
 	pass
