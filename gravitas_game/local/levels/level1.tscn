@@ -730,7 +730,7 @@ script = ExtResource("155_2pth8")
 [node name="background_stars" type="Node2D" parent="." node_paths=PackedStringArray("center", "distribution_rad")]
 z_index = -1
 script = ExtResource("159_imluc")
-total_stars = 500
+total_stars = 100
 total_cometss = 20
 total_shiny_big_stars = 20
 center = NodePath("../sun")
