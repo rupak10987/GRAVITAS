@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 @export var shoot_cool_down_time:float = 0.3
 
 var released_time:float = 0
@@ -37,7 +37,6 @@ func process_input(delta:float):
 			var bullet = Node2D.new()
 			bullet.global_position = ShipManager.gun_position + ShipManager.gun_del_s
 			add_child(bullet)
-			
 			var bullet_texture = Sprite2D.new()
 			bullet_texture.texture = load("res://assets/bullet_texture.png")
 			bullet.add_child(bullet_texture)
@@ -45,6 +44,14 @@ func process_input(delta:float):
 			var verlet_point = Verlet_point.new()
 			verlet_point.setup((ShipManager.gun_position - ShipManager.gun_direction*20),5,0.01,bullet,false)
 			verlet_point.is_bullet = true
+			
+			#var trail_bullet = Line2D.new()
+			#var trail_script = load("res://global/scripts/trail_bullet.gd")
+			#trail_bullet.set_script(trail_script)
+			#trail_bullet.follow_node = bullet
+			#trail_bullet.zagged_trail = true
+			#add_child(trail_bullet)
+			
 			for balls in ShipManager.active_ship.v_balls:
 				balls.add_force(ShipManager.gun_direction*-5)
 			
