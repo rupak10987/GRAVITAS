@@ -3,6 +3,7 @@ const e:float = 2.718
 var point_queue:Array = []
 var phase_queue:Array = []
 var phase = 0
+@export var zagg_vary_on_velocity:bool = false
 @export var max_length = 200
 @export var trail_color:Color = Color.WHITE
 @export var zagged_trail:bool = false
@@ -44,7 +45,10 @@ func _process(delta: float) -> void:
 		var dir_right = Vector2(-dir.y, dir.x).normalized()
 		if dir_right == Vector2(0,0):
 			continue
-		
-		var new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)/max_length
+		var new_point:Vector2
+		if zagg_vary_on_velocity:
+			new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)*dir.length()/max_length
+		else:
+			new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)/max_length
 		add_point(new_point)
 	pass

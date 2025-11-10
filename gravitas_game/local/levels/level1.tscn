@@ -1,4 +1,4 @@
-[gd_scene load_steps=162 format=3 uid="uid://bp10hwdk2wugw"]
+[gd_scene load_steps=163 format=3 uid="uid://bp10hwdk2wugw"]
 
 [ext_resource type="Script" path="res://local/levels/LEVELS_MANAGER.gd" id="1_yp8k5"]
 [ext_resource type="Script" path="res://local/components/verlet_planets/point.gd" id="2_gnfeo"]
@@ -132,6 +132,7 @@
 [ext_resource type="Texture2D" uid="uid://kivd18jvik4i" path="res://assets/effects/drift_wave_effect/0060.png" id="129_3cyjt"]
 [ext_resource type="Texture2D" uid="uid://by1rrquq50v4r" path="res://assets/new_hud/health_bar_bkg.png" id="130_0eylf"]
 [ext_resource type="Texture2D" uid="uid://d18q8df7eigla" path="res://assets/new_hud/health_bar_progress.png" id="131_nqgg7"]
+[ext_resource type="FontFile" uid="uid://unnfg1fsq35b" path="res://assets/fonts/Orbitron Bold.ttf" id="133_cvpcv"]
 [ext_resource type="Texture2D" uid="uid://do2al8vhhpywk" path="res://assets/new_hud/resource_bar_overlay.png" id="133_pkpv0"]
 [ext_resource type="Texture2D" uid="uid://dr8cpow8qb2j3" path="res://assets/new_hud/resource_bar_progress.png" id="135_frbwh"]
 [ext_resource type="Texture2D" uid="uid://cbuce5aqe84sb" path="res://assets/new_hud/planet_bar_bkg.png" id="136_14igh"]
@@ -519,10 +520,12 @@ animations = [{
 }]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a8r4n"]
+font = ExtResource("133_cvpcv")
 font_size = 20
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_imjdm"]
+font = ExtResource("133_cvpcv")
 font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_wqps7"]
@@ -600,10 +603,12 @@ width = 1.0
 width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
+zagg_vary_on_velocity = true
 max_length = 500
 trail_color = Color(0.730953, 0.982879, 0.967186, 1)
 zagged_trail = true
 zagg_wavelength = 80
+zagg_amplitude = 10
 
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(985, 1484.64)
@@ -620,10 +625,12 @@ width = 1.0
 width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
+zagg_vary_on_velocity = true
 max_length = 500
 trail_color = Color(0.729412, 0.984314, 0.968627, 1)
 zagged_trail = true
 zagg_wavelength = 80
+zagg_amplitude = 10
 
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(955, 1434)
@@ -775,9 +782,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/center_hud/health_bar_border"]
 offset_left = -7.0
-offset_top = 11.0
-offset_right = 45.0
-offset_bottom = 39.0
+offset_top = 15.0
+offset_right = 54.0
+offset_bottom = 43.0
 text = "100%"
 label_settings = SubResource("LabelSettings_a8r4n")
 horizontal_alignment = 1
@@ -807,9 +814,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/center_hud/resource_bar_bkg"]
 offset_left = -16.0
-offset_top = 8.0
+offset_top = 14.0
 offset_right = 46.0
-offset_bottom = 42.0
+offset_bottom = 48.0
 text = "100%"
 label_settings = SubResource("LabelSettings_a8r4n")
 horizontal_alignment = 1
@@ -823,9 +830,9 @@ max_plnet_claimed = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/center_hud/planet_bar"]
 offset_left = -3.0
-offset_top = 8.0
-offset_right = 40.0
-offset_bottom = 47.0
+offset_top = 13.0
+offset_right = 41.0
+offset_bottom = 52.0
 text = "9/9"
 label_settings = SubResource("LabelSettings_imjdm")
 horizontal_alignment = 1
