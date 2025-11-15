@@ -608,7 +608,8 @@ max_length = 500
 trail_color = Color(0.730953, 0.982879, 0.967186, 1)
 zagged_trail = true
 zagg_wavelength = 80
-zagg_amplitude = 10
+zagg_amplitude = 15
+phase_diff = 3
 
 [node name="B" type="Node2D" parent="ship"]
 position = Vector2(985, 1484.64)
@@ -630,7 +631,7 @@ max_length = 500
 trail_color = Color(0.729412, 0.984314, 0.968627, 1)
 zagged_trail = true
 zagg_wavelength = 80
-zagg_amplitude = 10
+zagg_amplitude = 15
 
 [node name="forward" type="Node2D" parent="ship"]
 position = Vector2(955, 1434)
@@ -694,7 +695,7 @@ width = 2.0
 width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("4_wp3pl")
 script = ExtResource("4_6xu5y")
-max_length = 2000
+max_length = 2500
 
 [node name="Sprite2D" type="Sprite2D" parent="planet1"]
 texture = ExtResource("7_ljosu")

@@ -1,7 +1,7 @@
 extends Verlet_point
 class_name Enemy_point
 
-var shoot_time:float = 1.2
+var shoot_time:float = 2
 var last_shoot_time:float = 0
 var shoot:bool = false
 var owner_planet:Verlet_point = null

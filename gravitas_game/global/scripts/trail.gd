@@ -9,8 +9,10 @@ var phase = 0
 @export var zagged_trail:bool = false
 @export var zagg_wavelength:int = 100
 @export var zagg_amplitude:int = 100
+@export var phase_diff:int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	phase = phase_diff
 	var g = Gradient.new()
 	g.set_color(0, trail_color)
 	g.set_color(1, Color(1, 1, 1, 0))  # fade out to transparent
