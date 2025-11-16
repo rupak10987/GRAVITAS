@@ -11,9 +11,14 @@ var flag_stick:Sprite2D
 
 var flag_set:bool = false
 var scale_adjust
-
+var explosion_textures=[]
 func _ready() -> void:
 	PointsManager.enemy_explosion.connect(explode_ground_enemy)
+	for i in range(1,10):
+		explosion_textures.append(load("res://assets/effects/explosion/000%d.png" % i))
+	for i in range(10,36):
+		explosion_textures.append(load("res://assets/effects/explosion/00%d.png" % i))
+		
 	flag = Sprite2D.new()
 	flag.texture = load("res://assets/flag/Bangladesh_flag.png")
 	flag.visible = false
@@ -64,11 +69,7 @@ func explode_ground_enemy(enemy_pos:Vector2):
 	anim_sprite.scale = Vector2(2.0/scale.x,2.0/scale.y)
 	
 	var frames = SpriteFrames.new()
-	for i in range(1,10):
-		var tex = load("res://assets/effects/explosion/000%d.png" % i)
-		frames.add_frame("default", tex)
-	for i in range(10,36):
-		var tex = load("res://assets/effects/explosion/00%d.png" % i)
+	for tex in explosion_textures: 
 		frames.add_frame("default", tex)
 	frames.set_animation_loop("default", false)
 	frames.set_animation_speed("default",60)

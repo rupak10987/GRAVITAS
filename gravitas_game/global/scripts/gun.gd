@@ -5,8 +5,11 @@ var released_time:float = 0
 var shoot:bool = false
 @onready var muzzle_node = $muzzle
 @export var muzzle_distance_from_gun_head:int = 10
+var muzzle_textures = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for i in range(0,13):
+		muzzle_textures.append(load("res://assets/effects/muzzle/%d.png" % i))
 	return
 	
 func muzzle(_position:Vector2, _direction:Vector2):
@@ -16,8 +19,7 @@ func muzzle(_position:Vector2, _direction:Vector2):
 	anim_sprite.rotation = _direction.angle()
 	anim_sprite.scale = Vector2(0.7,0.7)
 	var frames = SpriteFrames.new()
-	for i in range(0,13):
-		var tex = load("res://assets/effects/muzzle/%d.png" % i)
+	for tex in muzzle_textures:
 		frames.add_frame("default", tex)
 	frames.set_animation_loop("default", false)
 	frames.set_animation_speed("default",24)
