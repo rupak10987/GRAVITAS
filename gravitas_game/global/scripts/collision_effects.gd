@@ -1,7 +1,10 @@
 extends Node2D
 var rng:RandomNumberGenerator
+var collision_textures = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for i in range(1,20):
+		collision_textures.append(load("res://assets/effects/collision_effect/%d.png" % i))
 	rng = RandomNumberGenerator.new()
 	PointsManager.collision_happened.connect(draw_collision)
 	pass # Replace with function body.
@@ -13,8 +16,7 @@ func draw_collision(g_position:Vector2, scale_normalized:float):
 	anim_sprite.rotation_degrees = rng.randi_range(0, 360)
 	anim_sprite.scale = Vector2(scale_normalized, scale_normalized)
 	var frames = SpriteFrames.new()
-	for i in range(1,20):
-		var tex = load("res://assets/effects/collision_effect/%d.png" % i)
+	for tex in collision_textures:
 		frames.add_frame("default", tex)
 	frames.set_animation_loop("default", false)
 	frames.set_animation_speed("default",60)
