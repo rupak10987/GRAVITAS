@@ -13,6 +13,7 @@ var flag_set:bool = false
 var scale_adjust
 
 func _ready() -> void:
+	PointsManager.enemy_explosion.connect(explode_ground_enemy)
 	flag = Sprite2D.new()
 	flag.texture = load("res://assets/flag/Bangladesh_flag.png")
 	flag.visible = false
@@ -53,7 +54,32 @@ func calculate_flag_height():
 	flag.global_rotation = dir.angle() + PI/2
 	
 	return
-
+func explode_ground_enemy(enemy_pos:Vector2):
+	var anim_sprite = AnimatedSprite2D.new()
+	add_child(anim_sprite)
+	var dir = (enemy_pos - v_point._owner.global_position).normalized()
+	var planet_rad = scale.x * 250
+	anim_sprite.global_rotation = dir.angle() + PI/2
+	anim_sprite.global_position =  v_point._owner.global_position + (planet_rad * dir)
+	anim_sprite.scale = Vector2(2.0/scale.x,2.0/scale.y)
+	
+	var frames = SpriteFrames.new()
+	for i in range(1,10):
+		var tex = load("res://assets/effects/explosion/000%d.png" % i)
+		frames.add_frame("default", tex)
+	for i in range(10,36):
+		var tex = load("res://assets/effects/explosion/00%d.png" % i)
+		frames.add_frame("default", tex)
+	frames.set_animation_loop("default", false)
+	frames.set_animation_speed("default",60)
+	anim_sprite.sprite_frames = frames
+	anim_sprite.animation_finished.connect(func(): _on_animation_finished(anim_sprite))
+	anim_sprite.frame = 0
+	anim_sprite.play("default")
+	return
+	
+func _on_animation_finished(sprite: AnimatedSprite2D):
+	sprite.queue_free()
 func _process(delta: float) -> void:
 	if !v_point.can_be_claimed:
 		return

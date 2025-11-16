@@ -2,6 +2,7 @@ extends Node2D
 class_name POINTS
 signal resources_added
 signal collision_happened(g_position:Vector2, scale_normalized:float)
+signal enemy_explosion(enemy_pos:Vector2) #explosing on a position relative to _parent
 var all_points:Array = []
 var resource_dir:Array = []
 var enemy_dir:Array = []
