@@ -13,7 +13,6 @@ var flag_set:bool = false
 var scale_adjust
 var explosion_textures=[]
 func _ready() -> void:
-	PointsManager.enemy_explosion.connect(explode_ground_enemy)
 	for i in range(1,10):
 		explosion_textures.append(load("res://assets/effects/explosion/000%d.png" % i))
 	for i in range(10,36):
@@ -66,7 +65,7 @@ func explode_ground_enemy(enemy_pos:Vector2):
 	var planet_rad = scale.x * 250
 	anim_sprite.global_rotation = dir.angle() + PI/2
 	anim_sprite.global_position =  v_point._owner.global_position + (planet_rad * dir)
-	anim_sprite.scale = Vector2(2.0/scale.x,2.0/scale.y)
+	anim_sprite.scale = Vector2(1.7/scale.x,1.7/scale.y)
 	
 	var frames = SpriteFrames.new()
 	for tex in explosion_textures: 
