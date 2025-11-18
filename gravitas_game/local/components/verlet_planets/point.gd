@@ -59,6 +59,7 @@ func calculate_flag_height():
 	
 	return
 func explode_ground_enemy(enemy_pos:Vector2):
+	ShipManager.shake_cam.emit()
 	var anim_sprite = AnimatedSprite2D.new()
 	add_child(anim_sprite)
 	var dir = (enemy_pos - v_point._owner.global_position).normalized()

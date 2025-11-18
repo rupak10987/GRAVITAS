@@ -583,7 +583,7 @@ collision_damper = 0.15
 fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
-suck_time_per_resource = 0.3
+suck_time_per_resource = 0.1
 
 [node name="A" type="Node2D" parent="ship"]
 position = Vector2(925, 1484.64)

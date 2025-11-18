@@ -18,7 +18,8 @@ signal resource_collected()
 signal enemy_killed()
 signal ship_docked()
 signal a_planet_claimed()
-
+signal  shake_cam()
+var vibration_timer:float = 0
 func reset():
 	fuel = 100
 	ship_health = 100
@@ -35,3 +36,18 @@ func damage_ship(amount:float):
 func add_resource(point:int):
 	active_ship.total_resouce_collected = clamp(active_ship.total_resouce_collected+point,0,active_ship.max_resource)
 	active_ship.resource = (active_ship.total_resouce_collected*100.0)/active_ship.max_resource
+func light_vibration(duration := 200, peak_amplitude := 250):
+	if vibration_timer >= 0.3:
+		Input.vibrate_handheld(duration,peak_amplitude)
+		vibration_timer=0
+	return
+func oneshot_shockwave_vibration(duration := 200, peak_amplitude := 250, steps := 20):
+	var step_time = duration / (steps)  #time for fall
+	for i in range(steps):
+		var amp = int(((steps-i) / float(steps)) * peak_amplitude)
+		Input.vibrate_handheld(step_time, amp)
+		await get_tree().create_timer(step_time / 1000.0).timeout
+	return
+func _process(delta: float) -> void:
+	vibration_timer = (vibration_timer + delta) if vibration_timer<0.3 else vibration_timer
+	return

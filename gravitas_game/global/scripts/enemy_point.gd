@@ -54,6 +54,7 @@ func collision_detection_response(pointA:Verlet_point,pointB:Verlet_point):#poin
 	return
 func update_specific(delta:float):
 	if health<=0:
+		ShipManager.light_vibration(100,250)
 		ShipManager.enemy_killed.emit()
 		owner_planet._owner.explode_ground_enemy(_owner.global_position)
 		self._owner.queue_free()

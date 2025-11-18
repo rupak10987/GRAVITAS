@@ -8,13 +8,18 @@ var last_shake_time = 0
 var shake_strength:float 
 
 func _ready() -> void:
-	shake_strength = max_shake_strength
-	ShipManager.ship_planet_touched.connect(shake_the_cam)
+	shake_strength = 0
+	ShipManager.ship_planet_touched.connect(light_shake_the_cam)
+	ShipManager.shake_cam.connect(shake_the_cam)
 	pass # Replace with function body.
 
-func shake_the_cam(amount:float):
+func light_shake_the_cam(amount:float=115.0):
 	if amount<4:
 		return
+	ShipManager.light_vibration(20,10)
+	shake_strength = clamp(amount-4,0,max_shake_strength)
+	return
+func shake_the_cam(amount:float=115.0):
 	shake_strength = clamp(amount-4,0,max_shake_strength)
 	return
 # Called every frame. 'delta' is the elapsed time since the previous frame.
