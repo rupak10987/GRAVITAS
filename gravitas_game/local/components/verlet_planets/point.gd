@@ -12,6 +12,7 @@ var flag_stick:Sprite2D
 var flag_set:bool = false
 var scale_adjust
 var explosion_textures=[]
+var shockwave_scene = preload("res://local/components/shockwave/shockwave.tscn")
 func _ready() -> void:
 	for i in range(1,10):
 		explosion_textures.append(load("res://assets/effects/explosion/000%d.png" % i))
@@ -67,7 +68,6 @@ func explode_ground_enemy(enemy_pos:Vector2):
 	anim_sprite.global_rotation = dir.angle() + PI/2
 	anim_sprite.global_position =  v_point._owner.global_position + (planet_rad * dir)
 	anim_sprite.scale = Vector2(1.7/scale.x,1.7/scale.y)
-	
 	var frames = SpriteFrames.new()
 	for tex in explosion_textures: 
 		frames.add_frame("default", tex)
@@ -77,6 +77,10 @@ func explode_ground_enemy(enemy_pos:Vector2):
 	anim_sprite.animation_finished.connect(func(): _on_animation_finished(anim_sprite))
 	anim_sprite.frame = 0
 	anim_sprite.play("default")
+	var shockwave = shockwave_scene.instantiate()
+	add_child(shockwave)
+	shockwave.global_position = anim_sprite.global_position
+	shockwave.scale = Vector2(1.7/scale.x,1.7/scale.y)
 	return
 	
 func _on_animation_finished(sprite: AnimatedSprite2D):

@@ -41,12 +41,8 @@ func light_vibration(duration := 200, peak_amplitude := 250):
 		Input.vibrate_handheld(duration,peak_amplitude)
 		vibration_timer=0
 	return
-func oneshot_shockwave_vibration(duration := 200, peak_amplitude := 250, steps := 20):
-	var step_time = duration / (steps)  #time for fall
-	for i in range(steps):
-		var amp = int(((steps-i) / float(steps)) * peak_amplitude)
-		Input.vibrate_handheld(step_time, amp)
-		await get_tree().create_timer(step_time / 1000.0).timeout
+func oneshot_shockwave_vibration(duration := 200, peak_amplitude := 250):
+	Input.vibrate_handheld(duration,peak_amplitude)
 	return
 func _process(delta: float) -> void:
 	vibration_timer = (vibration_timer + delta) if vibration_timer<0.3 else vibration_timer
