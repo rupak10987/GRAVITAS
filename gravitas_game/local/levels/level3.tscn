@@ -1,4 +1,4 @@
-[gd_scene load_steps=162 format=3 uid="uid://csew4vyq1b52m"]
+[gd_scene load_steps=163 format=3 uid="uid://csew4vyq1b52m"]
 
 [ext_resource type="Script" path="res://local/levels/LEVELS_MANAGER.gd" id="1_6ttcy"]
 [ext_resource type="Texture2D" uid="uid://br1c10g1ppgux" path="res://assets/mother_ship.png" id="2_0ve04"]
@@ -59,6 +59,7 @@
 [ext_resource type="Gradient" uid="uid://di1c172qecbyf" path="res://assets/trail_gradiant.tres" id="57_kg3q1"]
 [ext_resource type="Script" path="res://global/scripts/trail.gd" id="58_8wifw"]
 [ext_resource type="Texture2D" uid="uid://lfgad804b12a" path="res://assets/ship3.png" id="59_lgpx4"]
+[ext_resource type="Texture2D" uid="uid://c80mpnde5r37v" path="res://assets/thrust_glow.png" id="60_amlr1"]
 [ext_resource type="Texture2D" uid="uid://co6i2gll3ga80" path="res://assets/_effect_mask_.png" id="60_u545l"]
 [ext_resource type="Texture2D" uid="uid://psgphtdjh31a" path="res://assets/effects/drift_wave_effect/0001.png" id="61_6rs3n"]
 [ext_resource type="Texture2D" uid="uid://cf4fppi38s6ga" path="res://assets/effects/drift_wave_effect/0002.png" id="62_5m07w"]
@@ -594,6 +595,11 @@ sprite_frames = ExtResource("56_atviy")
 autoplay = "default"
 offset = Vector2(0, 35)
 
+[node name="glow" type="Sprite2D" parent="ship/A/exhaust"]
+position = Vector2(3.63627, 10.6)
+scale = Vector2(1.305, 1.305)
+texture = ExtResource("60_amlr1")
+
 [node name="trail" type="Line2D" parent="ship/A"]
 top_level = true
 width = 1.0
@@ -614,6 +620,11 @@ scale = Vector2(0.275, 0.6)
 sprite_frames = ExtResource("56_atviy")
 autoplay = "default"
 offset = Vector2(3, 35)
+
+[node name="glow" type="Sprite2D" parent="ship/B/exhaust"]
+position = Vector2(3.63627, 10.6)
+scale = Vector2(1.305, 1.305)
+texture = ExtResource("60_amlr1")
 
 [node name="trail" type="Line2D" parent="ship/B"]
 top_level = true
@@ -641,6 +652,11 @@ scale = Vector2(0.434, 0.833)
 sprite_frames = ExtResource("56_atviy")
 autoplay = "default"
 offset = Vector2(0, 109.055)
+
+[node name="glow" type="Sprite2D" parent="ship/forward/ship_sprite/exhaust"]
+position = Vector2(2.30415, 70.06)
+scale = Vector2(1.995, 1)
+texture = ExtResource("60_amlr1")
 
 [node name="source_dir_mask" type="Sprite2D" parent="ship/forward"]
 clip_children = 1

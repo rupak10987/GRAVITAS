@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6jpj5l72qc2o"
-path="res://.godot/imported/ship2.png-1e99003ef429e6d09369d431841ced33.ctex"
+uid="uid://c80mpnde5r37v"
+path="res://.godot/imported/thrust_glow.png-f72d813e4810bbe61a0099a178e1a7e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ship2.png"
-dest_files=["res://.godot/imported/ship2.png-1e99003ef429e6d09369d431841ced33.ctex"]
+source_file="res://assets/thrust_glow.png"
+dest_files=["res://.godot/imported/thrust_glow.png-f72d813e4810bbe61a0099a178e1a7e3.ctex"]
 
 [params]
 
