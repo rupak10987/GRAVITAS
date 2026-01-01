@@ -2,6 +2,9 @@ extends Line2D
 const e:float = 2.718
 var point_queue:Array = []
 var phase_queue:Array = []
+var dir_queue:Array = []
+var damp_queue:Array = []
+var dampening_peaked:Array = []
 var phase = 0
 @export var zagg_vary_on_velocity:bool = false
 @export var max_length = 200
@@ -28,14 +31,35 @@ func set_trail_gradient_color(color:Color):
 func _process(delta: float) -> void:
 	var pos = get_parent().global_position
 	phase = (phase+1)%zagg_wavelength
+	var exhaust_dir:Vector2
+	if Input.is_action_pressed("full_thrust"):
+		damp_queue.push_front(1.0)
+		dampening_peaked.push_front(false)
+		exhaust_dir = -ShipManager.gun_direction.normalized()
+	else:
+		dampening_peaked.push_front(true)
+		damp_queue.push_front(-1.0)
+		exhaust_dir = Vector2.ZERO
+	
+	dir_queue.push_front(exhaust_dir)
 	phase_queue.push_front(phase)
 	point_queue.push_front(pos)
 	if point_queue.size() > max_length:
+		dampening_peaked.pop_back()
+		damp_queue.pop_back()
+		dir_queue.pop_back()
 		point_queue.pop_back()
 		phase_queue.pop_back()
 	clear_points()	
 	
 	for i in range(point_queue.size()):
+		if damp_queue[i] > -1:
+			if dampening_peaked[i]:
+				damp_queue[i] -= delta *100
+			elif damp_queue[i] <=15 && !dampening_peaked[i]:
+				damp_queue[i] += delta *1000
+				if damp_queue[i]>15:
+					dampening_peaked[i] = true
 		if !zagged_trail:
 			add_point(point_queue[i])
 			continue
@@ -49,7 +73,7 @@ func _process(delta: float) -> void:
 			continue
 		var new_point:Vector2
 		if zagg_vary_on_velocity:
-			new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)*dir.length()/max_length
+			new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)*dir.length()/max_length + (damp_queue[i]*dir_queue[i])
 		else:
 			new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)/max_length
 		add_point(new_point)
