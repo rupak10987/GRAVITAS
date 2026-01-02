@@ -9,6 +9,7 @@ var phase = 0
 @export var zagg_vary_on_velocity:bool = false
 @export var max_length = 200
 @export var trail_color:Color = Color.WHITE
+@export var heat_color:Color = Color.WHITE
 @export var zagged_trail:bool = false
 @export var zagg_wavelength:int = 100
 @export var zagg_amplitude:int = 100
@@ -19,10 +20,10 @@ var random_increase := 0.5
 func _ready() -> void:
 	randomize()
 	phase = phase_diff
-	var g = Gradient.new()
-	g.set_color(0, trail_color)
-	g.set_color(1, Color(1, 1, 1, 0))  # fade out to transparent
-	gradient = g
+	#var g = Gradient.new()
+	#g.set_color(0, trail_color)
+	#g.set_color(1, Color(1, 1, 1, 0))  # fade out to transparent
+	#gradient = g
 	pass # Replace with function body.
 
 func set_trail_color(color:Color):
@@ -82,4 +83,21 @@ func _process(delta: float) -> void:
 		else:
 			new_point = point_queue[i] + dir_right*multiplier*zagg_amplitude*(i)/max_length
 		add_point(new_point)
+	update_gradient_color()
 	pass
+func heat_to_color(heat: float) -> Color:
+	var t = clamp(heat / 25.0, 0.0, 1.0)
+	return trail_color.lerp(heat_color, t)	
+	
+func update_gradient_color():
+	var grad := Gradient.new()
+	var count := point_queue.size()
+	if count < 2:
+		return
+	for i in range(count):
+		var t := float(i) / float(count - 1)  # 0 → head, 1 → tail
+		var heat_color := heat_to_color(damp_queue[i])
+		heat_color.a = 1.0 - t
+		grad.add_point(t, heat_color)
+	gradient = grad
+	return
