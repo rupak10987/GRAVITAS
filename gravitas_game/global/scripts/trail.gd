@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 		random_increase = max(random_increase - delta*0.1, 0.25)
 		damp_queue.push_front(0.0)
 		dampening_peaked.push_front(false)
-		exhaust_dir = -ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
+		exhaust_dir = -1.3*ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
 	else:
 		random_increase = 0.5
 		dampening_peaked.push_front(true)
@@ -95,8 +95,8 @@ func update_gradient_color():
 	if count < 2:
 		return
 	for i in range(count):
-		var t := float(i) / float(count - 1)  # 0 → head, 1 → tail
-		var heat_color := heat_to_color(damp_queue[i])
+		var t := float(i) / float(count - 2)  # 0 → head, 2 → tail
+		var heat_color := heat_to_color(max(damp_queue[i],0.0))
 		heat_color.a = 1.0 - t
 		grad.add_point(t, heat_color)
 	gradient = grad

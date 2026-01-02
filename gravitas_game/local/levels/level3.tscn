@@ -584,6 +584,7 @@ collision_damper = 0.15
 fuel_drain_rate = 3.0
 origin = NodePath("../sun")
 mother_ship = NodePath("../mother_ship")
+max_resource_capacity = 10.0
 suck_time_per_resource = 0.1
 
 [node name="A" type="Node2D" parent="ship"]
@@ -607,8 +608,9 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("57_kg3q1")
 script = ExtResource("58_8wifw")
 zagg_vary_on_velocity = true
-max_length = 500
+max_length = 300
 trail_color = Color(0.729412, 0.984314, 0.968627, 1)
+heat_color = Color(0, 0.752941, 0.980392, 1)
 zagged_trail = true
 zagg_amplitude = 15
 
@@ -633,8 +635,9 @@ width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("57_kg3q1")
 script = ExtResource("58_8wifw")
 zagg_vary_on_velocity = true
-max_length = 500
+max_length = 300
 trail_color = Color(0.729412, 0.984314, 0.968627, 1)
+heat_color = Color(0, 0.752941, 0.980392, 1)
 zagged_trail = true
 zagg_amplitude = 15
 
@@ -721,13 +724,12 @@ position = Vector2(-538.776, 842.857)
 [node name="resource1" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("125_7q54j")
 source_planet = NodePath("../sun")
-resource_count = 15
 resource_rad = 15.0
 
 [node name="resource2" type="Node2D" parent="." node_paths=PackedStringArray("source_planet")]
 script = ExtResource("125_7q54j")
 source_planet = NodePath("../planet1")
-resource_count = 8
+resource_count = 3
 resource_rad = 15.0
 
 [node name="enemies" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
@@ -739,6 +741,7 @@ enemy_diameter = 75.0
 [node name="enemies2" type="Node2D" parent="." node_paths=PackedStringArray("home_planet")]
 script = ExtResource("126_sv8ap")
 home_planet = NodePath("../planet1")
+enemy_count = 4
 enemy_diameter = 75.0
 
 [node name="collision_effects" type="Node2D" parent="."]
