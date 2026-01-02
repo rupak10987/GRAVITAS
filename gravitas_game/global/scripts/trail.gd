@@ -13,8 +13,11 @@ var phase = 0
 @export var zagg_wavelength:int = 100
 @export var zagg_amplitude:int = 100
 @export var phase_diff:int = 0
+var rng = RandomNumberGenerator.new()
+var random_increase := 0.5
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	randomize()
 	phase = phase_diff
 	var g = Gradient.new()
 	g.set_color(0, trail_color)
@@ -33,10 +36,12 @@ func _process(delta: float) -> void:
 	phase = (phase+1)%zagg_wavelength
 	var exhaust_dir:Vector2
 	if Input.is_action_pressed("full_thrust"):
-		damp_queue.push_front(1.0)
+		random_increase = max(random_increase - delta*0.1, 0.25)
+		damp_queue.push_front(0.0)
 		dampening_peaked.push_front(false)
-		exhaust_dir = -ShipManager.gun_direction.normalized()
+		exhaust_dir = -ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
 	else:
+		random_increase = 0.5
 		dampening_peaked.push_front(true)
 		damp_queue.push_front(-1.0)
 		exhaust_dir = Vector2.ZERO
@@ -56,9 +61,9 @@ func _process(delta: float) -> void:
 		if damp_queue[i] > -1:
 			if dampening_peaked[i]:
 				damp_queue[i] -= delta *100
-			elif damp_queue[i] <=15 && !dampening_peaked[i]:
-				damp_queue[i] += delta *1000
-				if damp_queue[i]>15:
+			elif damp_queue[i] <=25 && !dampening_peaked[i]:
+				damp_queue[i] += delta *350
+				if damp_queue[i]>25:
 					dampening_peaked[i] = true
 		if !zagged_trail:
 			add_point(point_queue[i])
