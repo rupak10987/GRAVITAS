@@ -16,14 +16,13 @@ var phase = 0
 @export var phase_diff:int = 0
 var rng = RandomNumberGenerator.new()
 var random_increase := 0.5
+var target_exhaust_dir:Vector2
+var exhaust_dir:Vector2
+var random_timer:= 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	randomize()
 	phase = phase_diff
-	#var g = Gradient.new()
-	#g.set_color(0, trail_color)
-	#g.set_color(1, Color(1, 1, 1, 0))  # fade out to transparent
-	#gradient = g
 	pass # Replace with function body.
 
 func set_trail_color(color:Color):
@@ -35,12 +34,16 @@ func set_trail_gradient_color(color:Color):
 func _process(delta: float) -> void:
 	var pos = get_parent().global_position
 	phase = (phase+1)%zagg_wavelength
-	var exhaust_dir:Vector2
+	
 	if Input.is_action_pressed("full_thrust"):
+		random_timer += delta
 		random_increase = max(random_increase - delta*0.1, 0.25)
-		damp_queue.push_front(0.0)
+		damp_queue.push_front(0)
 		dampening_peaked.push_front(false)
-		exhaust_dir = -1.3*ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
+		if random_timer>0.01:
+			random_timer = 0.0
+			target_exhaust_dir = -ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
+		exhaust_dir = lerp(exhaust_dir,target_exhaust_dir,0.75)
 	else:
 		random_increase = 0.5
 		dampening_peaked.push_front(true)
