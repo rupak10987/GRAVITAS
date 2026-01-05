@@ -39,7 +39,7 @@ func process_thrust_trail_property(delta:float, smooth:float=0.75, force:float =
 	dampening_peaked.push_front(false)
 	if random_timer>0.01:
 		random_timer = 0.0
-		target_exhaust_dir = -force*ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
+		target_exhaust_dir = -force * ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
 	exhaust_dir = lerp(exhaust_dir,target_exhaust_dir,smooth)	
 	return	
 	
@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 	elif Input.is_action_pressed("right_thrust") && Which_Thrust == THRUST.RIGHT:
 		process_thrust_trail_property(delta,0.25,0.5)
 	elif Input.is_action_pressed("full_thrust"):
-		process_thrust_trail_property(delta,0.75,1.5)
+		process_thrust_trail_property(delta,0.70,1.1)
 	else:
 		random_increase = 0.5
 		dampening_peaked.push_front(true)
