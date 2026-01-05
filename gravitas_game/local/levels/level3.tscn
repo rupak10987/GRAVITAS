@@ -607,6 +607,7 @@ width = 1.0
 width_curve = SubResource("Curve_w0nla")
 gradient = ExtResource("57_kg3q1")
 script = ExtResource("58_8wifw")
+Which_Thrust = 1
 zagg_vary_on_velocity = true
 max_length = 300
 trail_color = Color(0.729412, 0.984314, 0.968627, 1)
