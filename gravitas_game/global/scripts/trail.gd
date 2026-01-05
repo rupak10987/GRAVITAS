@@ -5,6 +5,8 @@ var phase_queue:Array = []
 var dir_queue:Array = []
 var damp_queue:Array = []
 var dampening_peaked:Array = []
+enum THRUST {LEFT, RIGHT}
+@export var Which_Thrust: THRUST
 var phase = 0
 @export var zagg_vary_on_velocity:bool = false
 @export var max_length = 200
@@ -30,20 +32,28 @@ func set_trail_color(color:Color):
 func set_trail_gradient_color(color:Color):
 	gradient.set_color(0,color)
 	
+func process_thrust_trail_property(delta:float, smooth:float=0.75, force:float = 1.0):
+	random_timer += delta
+	random_increase = max(random_increase - delta*0.1, 0.25)
+	damp_queue.push_front(0)
+	dampening_peaked.push_front(false)
+	if random_timer>0.01:
+		random_timer = 0.0
+		target_exhaust_dir = -force*ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
+	exhaust_dir = lerp(exhaust_dir,target_exhaust_dir,smooth)	
+	return	
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var pos = get_parent().global_position
 	phase = (phase+1)%zagg_wavelength
 	
-	if Input.is_action_pressed("full_thrust"):
-		random_timer += delta
-		random_increase = max(random_increase - delta*0.1, 0.25)
-		damp_queue.push_front(0)
-		dampening_peaked.push_front(false)
-		if random_timer>0.01:
-			random_timer = 0.0
-			target_exhaust_dir = -ShipManager.gun_direction.normalized() + Vector2(rng.randf_range(-random_increase, random_increase),rng.randf_range(-random_increase, random_increase))#0.75
-		exhaust_dir = lerp(exhaust_dir,target_exhaust_dir,0.75)
+	if Input.is_action_pressed("left_thrust") && Which_Thrust == THRUST.LEFT:
+		process_thrust_trail_property(delta,0.25,0.5)
+	elif Input.is_action_pressed("right_thrust") && Which_Thrust == THRUST.RIGHT:
+		process_thrust_trail_property(delta,0.25,0.5)
+	elif Input.is_action_pressed("full_thrust"):
+		process_thrust_trail_property(delta,0.75,1.5)
 	else:
 		random_increase = 0.5
 		dampening_peaked.push_front(true)
