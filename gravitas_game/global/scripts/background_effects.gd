@@ -1,5 +1,5 @@
 extends AnimatedSprite2D
-
+#this is a test comment
 var comet_time:float = 5.0
 var time_elapsed = 0.0
 var rand:RandomNumberGenerator
